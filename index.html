@@ -78,6 +78,7 @@ tfoot td{font-weight:700;background:var(--crema);border-top:2px solid var(--line
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--linea);border-radius:10px}
 .scroll th{top:0}
 .muted{color:var(--gris)}
+.igGrid{grid-template-columns:1fr 1.1fr;align-items:start}@media (max-width:900px){.igGrid{grid-template-columns:1fr}}
 .scanbox{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;background:var(--crema);border-radius:10px}
 input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter-spacing:1px}
 .dt table{font-size:13px}.dt td:first-child{white-space:nowrap}.dt th{white-space:normal;min-width:70px}
@@ -571,7 +572,7 @@ const LOGO = new Image(); LOGO.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhE
 function insta() {
   const l = IG.codigo ? libro(IG.codigo) : null;
   return `<h2>Instagram</h2><p class="sub">Armá historias y publicaciones con el logo de Alquimia. Descargás la imagen, copiás el texto y lo subís desde el celu.</p>
-  <div class="grid2" style="grid-template-columns:1fr 1.1fr;align-items:start"><div>
+  <div class="grid2 igGrid"><div>
   <div class="card"><form class="f" onsubmit="return false" style="grid-template-columns:1fr 1fr">
    <label>Formato<select onchange="IG.formato=this.value;IG.capAuto=true;dibujar()"><option value="historia" ${IG.formato === "historia" ? "selected" : ""}>Historia (vertical)</option><option value="post" ${IG.formato === "post" ? "selected" : ""}>Publicación (feed)</option></select></label>
    <label>Tipo<select onchange="IG.plantilla=this.value;IG.extraAuto=IG.capAuto=true;render()">${Object.entries(PLANT).map(([k, v]) => `<option value="${k}" ${IG.plantilla === k ? "selected" : ""}>${v[1].charAt(0) + v[1].slice(1).toLowerCase()}</option>`).join("")}</select></label>
@@ -587,8 +588,8 @@ function insta() {
    <label>WhatsApp<input value="${esc(D.insta.whatsapp)}" onchange="D.insta.whatsapp=this.value.trim();persist();dibujar()"></label>
    <label class="wide">Frase de cierre<input value="${esc(D.insta.frase)}" onchange="D.insta.frase=this.value.trim();persist();dibujar()"></label></form></div>
   <div class="card"><h3 style="margin-top:0">Texto para la publicación <span class="muted" style="font-size:13px;font-weight:400">(lo escribe solo, podés editarlo)</span></h3><textarea id="igTxt" rows="13" style="width:100%" oninput="IG.capAuto=false;IG.capTxt=this.value"></textarea>
-   <div class="tools" style="margin-top:10px"><button class="b" onclick="otraIdea()">✨ Otra idea</button><button class="b" onclick="descargarImg()">⬇ Descargar imagen</button><button class="b b2" onclick="navigator.clipboard.writeText($('#igTxt').value).then(()=>toast('Texto copiado'))">Copiar texto</button></div>
-   <p class="info">Pasá la imagen al celu (por WhatsApp a vos mismo o por Drive) y subila a Instagram. Pegá el texto en la descripción.</p></div>
+   <div class="tools" style="margin-top:10px"><button class="b" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)" onclick="compartirInsta()">📤 Compartir en Instagram</button><button class="b" onclick="otraIdea()">✨ Otra idea</button><button class="b b2" onclick="descargarImg()">⬇ Descargar imagen</button><button class="b b2" onclick="navigator.clipboard.writeText($('#igTxt').value).then(()=>toast('Texto copiado'))">Copiar texto</button></div>
+   <p class="info"><b>En el celu:</b> tocá "Compartir en Instagram", elegí Instagram (Historia o Publicación) y en la descripción mantené apretado → <b>Pegar</b> (el texto ya queda copiado).<br><b>En la compu:</b> el botón descarga la imagen y copia el texto; subila desde <a href="https://business.facebook.com/latest/composer" target="_blank">Meta Business Suite</a>, que permite publicar y programar historias y posts.</p></div>
   </div><div class="card" style="text-align:center"><canvas id="igCanvas" style="max-width:100%;max-height:78vh;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18)"></canvas></div></div>`;
 }
 insta.after = () => dibujar();
@@ -658,6 +659,22 @@ function textoInsta(l) {
   const intro = {novedad: `📚 ¡Llegó a Alquimia! "${l.titulo}"`, recomendado: `✨ Hoy te recomendamos "${l.titulo}"`, ultimas: `⏳ ¡Últimas unidades de "${l.titulo}"!`,
     oferta: `🔥 Precio especial: "${l.titulo}"`, volvio: `🎉 ¡Volvió "${l.titulo}"!`}[IG.plantilla];
   return `${intro}${l.autor ? "\n✍️ " + l.autor : ""}\n💰 ${of ? money(of) + " (antes " + money(l.precio) + ")" : money(l.precio)}${IG.extra ? "\n📦 " + IG.extra : ""}\n\n${w}\n🔗 Catálogo completo en el link de la bio\n\n${base}${l.autor ? " " + tag(l.autor) : ""} ${tag(l.titulo)}`;
+}
+function nombreImg() { const l = IG.codigo ? libro(IG.codigo) : null; return `Alquimia ${IG.formato} ${IG.plantilla === "top" ? "top ventas" : (l ? l.titulo : "")}.png`.replace(/[^\w áéíóúñÁÉÍÓÚÑ.-]/g, ""); }
+function compartirInsta() {
+  const cv = $("#igCanvas"); if (!cv) return; const txt = $("#igTxt").value;
+  try { navigator.clipboard.writeText(txt); } catch (e) {}
+  const bin = atob(cv.toDataURL("image/png").split(",")[1]); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const file = new File([u8], nombreImg(), {type: "image/png"});
+  if (navigator.canShare && navigator.canShare({files: [file]})) {
+    navigator.share({files: [file], text: txt}).then(() => toast("Listo. El texto ya está copiado: pegalo en la descripción")).catch(e => { if (e.name !== "AbortError") toast("No se pudo compartir"); });
+  } else {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+    modal(`<h3 style="margin-top:0">Imagen descargada y texto copiado ✔</h3><p>Desde la compu, Instagram no deja subir historias directo. Usá <b>Meta Business Suite</b> (gratis):</p>
+     <ol style="line-height:1.7"><li>Abrí Meta Business Suite con la cuenta de Alquimia.</li><li>Tocá <b>Crear historia</b> o <b>Crear publicación</b>.</li><li>Subí la imagen que se descargó (está en <b>Descargas</b>).</li><li>En el texto, apretá <b>Ctrl + V</b> para pegar la descripción.</li></ol>
+     <div class="tools"><a class="b" style="text-decoration:none" href="https://business.facebook.com/latest/composer" target="_blank">Abrir Meta Business Suite</a><button class="b b2" onclick="closeModal()">Cerrar</button></div>
+     <p class="info">Tip: desde el celu, el botón abre Instagram directo con la imagen lista.</p>`);
+  }
 }
 function descargarImg() { const cv = $("#igCanvas"); const l = IG.codigo ? libro(IG.codigo) : null;
   cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `Alquimia ${IG.formato} ${IG.plantilla === "top" ? "top ventas" : (l ? l.titulo : "")}.png`.replace(/[^\w áéíóúñÁÉÍÓÚÑ.-]/g, ""); a.click(); toast("Imagen descargada"); }, "image/png"); }
