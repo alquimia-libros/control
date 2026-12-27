@@ -587,7 +587,7 @@ function insta() {
    <label>WhatsApp<input value="${esc(D.insta.whatsapp)}" onchange="D.insta.whatsapp=this.value.trim();persist();dibujar()"></label>
    <label class="wide">Frase de cierre<input value="${esc(D.insta.frase)}" onchange="D.insta.frase=this.value.trim();persist();dibujar()"></label></form></div>
   <div class="card"><h3 style="margin-top:0">Texto para la publicación <span class="muted" style="font-size:13px;font-weight:400">(lo escribe solo, podés editarlo)</span></h3><textarea id="igTxt" rows="13" style="width:100%" oninput="IG.capAuto=false;IG.capTxt=this.value"></textarea>
-   <div class="tools" style="margin-top:10px"><button class="b" onclick="descargarImg()">⬇ Descargar imagen</button><button class="b b2" onclick="navigator.clipboard.writeText($('#igTxt').value).then(()=>toast('Texto copiado'))">Copiar texto</button></div>
+   <div class="tools" style="margin-top:10px"><button class="b" onclick="otraIdea()">✨ Otra idea</button><button class="b" onclick="descargarImg()">⬇ Descargar imagen</button><button class="b b2" onclick="navigator.clipboard.writeText($('#igTxt').value).then(()=>toast('Texto copiado'))">Copiar texto</button></div>
    <p class="info">Pasá la imagen al celu (por WhatsApp a vos mismo o por Drive) y subila a Instagram. Pegá el texto en la descripción.</p></div>
   </div><div class="card" style="text-align:center"><canvas id="igCanvas" style="max-width:100%;max-height:78vh;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18)"></canvas></div></div>`;
 }
