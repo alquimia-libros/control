@@ -779,6 +779,125 @@ function generarTexto(l, seed) {
 }
 function otraIdea() { IG.seed = (Math.random() * 1e9) | 0; IG.extraAuto = true; IG.capAuto = true; const e = $("#igExtra"); dibujar(); }
 
+/* ---------- ALQUI: asistente ---------- */
+const ALQUI_SVG = `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="10" y="8" width="44" height="50" rx="7" fill="#9B2C2C"/><rect x="16" y="12" width="34" height="42" rx="4" fill="#F5EDDD"/><rect x="10" y="8" width="8" height="50" rx="4" fill="#7a1f1f"/>
+<circle cx="27" cy="29" r="5" fill="#fff"/><circle cx="41" cy="29" r="5" fill="#fff"/><circle cx="28" cy="30" r="2.6" fill="#2b2220"/><circle cx="42" cy="30" r="2.6" fill="#2b2220"/>
+<path d="M27 40 Q34 46 41 40" stroke="#9B2C2C" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="37" r="2.5" fill="#f3b3a5"/><circle cx="46" cy="37" r="2.5" fill="#f3b3a5"/></svg>`;
+const SUGIERE = ["¿Cuánto vendí hoy?", "¿Qué tengo que reponer?", "¿Cómo cargo una venta?", "¿Cuánta plata tengo?", "¿Cómo subo una historia?", "¿Cómo uso la pistola?"];
+const AYUDA = [
+  {k: ["cargar venta","cargo una venta","registrar venta","anotar venta","vendi un libro","como vendo","hacer una venta","nueva venta"], tab: "vender",
+   r: "Para cargar una venta:<br>1. Entrá a <b>💰 Ventas</b>.<br>2. Escaneá el libro con la pistola o escribí parte del título en <b>Libro</b>.<br>3. Poné la cantidad y cómo pagó.<br>4. Tocá <b>Guardar venta</b>.<br>Si hiciste descuento, escribí el precio cobrado; si no, dejalo vacío y usa el de lista. Con <b>Venta rápida</b> tildado se guarda apenas escaneás."},
+  {k: ["cargar compra","compre libros","registrar compra","anotar compra","nueva compra","llegaron libros","pedido"], tab: "comprar",
+   r: "Para cargar una compra:<br>1. Entrá a <b>📦 Compras</b>.<br>2. Escaneá o elegí el libro, poné la cantidad y el costo (si lo dejás vacío usa el de Libros).<br>3. Elegí con qué plata la pagaste:<br>• <b>Plata de reposición</b>: cuando volvés a comprar lo vendido.<br>• <b>Plata propia (aporte)</b>: libros que pusiste de tu bolsillo.<br>• <b>Plata del negocio</b>: títulos nuevos con la parte del negocio.<br>4. Tocá <b>Guardar compra</b>. El stock se suma solo."},
+  {k: ["gasto","pague","bolsas","internet","monotributo","alquiler","luz"], tab: "gastos",
+   r: "Los gastos del local van en <b>🧾 Gastos y retiros</b>: elegí <b>Gasto del local</b>, escribí el detalle y el monto, y guardá. Se descuentan de la <b>plata del negocio</b>."},
+  {k: ["retiro","retirar","sacar plata","sacar dinero","mi sueldo","para mi"], tab: "gastos",
+   r: "Cuando sacás plata para vos, cargalo en <b>🧾 Gastos y retiros</b> eligiendo <b>Retiro para mí</b>. Se descuenta de la <b>plata del dueño</b>."},
+  {k: ["agregar libro","nuevo libro","cargar libro","libro nuevo","alta de libro","sumar un libro"], tab: "libros",
+   r: "Para agregar un libro: entrá a <b>📚 Libros</b> → <b>+ Agregar libro</b>. Completá título, autor, proveedor, costo y precio. En <b>Stock al empezar</b> poné solo los que ya tenías y <u>no</u> cargás en Compras."},
+  {k: ["pistola","codigo de barras","escanear","escaneo","lector","isbn"], tab: "libros",
+   r: "La pistola funciona sola: en cualquier pantalla escaneá un libro y te muestra precio y stock.<br>• Para <b>asignar códigos</b>: Libros → <b>📷 Cargar códigos de barras</b>, y escaneás uno por uno.<br>• En <b>Ventas</b> y <b>Compras</b> escaneás y se completa el libro.<br>Si escaneás uno sin código, te pregunta si es nuevo o a cuál asignárselo."},
+  {k: ["editar","modificar","corregir","me equivoque","borrar","eliminar venta","eliminar compra"], tab: null,
+   r: "En Ventas, Compras y Gastos, abajo está la lista de lo cargado: cada fila tiene <b>Editar</b> y <b>Borrar</b>. Los libros se editan desde <b>📚 Libros</b> → <b>Editar</b>."},
+  {k: ["no lo traigo","no traigo mas","discontinu","eliminar libro","borrar libro","sacar libro"], tab: "libros",
+   r: "Si un libro no lo traés más, no lo borres: en <b>📚 Libros</b> → <b>Editar</b> → <b>¿Lo seguís trayendo?</b> = <b>No</b>. Deja de pedirte reponerlo y no se pierde el historial. Solo se puede borrar un libro que no tenga ventas ni compras."},
+  {k: ["instagram","historia","publicacion","post","publicar","redes"], tab: "insta",
+   r: "Para armar una historia o post: entrá a <b>📸 Instagram</b>, elegí formato, tipo y libro. La app escribe sola la frase y la descripción (tocá <b>✨ Otra idea</b> para otra versión). Después tocá <b>📤 Compartir en Instagram</b>: en el celu abre Instagram con la imagen y el texto queda copiado para pegar."},
+  {k: ["catalogo","catalogolink","agotado en el catalogo"], tab: "catalogo",
+   r: "En <b>🌐 Catálogo online</b> comparás la app con tu CatalogoLink: qué marcar agotado o disponible, precios distintos y libros que faltan en un lado o en el otro."},
+  {k: ["copia","backup","respaldo","exportar","excel"], tab: "datos",
+   r: "En <b>💾 Mis datos y copias</b> podés <b>Descargar copia de seguridad</b> o <b>Exportar todo a Excel</b>. Todo se guarda solo en la nube igual, pero una copia aparte cada tanto nunca está de más."},
+  {k: ["contrasena","clave","password","olvide"], tab: "datos",
+   r: "Para cambiar la contraseña: <b>💾 Mis datos y copias</b> → <b>Cambiar mi contraseña</b>. Te llega un mail con un link. Si te la olvidaste, en la pantalla de ingreso tocá <b>Me olvidé la contraseña</b>."},
+  {k: ["celu","celular","pantalla de inicio","icono","telefono"], tab: null,
+   r: "En el celu abrí el link de la app y:<br>• <b>Android</b>: menú ⋮ → <b>Agregar a la pantalla principal</b>.<br>• <b>iPhone</b>: botón Compartir → <b>Agregar a inicio</b>.<br>Te queda un ícono como cualquier app."},
+  {k: ["diario","mensual","dia por dia","mes a mes","ingresos","egresos"], tab: "diario",
+   r: "En <b>📅 Diario y mensual</b> ves los ingresos y egresos de cada día y de cada mes, con el saldo acumulado. Elegí el año o el mes arriba de cada tabla."},
+  {k: ["diferencia","control de caja","no coincide","no me da"], tab: "inicio",
+   r: "En <b>🏠 Inicio</b> → <b>Control de caja</b>, escribí cuánta plata tenés de verdad (efectivo + banco + Mercado Pago). Si la diferencia no da cero, falta anotar alguna venta, compra, gasto o retiro, o hay un monto mal cargado."},
+  {k: ["que es reposicion","plata de reposicion","para que es la reposicion","reposicion"], tab: "inicio",
+   r: "La <b>plata de reposición</b> es lo que cuesta volver a comprar los libros que vendiste. No se toca: es para pagarle a los proveedores. Cuando repongas, cargá la compra con <b>Plata de reposición</b> y se descuenta."},
+  {k: ["comision","mercado pago","porcentaje","ajustes","% del dueño","plata del negocio","plata del dueno"], tab: "ajustes",
+   r: "En <b>⚙️ Ajustes</b> configurás la comisión de Mercado Pago, la plata con la que arrancaste y qué % de la ganancia es del dueño (el resto va al negocio)."},
+  {k: ["proveedor","editorial","pedido sugerido"], tab: "prov",
+   r: "En <b>🚚 Proveedores</b> ves cada proveedor con lo que le compraste y la plata para reponer. Tocá uno y te arma el <b>pedido sugerido</b>: qué libros y cuántos pedir."},
+  {k: ["salir","cerrar sesion"], tab: null, r: "Para salir, tocá <b>Salir</b> arriba a la derecha, al lado de tu email."}
+];
+let alquiAbierto = false, alquiMsgs = [];
+function alquiHTML() {
+  return `<button id="alquiBtn" onclick="alquiToggle()" title="Preguntale a Alqui" style="position:fixed;right:18px;bottom:18px;width:66px;height:66px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;z-index:40;padding:8px">${ALQUI_SVG}</button>
+  <div id="alquiPanel" style="display:none;position:fixed;right:18px;bottom:96px;width:min(380px,calc(100vw - 24px));height:min(560px,72vh);background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.28);z-index:45;flex-direction:column;overflow:hidden">
+   <div style="background:var(--bordo);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px"><div style="width:38px;height:38px;background:#fff;border-radius:50%;padding:4px">${ALQUI_SVG}</div><div style="flex:1"><b>Alqui</b><div style="font-size:12px;opacity:.85">Tu ayudante de Alquimia</div></div><button onclick="alquiToggle()" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button></div>
+   <div id="alquiChat" style="flex:1;overflow:auto;padding:12px;background:var(--crema2);font-size:14px"></div>
+   <form onsubmit="alquiEnviar(event)" style="display:flex;gap:6px;padding:10px;border-top:1px solid var(--linea)"><input id="alquiIn" placeholder="Preguntame lo que quieras…" autocomplete="off" style="flex:1"><button class="b" style="padding:9px 14px">➤</button></form>
+  </div>`;
+}
+function alquiToggle() { alquiAbierto = !alquiAbierto; $("#alquiPanel").style.display = alquiAbierto ? "flex" : "none";
+  if (alquiAbierto && !alquiMsgs.length) alquiDice(`¡Hola! Soy <b>Alqui</b> 📚. Preguntame cómo hacer algo en la app o datos de tu negocio. Por ejemplo:`, null, SUGIERE);
+  if (alquiAbierto) setTimeout(() => $("#alquiIn").focus(), 50); }
+function alquiPintar() { const c = $("#alquiChat"); if (!c) return;
+  c.innerHTML = alquiMsgs.map(m => m.yo ? `<div style="text-align:right;margin:8px 0"><span style="display:inline-block;background:var(--bordo);color:#fff;padding:8px 12px;border-radius:14px 14px 2px 14px;max-width:85%;text-align:left">${esc(m.t)}</span></div>`
+    : `<div style="margin:8px 0;display:flex;gap:6px;align-items:flex-start"><div style="width:26px;height:26px;flex-shrink:0">${ALQUI_SVG}</div><div style="background:#fff;border:1px solid var(--linea);padding:9px 12px;border-radius:14px 14px 14px 2px;max-width:85%;line-height:1.45">${m.t}
+      ${m.tab ? `<div style="margin-top:8px"><button class="mini" onclick="go('${m.tab}');if(innerWidth<900)alquiToggle()">👉 Llevame ahí</button></div>` : ""}
+      ${m.chips ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${m.chips.map(ch => `<button class="mini" onclick="alquiPregunta(this.textContent)">${esc(ch)}</button>`).join("")}</div>` : ""}</div></div>`).join("");
+  c.scrollTop = c.scrollHeight; }
+function alquiDice(t, tab, chips) { alquiMsgs.push({t, tab, chips}); alquiPintar(); }
+function alquiEnviar(ev) { ev.preventDefault(); const v = $("#alquiIn").value.trim(); if (!v) return; $("#alquiIn").value = ""; alquiPregunta(v); }
+function alquiPregunta(q) { alquiMsgs.push({yo: true, t: q}); alquiPintar(); setTimeout(() => { const [t, tab, chips] = alquiResponder(q); alquiDice(t, tab, chips); }, 250); }
+function buscarLibroEn(q) {
+  const nq = " " + norm(q).replace(/[^a-z0-9 ]/g, " ") + " "; let best = null, bs = 0;
+  for (const l of D.libros) { const nt = norm(l.titulo).replace(/[^a-z0-9 ]/g, " ").trim(); if (!nt) continue;
+    let s = nq.includes(" " + nt + " ") ? 100 + nt.length : 0;
+    if (!s) { const w = nt.split(/\s+/).filter(x => x.length > 3 && !["para","como","cuantos","tengo"].includes(x)); const hit = w.filter(x => nq.includes(" " + x + " ")).length; if (w.length && hit) s = hit / w.length * 50 + hit; }
+    if (s > bs) { bs = s; best = l; } }
+  return bs >= 25 ? best : null;
+}
+function alquiResponder(q) {
+  const n = norm(q).replace(/[¿?¡!.,]/g, " "), C = calc(), has = (...w) => w.some(x => n.includes(x));
+  const hoyS = hoy(), mes = hoyS.slice(0, 7);
+  const resumenVentas = arr => { const t = arr.reduce((a, v) => { const k = vCalc(v); a.u += v.cantidad; a.t += k.total; a.g += k.gan; return a; }, {u: 0, t: 0, g: 0}); return t; };
+  // datos: ventas
+  if (has("vendi", "venta", "vendimos", "facture") && has("hoy", "ayer", "mes", "semana", "cuanto", "cuantos")) {
+    let arr, lab;
+    if (has("ayer")) { const d = new Date(); d.setDate(d.getDate() - 1); const f = d.toISOString().slice(0, 10); arr = D.ventas.filter(v => v.fecha === f); lab = "ayer"; }
+    else if (has("semana")) { const d = new Date(); d.setDate(d.getDate() - 6); const f = d.toISOString().slice(0, 10); arr = D.ventas.filter(v => (v.fecha || "") >= f); lab = "en los últimos 7 días"; }
+    else if (has("mes")) { arr = D.ventas.filter(v => (v.fecha || "").startsWith(mes)); lab = "este mes"; }
+    else { arr = D.ventas.filter(v => v.fecha === hoyS); lab = "hoy"; }
+    const t = resumenVentas(arr);
+    return [t.u ? `${lab.charAt(0).toUpperCase() + lab.slice(1)} vendiste <b>${t.u} ${t.u === 1 ? "libro" : "libros"}</b> por <b>${money(t.t)}</b>, con una ganancia de <b>${money(t.g)}</b>.` : `${lab.charAt(0).toUpperCase() + lab.slice(1)} todavía no hay ventas cargadas.`, "diario", ["¿Cuánto vendí este mes?", "¿Qué tengo que reponer?"]];
+  }
+  // datos: plata
+  if (has("cuanta plata", "cuanto dinero", "cajas", "cuanta guita", "plata tengo", "plata hay") || (has("plata", "dinero") && has("dueno", "negocio", "reposicion", "tengo"))) {
+    return [`Así están las cajas hoy:<br>🟡 Reposición: <b>${money(C.cajaRepos)}</b><br>🟢 Dueño: <b>${money(C.dueno)}</b><br>🔵 Negocio: <b>${money(C.negocio)}</b><br>Total que debería haber: <b>${money(C.total)}</b>`, "inicio", ["¿Qué es la reposición?", "¿Cómo hago un retiro?"]];
+  }
+  // datos: proveedor
+  const prov = proveedores(C).find(p => p.nombre && n.includes(norm(p.nombre)));
+  if (prov) return [`<b>${esc(prov.nombre)}</b>:<br>• Le compraste ${prov.comp} libros (${money(prov.compPesos)}).<br>• Vendiste ${prov.vend} de sus libros.<br>• Plata para reponerle lo vendido: <b>${money(prov.repos)}</b><br>• Ya repuesto: ${money(prov.yaRep)} → falta <b>${money(prov.repos - prov.yaRep)}</b>.`, "prov", null];
+  // datos: reponer
+  if (has("reponer", "repongo", "falta stock", "sin stock", "agotado", "me quede sin") && !has("que es", "plata de reposicion")) {
+    const rep = D.libros.filter(l => C.st[l.codigo].aviso === "REPONER").sort((a, b) => cmpTxt(a.titulo, b.titulo));
+    if (!rep.length) return ["¡Nada para reponer! Todo tiene stock por encima del mínimo. 🙌", null, null];
+    return [`Tenés <b>${rep.length}</b> ${rep.length === 1 ? "libro" : "libros"} para reponer:<br>${rep.slice(0, 10).map(l => `• ${esc(l.titulo)} <span class="muted">(${esc(l.proveedor || "sin proveedor")}, stock ${C.st[l.codigo].stock})</span>`).join("<br>")}${rep.length > 10 ? `<br>…y ${rep.length - 10} más.` : ""}<br>En <b>Proveedores</b> te armo el pedido sugerido.`, "prov", null];
+  }
+  // datos: más vendido
+  if (has("mas vendido", "mas se vende", "mas vendidos", "top")) {
+    const top = D.libros.map(l => ({l, s: C.st[l.codigo]})).filter(x => x.s.vend > 0).sort((a, b) => b.s.vend - a.s.vend).slice(0, 5);
+    return [top.length ? `Los más vendidos:<br>${top.map((x, i) => `${i + 1}. ${esc(x.l.titulo)} — ${x.s.vend} vendidos`).join("<br>")}` : "Todavía no hay ventas cargadas.", "inicio", ["¿Cómo subo una historia?"]];
+  }
+  // datos: un libro
+  const lb = buscarLibroEn(q);
+  if (lb && !has("como cargo", "como agrego", "como hago")) { const s = C.st[lb.codigo];
+    return [`📚 <b>${esc(lb.titulo)}</b>${lb.autor ? " — " + esc(lb.autor) : ""}<br>Stock: <b>${s.stock}</b> · Vendidos: ${s.vend}<br>Precio: <b>${money(lb.precio)}</b> · Costo: ${money(lb.costo)}<br>Proveedor: ${esc(lb.proveedor || "-")}${s.aviso === "REPONER" ? "<br>⚠️ Hay que reponerlo." : ""}`, "libros", null]; }
+  // ayudas
+  let best = null, bs = 0;
+  for (const a of AYUDA) { const s = a.k.reduce((t, k) => t + (n.includes(k) ? k.length : 0), 0); if (s > bs) { bs = s; best = a; } }
+  if (best) return [best.r, best.tab, null];
+  if (has("hola", "buenas", "buen dia")) return ["¡Hola! ¿En qué te ayudo?", null, SUGIERE];
+  if (has("gracias", "genial", "joya")) return ["¡De nada! Cualquier cosa, acá estoy. 📚", null, null];
+  return ["No te entendí bien 🤔. Probá preguntarme de otra forma, o elegí una de estas:", null, SUGIERE];
+}
+document.addEventListener("DOMContentLoaded", () => {});
+
 /* ---------- CATÁLOGO ONLINE ---------- */
 const nCat = s => norm(String(s).replace(/\bt\s*\/\s*([bd])\b/gi, "t$1")).replace(/[^a-z0-9]+/g, " ").trim().replace(/^libro /, "");
 const STOPC = new Set(["de","la","el","los","las","y","en","a","del","un","una","que","tu","su","mi","i"]);
@@ -941,7 +1060,7 @@ function iniciar() {
   firebase.auth().onAuthStateChanged(async u => {
     if (!u) { userId = null; $("#login").style.display = "flex"; setTimeout(() => $("#lgEmail").focus(), 50); return; }
     userId = u.uid; $("#login").style.display = "none"; $("#main").innerHTML = `<p class="muted">Cargando tus datos…</p>`;
-    try { const {d, vacio} = await cargarNube(); D = fix(d); ultimo = snapMap(D); renderEstado(); render(); if (vacio) bienvenida(); }
+    try { const {d, vacio} = await cargarNube(); D = fix(d); ultimo = snapMap(D); renderEstado(); render(); if (!$("#alquiBtn")) document.body.insertAdjacentHTML("beforeend", alquiHTML()); if (vacio) bienvenida(); }
     catch (e) { console.error(e); $("#main").innerHTML = `<div class="banner e">No pude cargar tus datos (${esc(e.code || e.message)}). Revisá internet y <a href="#" onclick="location.reload();return false">probá de nuevo</a>.</div>`; }
   });
 }
