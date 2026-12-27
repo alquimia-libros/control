@@ -114,6 +114,7 @@ input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
+const APP_VERSION = "20261226212647";
 const FBCONF = {"apiKey":"AIzaSyCXDvxgk9mynVxUuxBOCLEJ9_bocoMs3V8","authDomain":"alquimia-libros.firebaseapp.com","projectId":"alquimia-libros","storageBucket":"alquimia-libros.firebasestorage.app","messagingSenderId":"919307709656","appId":"1:919307709656:web:452866bee8cb5b7185bbad"};
 const SEED = {libros: [], ventas: [], compras: [], gastos: []};
 const CATALOGO = {fecha: "26/12/2026", url: "https://catalogolink.com/alquimia-libros/", items: [{"titulo": "Alas De Sangre Rebecca Yarros", "precio": 20000, "agotado": false, "codigo": null}, {"titulo": "50 Proverbios Estoicos", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "76 Felipe Pigna", "precio": 23000, "agotado": false, "codigo": "F76"}, {"titulo": "Antes Que Se Enfríe El Café Toshikazu Kawaguchi", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "Antología Fernando Pessoa", "precio": 8000, "agotado": false, "codigo": null}, {"titulo": "Buscando A Ashley Danielle Steel", "precio": 12000, "agotado": false, "codigo": null}, {"titulo": "Así Habló Zaratustra Nietzsche", "precio": 12000, "agotado": false, "codigo": "Fasi"}, {"titulo": "Caos Magali Tajes", "precio": 13000, "agotado": false, "codigo": "Fcao"}, {"titulo": "Cómo Hacer Que Te Pasen Cosas Buenas Marián Rojas Estapé", "precio": 18000, "agotado": false, "codigo": "Fhac"}, {"titulo": "Crimen Y Castigo Dostoievsky", "precio": 14000, "agotado": false, "codigo": "Fcri"}, {"titulo": "Cuentos Poe", "precio": 13000, "agotado": false, "codigo": "Fcue"}, {"titulo": "Curioso Caso De Benjamín Button", "precio": 9000, "agotado": false, "codigo": "Fcur"}, {"titulo": "De La Tierra A La Luna Julio Verne", "precio": 10000, "agotado": false, "codigo": "Ftie"}, {"titulo": "El Buen Mal Samanta Schweblin", "precio": 21500, "agotado": false, "codigo": "Fbue"}, {"titulo": "El Camino Del Artista", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "El Eternauta", "precio": 23000, "agotado": false, "codigo": "Feter"}, {"titulo": "El Hombre En Busca De Sentido Viktor Frankl", "precio": 16000, "agotado": false, "codigo": "Fhom"}, {"titulo": "El Hombre Más Rico De Babilonia", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "El Hombre Y Sus Símbolos Carl Jung", "precio": 21000, "agotado": false, "codigo": null}, {"titulo": "El Idiota Dostoievsky", "precio": 15000, "agotado": false, "codigo": "Fidi"}, {"titulo": "Libro La Leyenda Del Jinete Sin Cabeza / El Fantasma De Canterville, De Washington Irving / Oscar Wilde", "precio": 9, "agotado": false, "codigo": "Fjin"}, {"titulo": "En Agosto Nos Vemos García Márquez", "precio": 19700, "agotado": false, "codigo": "Fago"}, {"titulo": "Si Lo Crees Lo Creas", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Encuentra Tu Persona Vitamina", "precio": 18000, "agotado": false, "codigo": "Fenc"}, {"titulo": "Este Dolor No Es Mio", "precio": 17000, "agotado": true, "codigo": "Fest"}, {"titulo": "Frankenstein Libertador", "precio": 11000, "agotado": false, "codigo": "Ffra"}, {"titulo": "Hábitos Atómicos", "precio": 18000, "agotado": false, "codigo": "Fhab"}, {"titulo": "Hamblet Shakespeare", "precio": 10000, "agotado": false, "codigo": "Fham"}, {"titulo": "Harry Potter I", "precio": 23000, "agotado": false, "codigo": "Fha1"}, {"titulo": "Harry Potter II", "precio": 23000, "agotado": false, "codigo": "Fha2"}, {"titulo": "La Clase De Griego Han Kang", "precio": 23500, "agotado": false, "codigo": "Fcla"}, {"titulo": "La Disciplina Marcará Tu Destino", "precio": 14000, "agotado": false, "codigo": "Fdis"}, {"titulo": "La Felicidad Rolón", "precio": 19000, "agotado": false, "codigo": "Ffel"}, {"titulo": "La Guerra De Los Mundos", "precio": 11000, "agotado": false, "codigo": "Fgue"}, {"titulo": "La Inteligencia Emocional Daniel Goleman", "precio": 18000, "agotado": false, "codigo": "Femo"}, {"titulo": "La Interpretación De Los Sueños Freud", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "La Paciente Silenciosa", "precio": 18000, "agotado": true, "codigo": null}, {"titulo": "La Soledad Gabriel Rolón", "precio": 19000, "agotado": true, "codigo": "Fsol"}, {"titulo": "La Vegetariana Han Kang", "precio": 21500, "agotado": false, "codigo": null}, {"titulo": "Las Cosas Que Perdímos En El Fuego Mariana Enrique", "precio": 22000, "agotado": true, "codigo": null}, {"titulo": "Los Cuatro Acuerdos", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Peligros De Fumar En La Cama", "precio": 22000, "agotado": false, "codigo": "Fpel"}, {"titulo": "Piensa Y Hágase Rico", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Secretos De La Mente Millonaria", "precio": 16500, "agotado": false, "codigo": null}, {"titulo": "Los Simpson Y La Filosofía", "precio": 16500, "agotado": true, "codigo": "Fsim"}, {"titulo": "Manual De Vida Epicteto", "precio": 15000, "agotado": false, "codigo": "Fepic"}, {"titulo": "Meditaciones Marco Aurelio T/B", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Memorias Del Subsuelo", "precio": 11000, "agotado": false, "codigo": null}, {"titulo": "Mi Psicóloga Me Dijo", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Muchas Vidas Muchos Maestros", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Noticia De Un Secuestro Gabriel García Márquez", "precio": 12000, "agotado": true, "codigo": null}, {"titulo": "Nuestra Parte De Noche Mariana Enriquez", "precio": 38000, "agotado": false, "codigo": null}, {"titulo": "Odisea Homero", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Padre Rico Padre Pobre", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "Rebelión En La Granja Orwell", "precio": 9000, "agotado": true, "codigo": null}, {"titulo": "Recupera Tu Mente, Reconquista Tu Vida - Marian Rojas Estapé", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "El Contrato Social - Rousseau - Tomo I - Gredos", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Sobre La Brevedad De La Vida Séneca", "precio": 15000, "agotado": false, "codigo": "Fsen"}, {"titulo": "Todo Mafalda", "precio": 34000, "agotado": true, "codigo": "Fmaf"}, {"titulo": "Tras Las Huellas De Su Padre Danielle Steel", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "Túnel Ernesto Sabato", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Veinte Mil Leguas De Viaje Submarino", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Noches Blancas Dostoievski", "precio": 8000, "agotado": true, "codigo": null}, {"titulo": "Relato De Un Náufrago - Debolsillo - Gabriel Garcia Marquez", "precio": 11000, "agotado": true, "codigo": null}, {"titulo": "El Juniormista", "precio": 16000, "agotado": true, "codigo": "Falq"}, {"titulo": "Bushido El Alma De Japón", "precio": 10000, "agotado": true, "codigo": null}, {"titulo": "Harry Potter III", "precio": 23000, "agotado": false, "codigo": "Fha3"}, {"titulo": "1984 Orwell", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "El Monje Que Vendió Su Ferrari - Sharman Robin", "precio": 14000, "agotado": true, "codigo": null}, {"titulo": "La Biblioteca De Media Noche", "precio": 17000, "agotado": true, "codigo": "Fbib"}, {"titulo": "La Casa De Los Espíritus Isabel Allende", "precio": 25000, "agotado": true, "codigo": "Fcas"}, {"titulo": "El Club De Las 5 Am", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Amanecer En La Cosecha Suzanne Collins.", "precio": 25000, "agotado": true, "codigo": null}, {"titulo": "De Mi Para Mi Vol 1", "precio": 18000, "agotado": true, "codigo": "Fdem"}, {"titulo": "Cadáver Exquisito", "precio": 17000, "agotado": true, "codigo": "Fcad"}, {"titulo": "El Duelo Grabiel Rolón", "precio": 17000, "agotado": true, "codigo": "Fdue"}, {"titulo": "El Poder De Las Palabras Mariano Sigman", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Meditaciones Marco Aurelio T/D", "precio": 20000, "agotado": true, "codigo": "Fmed"}]};
@@ -142,6 +143,7 @@ function fix(d) {
   for (const k of ["libros", "ventas", "compras", "gastos"]) d[k] = (d[k] || []).map(x => Object.assign({id: uid()}, x));
   d.libros.forEach(l => { if (l.activo === undefined) l.activo = true; });
   d.catVinculos = d.catVinculos || {};
+  if (d.config.nombre === undefined) d.config.nombre = "David";
   d.insta = Object.assign({usuario: "", whatsapp: "3772 69-4726", frase: "Pedilo por WhatsApp o desde el link de la bio"}, d.insta || {});
   return d;
 }
@@ -152,7 +154,7 @@ function snapMap(d) { const m = {}; for (const c of COLS) for (const x of d[c]) 
 function persist(msg) {
   D.savedAt = new Date().toISOString();
   clearTimeout(syncTimer); syncTimer = setTimeout(sync, 300); estadoNube = "pend";
-  renderEstado(); if (msg) toast(msg);
+  renderEstado(); if (msg) toast(msg); if (typeof juniorBadge === "function") juniorBadge();
 }
 async function sync() {
   if (!userId) return; if (syncing) { pendiente = true; return; }
@@ -216,7 +218,7 @@ function proveedores(C) {
 const TABS = [["inicio","🏠","Inicio"],["vender","💰","Ventas"],["comprar","📦","Compras"],["gastos","🧾","Gastos y retiros"],
   ["libros","📚","Libros"],["prov","🚚","Proveedores"],["diario","📅","Diario y mensual"],["insta","📸","Instagram"],["catalogo","🌐","Catálogo online"],["datos","💾","Mis datos y copias"],["ajustes","⚙️","Ajustes"]];
 function renderNav() { $("#nav").innerHTML = TABS.map(([k, i, t]) => `<button class="${tab === k ? "on" : ""}" onclick="go('${k}')"><span class="ico">${i}</span><span class="txt">${t}</span></button>`).join(""); }
-function go(k) { tab = k; renderNav(); render(); window.scrollTo(0, 0); }
+function go(k) { tab = k; renderNav(); render(); window.scrollTo(0, 0); if (typeof juniorTab === "function") juniorTab(k); }
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2200); }
 function modal(html) { $("#modalBox").innerHTML = html; $("#modal").classList.add("on"); }
 function closeModal() { $("#modal").classList.remove("on"); }
@@ -252,7 +254,7 @@ function inicio(C) {
   ${caja("c4", "Total que debería haber", C.total, "Suma de las 3 cajas")}</div>
   <div class="grid2" style="margin-top:16px">
    <div class="card"><h3 style="margin-top:0">Control de caja</h3>
-    <label>Plata que tengo HOY (efectivo + banco + Mercado Pago)<input id="cajaReal" inputmode="decimal" value="${cajaReal ?? ""}" placeholder="Escribí el total" onchange="D.cajaReal=this.value===''?null:num(this.value);persist('Guardado');render()"></label>
+    <label>Plata que tengo HOY (efectivo + banco + Mercado Pago)<input id="cajaReal" inputmode="decimal" value="${cajaReal ?? ""}" placeholder="Escribí el total" onchange="D.cajaReal=this.value===''?null:num(this.value);D.config.cajaFecha=new Date().toISOString();persist('Guardado');render()"></label>
     <div class="calc"><span>Debería haber: <b>${money(C.total)}</b></span>
     ${dif === null ? `<span class="muted">Cargá la plata real para controlar.</span>` : `<span>Diferencia: <b class="${Math.abs(dif) < 1 ? "" : "neg"}">${money(dif)}</b> ${Math.abs(dif) < 1 ? '<span class="tag v">Coincide</span>' : '<span class="tag r">Falta anotar algo</span>'}</span>`}</div></div>
    <div class="card"><h3 style="margin-top:0">Este mes (${MESES[+mes.slice(5) - 1]})</h3>
@@ -661,7 +663,7 @@ function textoInsta(l) {
   return `${intro}${l.autor ? "\n✍️ " + l.autor : ""}\n💰 ${of ? money(of) + " (antes " + money(l.precio) + ")" : money(l.precio)}${IG.extra ? "\n📦 " + IG.extra : ""}\n\n${w}\n🔗 Catálogo completo en el link de la bio\n\n${base}${l.autor ? " " + tag(l.autor) : ""} ${tag(l.titulo)}`;
 }
 function nombreImg() { const l = IG.codigo ? libro(IG.codigo) : null; return `Alquimia ${IG.formato} ${IG.plantilla === "top" ? "top ventas" : (l ? l.titulo : "")}.png`.replace(/[^\w áéíóúñÁÉÍÓÚÑ.-]/g, ""); }
-function compartirInsta() {
+function compartirInsta() { D.insta.ultimaPub = new Date().toISOString(); persist();
   const cv = $("#igCanvas"); if (!cv) return; const txt = $("#igTxt").value;
   try { navigator.clipboard.writeText(txt); } catch (e) {}
   const bin = atob(cv.toDataURL("image/png").split(",")[1]); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
@@ -676,7 +678,7 @@ function compartirInsta() {
      <p class="info">Tip: desde el celu, el botón abre Instagram directo con la imagen lista.</p>`);
   }
 }
-function descargarImg() { const cv = $("#igCanvas"); const l = IG.codigo ? libro(IG.codigo) : null;
+function descargarImg() { D.insta.ultimaPub = new Date().toISOString(); persist(); const cv = $("#igCanvas"); const l = IG.codigo ? libro(IG.codigo) : null;
   cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `Alquimia ${IG.formato} ${IG.plantilla === "top" ? "top ventas" : (l ? l.titulo : "")}.png`.replace(/[^\w áéíóúñÁÉÍÓÚÑ.-]/g, ""); a.click(); toast("Imagen descargada"); }, "image/png"); }
 LOGO.onload = () => { if (tab === "insta") dibujar(); };
 
@@ -780,12 +782,15 @@ function generarTexto(l, seed) {
 function otraIdea() { IG.seed = (Math.random() * 1e9) | 0; IG.extraAuto = true; IG.capAuto = true; const e = $("#igExtra"); dibujar(); }
 
 /* ---------- ALQUI: asistente ---------- */
-const ALQUI_SVG = `<svg viewBox="0 0 64 64" width="100%" height="100%"><line x1="32" y1="4" x2="32" y2="12" stroke="#7a1f1f" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="4" r="3.5" fill="#f0c04a"/>
-<rect x="9" y="12" width="46" height="40" rx="12" fill="#9B2C2C"/><rect x="5" y="26" width="6" height="12" rx="3" fill="#7a1f1f"/><rect x="53" y="26" width="6" height="12" rx="3" fill="#7a1f1f"/>
-<rect x="15" y="18" width="34" height="27" rx="9" fill="#F5EDDD"/><circle cx="25" cy="30" r="5.5" fill="#2b2220"/><circle cx="39" cy="30" r="5.5" fill="#2b2220"/><circle cx="26.8" cy="28.2" r="1.8" fill="#fff"/><circle cx="40.8" cy="28.2" r="1.8" fill="#fff"/>
-<path d="M26 38 Q32 43 38 38" stroke="#9B2C2C" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="19.5" cy="37" r="2.3" fill="#f3b3a5"/><circle cx="44.5" cy="37" r="2.3" fill="#f3b3a5"/>
-<rect x="20" y="52" width="24" height="8" rx="3" fill="#7a1f1f"/><rect x="24" y="54" width="16" height="3" rx="1.5" fill="#F5EDDD"/></svg>`;
-const SUGIERE = ["¿Cuánto vendí hoy?", "¿Qué tengo que reponer?", "¿Cómo cargo una venta?", "¿Cuánta plata tengo?", "¿Cómo subo una historia?", "¿Cómo uso la pistola?", "¿Cuántos libros tengo?", "¿Qué sabés hacer?"];
+const ALQUI_SVG = `<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="31" fill="#F5EDDD"/>
+<path d="M10 64 Q12 46 32 45 Q52 46 54 64 Z" fill="#9B2C2C"/><path d="M26 45 L32 53 L38 45 Z" fill="#fff"/>
+<rect x="27" y="38" width="10" height="9" rx="3" fill="#e9b58e"/>
+<ellipse cx="32" cy="27" rx="14" ry="16" fill="#f2c39c"/><ellipse cx="18" cy="28" rx="2.6" ry="4" fill="#e9b58e"/><ellipse cx="46" cy="28" rx="2.6" ry="4" fill="#e9b58e"/>
+<path d="M17 24 Q16 9 32 9 Q48 9 47 24 Q44 15 36 15 Q31 19 21 17 Q18 20 17 24 Z" fill="#4a2c1d"/>
+<ellipse cx="26" cy="28" rx="2.3" ry="2.8" fill="#2b2220"/><ellipse cx="38" cy="28" rx="2.3" ry="2.8" fill="#2b2220"/><circle cx="26.8" cy="27" r=".8" fill="#fff"/><circle cx="38.8" cy="27" r=".8" fill="#fff"/>
+<path d="M22.5 23.5 Q26 21.8 29 23.3" stroke="#4a2c1d" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M35 23.3 Q38 21.8 41.5 23.5" stroke="#4a2c1d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M26 35 Q32 40.5 38 35" stroke="#9b3a2c" stroke-width="2" fill="#fff" stroke-linecap="round"/><circle cx="22" cy="33" r="2.2" fill="#f0a08a" opacity=".6"/><circle cx="42" cy="33" r="2.2" fill="#f0a08a" opacity=".6"/></svg>`;
+const SUGIERE = ["¿Qué me falta?", "¿Cuánto vendí hoy?", "¿Qué tengo que reponer?", "¿Cómo cargo una venta?", "¿Cuánta plata tengo?", "¿Cómo subo una historia?", "¿Cómo uso la pistola?", "¿Cuántos libros tengo?", "¿Qué sabés hacer?"];
 const AYUDA = [
   {k: ["cargar venta","cargo una venta","registrar venta","anotar venta","vendi un libro","como vendo","hacer una venta","nueva venta"], tab: "vender",
    r: "Para cargar una venta:<br>1. Entrá a <b>💰 Ventas</b>.<br>2. Escaneá el libro con la pistola o escribí parte del título en <b>Libro</b>.<br>3. Poné la cantidad y cómo pagó.<br>4. Tocá <b>Guardar venta</b>.<br>Si hiciste descuento, escribí el precio cobrado; si no, dejalo vacío y usa el de lista. Con <b>Venta rápida</b> tildado se guarda apenas escaneás."},
@@ -859,21 +864,57 @@ const AYUDA = [
   {k: ["otra compu","otro dispositivo","desde el celu y la compu","dos dispositivos"], tab: null, r: "Podés entrar desde cualquier compu o celu con el mismo link, email y contraseña: los datos son los mismos en todos lados."},
   {k: ["no veo los cambios","version nueva","actualizar la app","no se actualiza"], tab: null, r: "Si no ves una mejora nueva, recargá la página con <b>Ctrl + F5</b> en la compu, o cerrá y volvé a abrir en el celu."},
   {k: ["arranque","plata con la que arranque","plata inicial"], tab: "ajustes", r: "En <b>⚙️ Ajustes</b> → <b>Plata con la que arrancaste</b>: lo que tenías al empezar a usar la app. Se suma a la caja del negocio."},
-  {k: ["quien sos","que sabes","que podes hacer","ayuda","junior","como te llamas"], tab: null, r: "Soy <b>Junior</b> 🤖. Sé usar toda la app: ventas, compras, gastos, libros, pistola, proveedores, diario y mensual, Instagram, catálogo, copias y ajustes. Y te digo datos: cuánto vendiste, cuánta plata hay, qué reponer, stock y precio de un libro o cuánto reponerle a un proveedor."}
+  {k: ["quien sos","que sabes","que podes hacer","ayuda","junior","como te llamas"], tab: null, r: "Soy <b>Junior</b> 👋. Sé usar toda la app: ventas, compras, gastos, libros, pistola, proveedores, diario y mensual, Instagram, catálogo, copias y ajustes. Y te digo datos: cuánto vendiste, cuánta plata hay, qué reponer, stock y precio de un libro o cuánto reponerle a un proveedor."}
 ];
 let alquiAbierto = false, alquiMsgs = [];
+const TIPS = {inicio: "Acá ves de quién es la plata. Si tenés un minuto, cargá la plata real en Control de caja.",
+  vender: "¡A vender! Escaneá el libro o escribí el título. Con Venta rápida se guarda solo.", comprar: "¿Llegaron libros? Acordate de elegir con qué plata los pagaste.",
+  gastos: "Gasto del local sale del negocio; retiro para vos, de tu parte.", libros: "Buscá cualquier libro acá. Los que no traés más, marcalos con 'No'.",
+  prov: "Tocá un proveedor y te armo el pedido sugerido.", diario: "Mirá cómo te fue día por día y mes a mes.",
+  insta: "Elegí un libro y te escribo la publicación. ¿Otra idea? Tocá ✨.", catalogo: "Fijate si hay algo para corregir en CatalogoLink.",
+  datos: "Hacé una copia de seguridad cada tanto, por las dudas.", ajustes: "Acá ponés tu nombre, la comisión de Mercado Pago y el % del dueño."};
+function saludo() { const h = new Date().getHours(), n = (D && D.config.nombre) ? " " + D.config.nombre : ""; return (h < 13 ? "¡Buen día" : h < 20 ? "¡Buenas tardes" : "¡Buenas noches") + n + "!"; }
+function diasDesde(iso) { return iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 864e5) : 999; }
+function pendientes() {
+  if (!D) return []; const C = calc(), p = [], L = D.libros, act = L.filter(l => l.activo);
+  const sinCosto = act.filter(l => !l.costo).length, sinProv = act.filter(l => !(l.proveedor || "").trim()).length, neg = L.filter(l => C.st[l.codigo].stock < 0).length;
+  const sinBar = act.filter(l => !limpiaBarras(l.barras)).length, rep = act.filter(l => C.st[l.codigo].aviso === "REPONER").length, bajoCosto = act.filter(l => l.precio && l.costo && l.precio <= l.costo).length;
+  const sinFecha = D.compras.filter(c => !c.fecha).length + D.ventas.filter(v => !v.fecha).length;
+  if (neg) p.push({t: `${neg} ${neg === 1 ? "libro tiene" : "libros tienen"} <b>stock negativo</b>: falta cargar su compra o el stock al empezar.`, tab: "libros"});
+  if (sinCosto) p.push({t: `${sinCosto} ${sinCosto === 1 ? "libro no tiene" : "libros no tienen"} <b>costo</b>: sin eso no puedo calcular la ganancia.`, tab: "libros"});
+  if (bajoCosto) p.push({t: `${bajoCosto} ${bajoCosto === 1 ? "libro tiene" : "libros tienen"} el <b>precio igual o menor al costo</b>.`, tab: "libros"});
+  if (sinProv) p.push({t: `${sinProv} ${sinProv === 1 ? "libro no tiene" : "libros no tienen"} <b>proveedor</b> cargado.`, tab: "libros"});
+  if (sinFecha) p.push({t: `Hay ${sinFecha} ${sinFecha === 1 ? "movimiento" : "movimientos"} <b>sin fecha</b> (no aparecen en el diario).`, tab: "comprar"});
+  if (rep) p.push({t: `Tenés <b>${rep} ${rep === 1 ? "libro" : "libros"} para reponer</b>. En Proveedores te armo el pedido.`, tab: "prov"});
+  if (sinBar && sinBar < act.length) p.push({t: `${sinBar} libros todavía no tienen <b>código de barras</b>.`, tab: "libros"});
+  else if (sinBar && act.length) p.push({t: `Ningún libro tiene <b>código de barras</b> todavía. Cargalos con la pistola en Libros → 📷.`, tab: "libros"});
+  if (diasDesde(D.config.cajaFecha) >= 1) p.push({t: `Hoy todavía no <b>controlaste la caja</b>. Cargá la plata real en Inicio.`, tab: "inicio"});
+  if (diasDesde(D.config.ultimaCopia) >= 7) p.push({t: `Hace ${D.config.ultimaCopia ? diasDesde(D.config.ultimaCopia) + " días" : "mucho"} que no hacés una <b>copia de seguridad</b>.`, tab: "datos"});
+  if (diasDesde(D.insta.ultimaPub) >= 3) p.push({t: `Hace ${D.insta.ultimaPub ? diasDesde(D.insta.ultimaPub) + " días" : "rato"} que no armás una <b>historia de Instagram</b>. ¿Hacemos una?`, tab: "insta"});
+  if (!D.insta.usuario) p.push({t: `Falta poner el <b>usuario de Instagram</b> de Alquimia.`, tab: "insta"});
+  if (!D.config.nombre) p.push({t: `Decime tu <b>nombre</b> en Ajustes así te saludo bien. 😊`, tab: "ajustes"});
+  return p;
+}
+function juniorBadge() { const b = $("#alquiBadge"); if (!b) return; const n = pendientes().length; b.textContent = n; b.style.display = n ? "flex" : "none"; }
+let tipTimer = null;
+function juniorDice(t, ms) { const tp = $("#alquiTip"); if (!tp || alquiAbierto) return; tp.innerHTML = t; tp.style.display = "block"; clearTimeout(tipTimer); tipTimer = setTimeout(() => { tp.style.display = "none"; }, ms || 6000); }
+function juniorTab(k) { juniorBadge(); if (!D || D.config.juniorHabla === false) return;
+  const pend = pendientes().filter(x => x.tab === k); juniorDice(`${saludo()} ${TIPS[k] || ""}${pend.length ? "<br>⚠️ " + pend[0].t : ""}`, pend.length ? 8000 : 6000); }
 function alquiHTML() {
-  return `<div id="alquiTip" onclick="alquiToggle()" style="position:fixed;right:92px;bottom:34px;background:#fff;border:2px solid var(--bordo);color:var(--bordo);border-radius:16px 16px 4px 16px;padding:7px 12px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:40;cursor:pointer;white-space:nowrap">¡Hola! Soy Junior 🤖 ¿Te ayudo?</div>
-  <button id="alquiBtn" onclick="alquiToggle()" title="Preguntale a Junior" style="position:fixed;right:18px;bottom:18px;width:66px;height:66px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;z-index:40;padding:8px">${ALQUI_SVG}</button>
+  return `<div id="alquiTip" onclick="alquiToggle()" style="position:fixed;right:92px;bottom:26px;max-width:min(300px,calc(100vw - 120px));background:#fff;border:2px solid var(--bordo);color:var(--tinta);border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:13px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:40;cursor:pointer">¡Hola! Soy <b>Junior</b> 👋 ¿Te ayudo?</div>
+  <button id="alquiBtn" onclick="alquiToggle()" title="Preguntale a Junior" style="position:fixed;right:18px;bottom:18px;width:66px;height:66px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;z-index:40;padding:3px">${ALQUI_SVG}<span id="alquiBadge" style="position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#d93025;color:#fff;font-size:12px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff">0</span></button>
   <div id="alquiPanel" style="display:none;position:fixed;right:18px;bottom:96px;width:min(380px,calc(100vw - 24px));height:min(560px,72vh);background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.28);z-index:45;flex-direction:column;overflow:hidden">
-   <div style="background:var(--bordo);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px"><div style="width:38px;height:38px;background:#fff;border-radius:50%;padding:4px">${ALQUI_SVG}</div><div style="flex:1"><b style="font-size:16px">Junior 🤖</b><div style="font-size:12px;opacity:.85">Tu ayudante de Alquimia</div></div><button onclick="alquiToggle()" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button></div>
+   <div style="background:var(--bordo);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px"><div style="width:40px;height:40px;background:#fff;border-radius:50%;padding:1px">${ALQUI_SVG}</div><div style="flex:1"><b style="font-size:16px">Junior 👋</b><div style="font-size:12px;opacity:.85">Tu ayudante de Alquimia</div></div><button onclick="D.config.juniorHabla=D.config.juniorHabla===false;persist();this.textContent=D.config.juniorHabla===false?'🔕':'🔔';toast(D.config.juniorHabla===false?'Junior no va a hablar al cambiar de sección':'Junior vuelve a saludarte')" title="Que salude o no al cambiar de sección" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer">${D && D.config.juniorHabla === false ? "🔕" : "🔔"}</button><button onclick="alquiToggle()" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button></div>
    <div id="alquiChat" style="flex:1;overflow:auto;padding:12px;background:var(--crema2);font-size:14px"></div>
    <form onsubmit="alquiEnviar(event)" style="display:flex;gap:6px;padding:10px;border-top:1px solid var(--linea)"><input id="alquiIn" placeholder="Preguntame lo que quieras…" autocomplete="off" style="flex:1"><button class="b" style="padding:9px 14px">➤</button></form>
   </div>`;
 }
 function alquiToggle() { alquiAbierto = !alquiAbierto; $("#alquiPanel").style.display = alquiAbierto ? "flex" : "none"; const tp = $("#alquiTip"); if (tp) tp.style.display = alquiAbierto ? "none" : "block";
-  if (alquiAbierto && !alquiMsgs.length) alquiDice(`¡Hola! Soy <b>Junior</b> 🤖, el ayudante de Alquimia. Preguntame cómo hacer algo en la app o datos de tu negocio. Por ejemplo:`, null, SUGIERE);
-  if (alquiAbierto) setTimeout(() => $("#alquiIn").focus(), 50); }
+  if (alquiAbierto && !alquiMsgs.length) { const p = pendientes();
+    alquiDice(`${saludo()} Soy <b>Junior</b> 👋, tu ayudante de Alquimia.${p.length ? ` Te recuerdo ${p.length === 1 ? "una cosa" : p.length + " cosas"}:` : " Preguntame lo que necesites:"}`, null, p.length ? null : SUGIERE);
+    p.slice(0, 6).forEach(x => alquiDice("📌 " + x.t, x.tab, null));
+    if (p.length) alquiDice("¿En qué más te ayudo?", null, SUGIERE); }
+  if (alquiAbierto) setTimeout(() => $("#alquiIn").focus(), 50); juniorBadge(); }
 function alquiPintar() { const c = $("#alquiChat"); if (!c) return;
   c.innerHTML = alquiMsgs.map(m => m.yo ? `<div style="text-align:right;margin:8px 0"><span style="display:inline-block;background:var(--bordo);color:#fff;padding:8px 12px;border-radius:14px 14px 2px 14px;max-width:85%;text-align:left">${esc(m.t)}</span></div>`
     : `<div style="margin:8px 0;display:flex;gap:6px;align-items:flex-start"><div style="width:26px;height:26px;flex-shrink:0">${ALQUI_SVG}</div><div style="background:#fff;border:1px solid var(--linea);padding:9px 12px;border-radius:14px 14px 14px 2px;max-width:85%;line-height:1.45">${m.t}
@@ -895,6 +936,8 @@ function alquiResponder(q) {
   const n = norm(q).replace(/[¿?¡!.,]/g, " "), C = calc(), has = (...w) => w.some(x => n.includes(x));
   const hoyS = hoy(), mes = hoyS.slice(0, 7);
   const resumenVentas = arr => { const t = arr.reduce((a, v) => { const k = vCalc(v); a.u += v.cantidad; a.t += k.total; a.g += k.gan; return a; }, {u: 0, t: 0, g: 0}); return t; };
+  if (has("recorda", "pendiente", "falta", "que me falta", "avisos", "que tengo que hacer")) { const p = pendientes();
+    return [p.length ? "Esto es lo que te falta:<br>" + p.map(x => "📌 " + x.t).join("<br>") : "¡Está todo al día! 🙌", p.length ? p[0].tab : null, null]; }
   // datos: ventas
   if (has("vendi", "venta", "vendimos", "facture") && has("hoy", "ayer", "mes", "semana", "cuanto", "cuantos")) {
     let arr, lab;
@@ -1018,7 +1061,7 @@ function datos() {
    <div class="tools"><button class="b b2" onclick="cambiarPass()">Cambiar mi contraseña</button><button class="b b2" onclick="salir()">Salir</button></div>
    <p class="info">Para cambiar la contraseña te llega un mail con un link.</p></div>
   <div class="card"><h3 style="margin-top:0">💾 Copias de seguridad</h3><p>Aunque todo está en la nube, cada tanto conviene guardar una copia aparte (en el celu, Drive o un pendrive).</p>
-   <div class="tools"><button class="b b2" onclick="descargar(JSON.stringify(D,null,1),'Alquimia copia ' + hoy() + '.json','application/json')">Descargar copia de seguridad</button>
+   <div class="tools"><button class="b b2" onclick="D.config.ultimaCopia=new Date().toISOString();persist();descargar(JSON.stringify(D,null,1),'Alquimia copia ' + hoy() + '.json','application/json')">Descargar copia de seguridad</button>
    <button class="b b2" onclick="exportarExcel()">Exportar todo a Excel</button><button class="b b2" onclick="$('#fileIn').click()">Cargar una copia (reemplaza todo)</button></div></div>
   <div class="card"><h3 style="margin-top:0">Resumen de lo cargado</h3><p>${D.libros.length} libros · ${D.ventas.length} ventas · ${D.compras.length} compras · ${D.gastos.length} gastos y retiros. Último cambio: ${D.savedAt ? new Date(D.savedAt).toLocaleString("es-AR") : "-"}</p></div>`;
 }
@@ -1052,7 +1095,7 @@ async function reconectar() {
 function idb() { return new Promise((ok, no) => { const r = indexedDB.open("alquimia", 1); r.onupgradeneeded = () => r.result.createObjectStore("h"); r.onsuccess = () => ok(r.result); r.onerror = no; }); }
 async function guardarHandle(h) { try { const db = await idb(); db.transaction("h", "readwrite").objectStore("h").put(h, "datos"); } catch (e) {} }
 async function leerHandle() { try { const db = await idb(); return await new Promise(ok => { const q = db.transaction("h").objectStore("h").get("datos"); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); } catch (e) { return null; } }
-function exportarExcel() {
+function exportarExcel() { D.config.ultimaCopia = new Date().toISOString(); persist();
   const C = calc(); const x = s => esc(s);
   const cell = v => typeof v === "number" ? `<Cell><Data ss:Type="Number">${v}</Data></Cell>` : `<Cell><Data ss:Type="String">${x(v)}</Data></Cell>`;
   const hoja = (n, cab, filas) => `<Worksheet ss:Name="${n}"><Table><Row>${cab.map(c => `<Cell ss:StyleID="h"><Data ss:Type="String">${x(c)}</Data></Cell>`).join("")}</Row>${filas.map(f => `<Row>${f.map(cell).join("")}</Row>`).join("")}</Table></Worksheet>`;
@@ -1071,6 +1114,7 @@ function exportarExcel() {
 function ajustes() {
   const c = D.config;
   return `<h2>Ajustes</h2><p class="sub">Se completan una vez. Podés cambiarlos cuando quieras.</p><div class="card"><form class="f" onsubmit="event.preventDefault();guardarAjustes()">
+   <label>Tu nombre (para que Junior te salude)<input id="aNom" value="${esc(c.nombre || "")}"></label>
    <label>Comisión de Mercado Pago (%)<input id="aCom" inputmode="decimal" value="${+(c.comision * 100).toFixed(2)}"></label>
    <label>Plata con la que arrancaste<input id="aArr" inputmode="decimal" value="${c.arranque}"></label>
    <label>% de la ganancia para el dueño<input id="aPct" inputmode="decimal" value="${Math.round(c.pctDueno * 100)}"></label>
@@ -1078,7 +1122,7 @@ function ajustes() {
    <div><button class="b">Guardar ajustes</button></div></form></div>`;
 }
 function guardarAjustes() {
-  D.config.comision = num(val("aCom")) / 100; D.config.arranque = num(val("aArr")); D.config.pctDueno = Math.min(100, Math.max(0, num(val("aPct")))) / 100;
+  D.config.nombre = val("aNom").trim(); D.config.comision = num(val("aCom")) / 100; D.config.arranque = num(val("aArr")); D.config.pctDueno = Math.min(100, Math.max(0, num(val("aPct")))) / 100;
   persist("Ajustes guardados"); render();
 }
 
@@ -1113,12 +1157,18 @@ function iniciar() {
   firebase.auth().onAuthStateChanged(async u => {
     if (!u) { userId = null; $("#login").style.display = "flex"; setTimeout(() => $("#lgEmail").focus(), 50); return; }
     userId = u.uid; $("#login").style.display = "none"; $("#main").innerHTML = `<p class="muted">Cargando tus datos…</p>`;
-    try { const {d, vacio} = await cargarNube(); D = fix(d); ultimo = snapMap(D); renderEstado(); render(); if (!$("#alquiBtn")) document.body.insertAdjacentHTML("beforeend", alquiHTML()); if (vacio) bienvenida(); }
+    try { const {d, vacio} = await cargarNube(); D = fix(d); ultimo = snapMap(D); renderEstado(); render(); if (!$("#alquiBtn")) document.body.insertAdjacentHTML("beforeend", alquiHTML()); juniorBadge(); setTimeout(() => { const p = pendientes(); juniorDice(`${saludo()} Soy <b>Junior</b> 👋.${p.length ? ` Tengo ${p.length} ${p.length === 1 ? "cosa" : "cosas"} para recordarte. Tocame 👉` : " ¿Te ayudo en algo?"}`, 9000); }, 800); if (vacio) bienvenida(); }
     catch (e) { console.error(e); $("#main").innerHTML = `<div class="banner e">No pude cargar tus datos (${esc(e.code || e.message)}). Revisá internet y <a href="#" onclick="location.reload();return false">probá de nuevo</a>.</div>`; }
   });
 }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 const raw0 = null;
+async function revisarVersion() {
+  if (location.protocol !== "https:") return;
+  try { const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text(); const m = t.match(/APP_VERSION = "([^"]+)"/);
+    if (m && m[1] !== APP_VERSION && !$("#nuevaVer")) document.body.insertAdjacentHTML("beforeend", `<div id="nuevaVer" style="position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#2f7d4a;color:#fff;padding:10px 16px;border-radius:30px;z-index:70;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:14px">✨ Hay una versión nueva de la app <button class="mini" style="margin-left:8px" onclick="if(estadoNube==='ok')location.reload();else toast('Esperá a que termine de guardar')">Actualizar</button></div>`);
+  } catch (e) {} }
+setTimeout(revisarVersion, 4000); setInterval(revisarVersion, 5 * 60 * 1000);
 iniciar();
 </script>
 </body>
