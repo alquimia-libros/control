@@ -84,7 +84,13 @@ tfoot td{font-weight:700;background:var(--crema);border-top:2px solid var(--line
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--linea);border-radius:10px}
 .scroll th{top:0}
 .muted{color:var(--gris)}
-.igGrid{grid-template-columns:1fr 1.1fr;align-items:start}.catLink{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;margin-bottom:18px;border:2px solid var(--bordo)}.catLink:hover{filter:brightness(.97)}
+.igGrid{grid-template-columns:1fr 1.1fr;align-items:start}.admRow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea);flex-wrap:wrap}.admRow:last-child{border-bottom:0}
+.admImg{width:52px;height:70px;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#b9483f,#4a1414);display:flex;align-items:center;justify-content:center;flex:none;font-size:22px;position:relative}
+.admImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.admInfo{flex:1 1 200px;display:flex;flex-direction:column;gap:3px;min-width:0}.admInfo b{font-size:15px}
+.admP{width:120px;flex:none}.admP input{width:100%}.admBtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.admBtns .b{padding:7px 10px;font-size:13px}
+.chk{flex-direction:row!important;align-items:center;gap:5px;font-size:13px;white-space:nowrap}
+.catLink{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;margin-bottom:18px;border:2px solid var(--bordo)}.catLink:hover{filter:brightness(.97)}
 .verCat{margin-left:auto;margin-right:10px;background:#fff;color:var(--bordo);border-radius:20px;padding:7px 14px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)}.verCat:hover{filter:brightness(.95)}
 @media (max-width:600px){.verCat .txt{display:none}.verCat{padding:7px 10px}}
 @media (max-width:900px){.igGrid{grid-template-columns:1fr}}
@@ -124,7 +130,7 @@ input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "202612262210";
+const APP_VERSION = "202612262215";
 const FBCONF = {"apiKey":"AIzaSyCXDvxgk9mynVxUuxBOCLEJ9_bocoMs3V8","authDomain":"alquimia-libros.firebaseapp.com","projectId":"alquimia-libros","storageBucket":"alquimia-libros.firebasestorage.app","messagingSenderId":"919307709656","appId":"1:919307709656:web:452866bee8cb5b7185bbad"};
 const SEED = {libros: [], ventas: [], compras: [], gastos: []};
 const CATALOGO = {fecha: "26/12/2026", url: "https://catalogolink.com/alquimia-libros/", items: [{"titulo": "Alas De Sangre Rebecca Yarros", "precio": 20000, "agotado": false, "codigo": null}, {"titulo": "50 Proverbios Estoicos", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "76 Felipe Pigna", "precio": 23000, "agotado": false, "codigo": "F76"}, {"titulo": "Antes Que Se Enfríe El Café Toshikazu Kawaguchi", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "Antología Fernando Pessoa", "precio": 8000, "agotado": false, "codigo": null}, {"titulo": "Buscando A Ashley Danielle Steel", "precio": 12000, "agotado": false, "codigo": null}, {"titulo": "Así Habló Zaratustra Nietzsche", "precio": 12000, "agotado": false, "codigo": "Fasi"}, {"titulo": "Caos Magali Tajes", "precio": 13000, "agotado": false, "codigo": "Fcao"}, {"titulo": "Cómo Hacer Que Te Pasen Cosas Buenas Marián Rojas Estapé", "precio": 18000, "agotado": false, "codigo": "Fhac"}, {"titulo": "Crimen Y Castigo Dostoievsky", "precio": 14000, "agotado": false, "codigo": "Fcri"}, {"titulo": "Cuentos Poe", "precio": 13000, "agotado": false, "codigo": "Fcue"}, {"titulo": "Curioso Caso De Benjamín Button", "precio": 9000, "agotado": false, "codigo": "Fcur"}, {"titulo": "De La Tierra A La Luna Julio Verne", "precio": 10000, "agotado": false, "codigo": "Ftie"}, {"titulo": "El Buen Mal Samanta Schweblin", "precio": 21500, "agotado": false, "codigo": "Fbue"}, {"titulo": "El Camino Del Artista", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "El Eternauta", "precio": 23000, "agotado": false, "codigo": "Feter"}, {"titulo": "El Hombre En Busca De Sentido Viktor Frankl", "precio": 16000, "agotado": false, "codigo": "Fhom"}, {"titulo": "El Hombre Más Rico De Babilonia", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "El Hombre Y Sus Símbolos Carl Jung", "precio": 21000, "agotado": false, "codigo": null}, {"titulo": "El Idiota Dostoievsky", "precio": 15000, "agotado": false, "codigo": "Fidi"}, {"titulo": "Libro La Leyenda Del Jinete Sin Cabeza / El Fantasma De Canterville, De Washington Irving / Oscar Wilde", "precio": 9, "agotado": false, "codigo": "Fjin"}, {"titulo": "En Agosto Nos Vemos García Márquez", "precio": 19700, "agotado": false, "codigo": "Fago"}, {"titulo": "Si Lo Crees Lo Creas", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Encuentra Tu Persona Vitamina", "precio": 18000, "agotado": false, "codigo": "Fenc"}, {"titulo": "Este Dolor No Es Mio", "precio": 17000, "agotado": true, "codigo": "Fest"}, {"titulo": "Frankenstein Libertador", "precio": 11000, "agotado": false, "codigo": "Ffra"}, {"titulo": "Hábitos Atómicos", "precio": 18000, "agotado": false, "codigo": "Fhab"}, {"titulo": "Hamblet Shakespeare", "precio": 10000, "agotado": false, "codigo": "Fham"}, {"titulo": "Harry Potter I", "precio": 23000, "agotado": false, "codigo": "Fha1"}, {"titulo": "Harry Potter II", "precio": 23000, "agotado": false, "codigo": "Fha2"}, {"titulo": "La Clase De Griego Han Kang", "precio": 23500, "agotado": false, "codigo": "Fcla"}, {"titulo": "La Disciplina Marcará Tu Destino", "precio": 14000, "agotado": false, "codigo": "Fdis"}, {"titulo": "La Felicidad Rolón", "precio": 19000, "agotado": false, "codigo": "Ffel"}, {"titulo": "La Guerra De Los Mundos", "precio": 11000, "agotado": false, "codigo": "Fgue"}, {"titulo": "La Inteligencia Emocional Daniel Goleman", "precio": 18000, "agotado": false, "codigo": "Femo"}, {"titulo": "La Interpretación De Los Sueños Freud", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "La Paciente Silenciosa", "precio": 18000, "agotado": true, "codigo": null}, {"titulo": "La Soledad Gabriel Rolón", "precio": 19000, "agotado": true, "codigo": "Fsol"}, {"titulo": "La Vegetariana Han Kang", "precio": 21500, "agotado": false, "codigo": null}, {"titulo": "Las Cosas Que Perdímos En El Fuego Mariana Enrique", "precio": 22000, "agotado": true, "codigo": null}, {"titulo": "Los Cuatro Acuerdos", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Peligros De Fumar En La Cama", "precio": 22000, "agotado": false, "codigo": "Fpel"}, {"titulo": "Piensa Y Hágase Rico", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Secretos De La Mente Millonaria", "precio": 16500, "agotado": false, "codigo": null}, {"titulo": "Los Simpson Y La Filosofía", "precio": 16500, "agotado": true, "codigo": "Fsim"}, {"titulo": "Manual De Vida Epicteto", "precio": 15000, "agotado": false, "codigo": "Fepic"}, {"titulo": "Meditaciones Marco Aurelio T/B", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Memorias Del Subsuelo", "precio": 11000, "agotado": false, "codigo": null}, {"titulo": "Mi Psicóloga Me Dijo", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Muchas Vidas Muchos Maestros", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Noticia De Un Secuestro Gabriel García Márquez", "precio": 12000, "agotado": true, "codigo": null}, {"titulo": "Nuestra Parte De Noche Mariana Enriquez", "precio": 38000, "agotado": false, "codigo": null}, {"titulo": "Odisea Homero", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Padre Rico Padre Pobre", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "Rebelión En La Granja Orwell", "precio": 9000, "agotado": true, "codigo": null}, {"titulo": "Recupera Tu Mente, Reconquista Tu Vida - Marian Rojas Estapé", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "El Contrato Social - Rousseau - Tomo I - Gredos", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Sobre La Brevedad De La Vida Séneca", "precio": 15000, "agotado": false, "codigo": "Fsen"}, {"titulo": "Todo Mafalda", "precio": 34000, "agotado": true, "codigo": "Fmaf"}, {"titulo": "Tras Las Huellas De Su Padre Danielle Steel", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "Túnel Ernesto Sabato", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Veinte Mil Leguas De Viaje Submarino", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Noches Blancas Dostoievski", "precio": 8000, "agotado": true, "codigo": null}, {"titulo": "Relato De Un Náufrago - Debolsillo - Gabriel Garcia Marquez", "precio": 11000, "agotado": true, "codigo": null}, {"titulo": "El Alquimista", "precio": 16000, "agotado": true, "codigo": "Falq"}, {"titulo": "Bushido El Alma De Japón", "precio": 10000, "agotado": true, "codigo": null}, {"titulo": "Harry Potter III", "precio": 23000, "agotado": false, "codigo": "Fha3"}, {"titulo": "1984 Orwell", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "El Monje Que Vendió Su Ferrari - Sharman Robin", "precio": 14000, "agotado": true, "codigo": null}, {"titulo": "La Biblioteca De Media Noche", "precio": 17000, "agotado": true, "codigo": "Fbib"}, {"titulo": "La Casa De Los Espíritus Isabel Allende", "precio": 25000, "agotado": true, "codigo": "Fcas"}, {"titulo": "El Club De Las 5 Am", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Amanecer En La Cosecha Suzanne Collins.", "precio": 25000, "agotado": true, "codigo": null}, {"titulo": "De Mi Para Mi Vol 1", "precio": 18000, "agotado": true, "codigo": "Fdem"}, {"titulo": "Cadáver Exquisito", "precio": 17000, "agotado": true, "codigo": "Fcad"}, {"titulo": "El Duelo Grabiel Rolón", "precio": 17000, "agotado": true, "codigo": "Fdue"}, {"titulo": "El Poder De Las Palabras Mariano Sigman", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Meditaciones Marco Aurelio T/D", "precio": 20000, "agotado": true, "codigo": "Fmed"}]};
@@ -174,10 +180,10 @@ const GEN_NOMBRE = {estoicismo: "Estoicismo y filosofía", psicologia: "Psicolog
 function waNumero(w) { let d = String(w || "").replace(/\D/g, ""); if (!d) return ""; if (d.startsWith("54")) return d; if (d.startsWith("0")) d = d.slice(1); return "549" + d; }
 function fotosLibros(C) { const m = {};
   try { for (const f of cruceCatalogo(C).filas) if (f.l && FOTOS[f.c.titulo]) m[f.l.codigo] = FOTO_URL(FOTOS[f.c.titulo]); } catch (e) { console.warn(e); }
-  for (const l of D.libros) if (/^https?:\/\//.test(l.foto || "")) m[l.codigo] = l.foto.trim();
+  for (const l of D.libros) if (/^https?:\/\//.test(l.foto || "") || /^fs:[\w-]+$/.test(l.foto || "")) m[l.codigo] = l.foto.trim();
   return m; }
 function catalogoPublico() { const C = calc(), mostrar = D.config.catAgotados !== false, F = fotosLibros(C);
-  const libros = D.libros.filter(l => l.activo && l.precio > 0 && (l.titulo || "").trim()).map(l => Object.assign({t: l.titulo.trim(), a: /tapa/i.test(l.autor || "") ? "" : (l.autor || "").trim(), p: Math.round(l.precio), d: C.st[l.codigo].stock > 0, g: GEN_NOMBRE[generoDe(l)]}, F[l.codigo] ? {f: F[l.codigo]} : {}))
+  const libros = D.libros.filter(l => l.activo && !l.ocultoCat && l.precio > 0 && (l.titulo || "").trim()).map(l => Object.assign({t: l.titulo.trim(), a: /tapa/i.test(l.autor || "") ? "" : (l.autor || "").trim(), p: Math.round(l.precio), d: C.st[l.codigo].stock > 0, g: GEN_NOMBRE[generoDe(l)]}, F[l.codigo] ? {f: F[l.codigo]} : {}))
     .filter(x => mostrar || x.d).sort((a, b) => cmpTxt(a.t, b.t));
   return {libros, whatsapp: waNumero(D.insta.whatsapp), insta: (D.insta.usuario || "").replace(/^@/, "")}; }
 async function publicar() { if (!userId) return; const c = catalogoPublico(), js = JSON.stringify(c); if (js === ultimoPub) return;
@@ -516,7 +522,7 @@ function formLibro(cod, barrasPre) {
    <label>Avisar cuando queden<input type="number" id="lMin" value="${l && l.minimo != null ? l.minimo : ""}" placeholder="0"></label>
    <label class="wide">¿Lo seguís trayendo?<select id="lAct"><option value="1">Sí</option><option value="0" ${l && !l.activo ? "selected" : ""}>No, no lo traigo más</option></select></label>
    <label class="wide">Nota<input id="lNota" value="${l ? esc(l.nota) : ""}"></label>
-   <label class="wide">Foto para el catálogo (opcional)<input id="lFoto" inputmode="url" value="${l ? esc(l.foto || "") : ""}" placeholder="Pegá el link de una imagen (https://...). Vacío = usa la de CatalogoLink si hay"></label>
+   <label class="wide">Foto para el catálogo (opcional)<input id="lFoto" inputmode="url" value="${l && !/^fs:/.test(l.foto || "") ? esc(l.foto || "") : ""}" placeholder="${l && /^fs:/.test(l.foto || "") ? "Ya tiene una foto subida (se cambia en Catálogo online)" : "Link de una imagen (https://...) o subila en Catálogo online"}"></label>
    <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"><button class="b">Guardar</button><button type="button" class="b b2" onclick="closeModal()">Cancelar</button>
    ${l ? (usado ? `<span class="info">Tiene ventas o compras: si no lo traés más, marcá "No" en vez de borrarlo.</span>` : `<button type="button" class="b b2" style="margin-left:auto;color:var(--rojo);border-color:var(--rojo)" onclick="D.libros=D.libros.filter(x=>x.codigo!=='${esc(l.codigo)}');persist('Libro borrado');closeModal();render()">Borrar libro</button>`) : ""}</div>
    ${l ? `<div class="info" style="grid-column:1/-1">Stock hoy: <b>${s.stock}</b> · comprados ${s.comp} · vendidos ${s.vend}</div>` : ""}
@@ -530,7 +536,7 @@ function guardarLibro(ev, viejo) {
   const bar = limpiaBarras(val("lBar")); const otroB = bar && D.libros.find(x => limpiaBarras(x.barras) === bar && x.codigo !== viejo);
   if (otroB) return toast("Ese código de barras ya es de: " + otroB.titulo);
   const datos = {codigo: cod, titulo: val("lTit").trim(), autor: val("lAut").trim(), proveedor: val("lProv").trim(), costo: num(val("lCosto")), precio: num(val("lPrecio")),
-    stockIni: Math.round(num(val("lIni"))), minimo: val("lMin") === "" ? null : Math.round(num(val("lMin"))), activo: val("lAct") === "1", nota: val("lNota"), barras: bar, foto: val("lFoto").trim()};
+    stockIni: Math.round(num(val("lIni"))), minimo: val("lMin") === "" ? null : Math.round(num(val("lMin"))), activo: val("lAct") === "1", nota: val("lNota"), barras: bar, foto: val("lFoto").trim() || (viejo && /^fs:/.test(libro(viejo).foto || "") ? libro(viejo).foto : "")};
   if (viejo) Object.assign(libro(viejo), datos); else D.libros.push(Object.assign({id: uid()}, datos));
   persist(viejo ? "Libro modificado" : "Libro agregado"); closeModal(); render();
 }
@@ -822,6 +828,8 @@ const ALQUI_SVG = `<svg viewBox="0 0 64 64" width="100%" height="100%"><circle c
 <path d="M26 35 Q32 40.5 38 35" stroke="#9b3a2c" stroke-width="2" fill="#fff" stroke-linecap="round"/><circle cx="22" cy="33" r="2.2" fill="#f0a08a" opacity=".6"/><circle cx="42" cy="33" r="2.2" fill="#f0a08a" opacity=".6"/></svg>`;
 const SUGIERE = ["¿Qué me falta?", "¿Cuánto vendí hoy?", "¿Qué tengo que reponer?", "¿Cómo cargo una venta?", "¿Cuánta plata tengo?", "¿Cómo subo una historia?", "¿Cómo uso la pistola?", "¿Cuántos libros tengo?", "¿Qué sabés hacer?"];
 const AYUDA = [
+  {k: ["subir foto","foto del libro","poner foto","imagen del libro","cambiar foto","precio del catalogo","precio en el catalogo","ocultar libro","administrar catalogo","modificar catalogo"], tab: "catalogo",
+   r: "Para manejar el catálogo de clientes entrá a <b>🌐 Catálogo online</b> → <b>Administrar el catálogo</b>. Ahí podés:<br>• Cambiar el <b>precio</b> (es el mismo de las ventas).<br>• Tocar <b>📷 Subir foto</b> y elegir la imagen del libro (desde el celu podés sacarla con la cámara).<br>• Destildar <b>Mostrar</b> para ocultar un libro.<br>Los cambios se ven al instante en el catálogo."},
   {k: ["cargar venta","cargo una venta","registrar venta","anotar venta","vendi un libro","como vendo","hacer una venta","nueva venta"], tab: "vender",
    r: "Para cargar una venta:<br>1. Entrá a <b>💰 Ventas</b>.<br>2. Escaneá el libro con la pistola o escribí parte del título en <b>Libro</b>.<br>3. Poné la cantidad y cómo pagó.<br>4. Tocá <b>Guardar venta</b>.<br>Si hiciste descuento, escribí el precio cobrado; si no, dejalo vacío y usa el de lista. Con <b>Venta rápida</b> tildado se guarda apenas escaneás."},
   {k: ["cargar compra","compre libros","registrar compra","anotar compra","nueva compra","llegaron libros","pedido"], tab: "comprar",
@@ -1051,6 +1059,54 @@ function cruceCatalogo(C) {
   });
   return {filas, sinPublicar: D.libros.filter(l => !usados.has(l.codigo) && l.activo).sort((a, b) => cmpTxt(a.titulo, b.titulo))};
 }
+/* ---------- ADMINISTRAR CATÁLOGO ---------- */
+let catQ = ""; const FOTOCACHE = {}, FOTOPEND = {};
+const fotoId = l => "f_" + String(l.id || l.codigo).replace(/[^\w-]/g, "_");
+function admCatHTML(C) {
+  const F = fotosLibros(C), q = norm(catQ).trim();
+  const ls = D.libros.filter(l => (l.titulo || "").trim()).filter(l => !q || norm(l.titulo + " " + (l.autor || "") + " " + l.codigo).includes(q)).sort((a, b) => cmpTxt(a.titulo, b.titulo));
+  if (!ls.length) return `<p class="muted">No hay libros con ese nombre.</p>`;
+  return ls.map(l => { const st = C.st[l.codigo], f = F[l.codigo] || "", propia = /^fs:/.test(l.foto || "") || /^https?:/.test(l.foto || "");
+    const img = /^fs:/.test(f) ? (FOTOCACHE[f.slice(3)] ? `<img src="${FOTOCACHE[f.slice(3)]}">` : `<img data-fs="${esc(f.slice(3))}" style="display:none"><span>⏳</span>`) : f ? `<img src="${esc(f)}" onerror="this.remove()"><span>📖</span>` : `<span>📖</span>`;
+    const sale = l.activo && !l.ocultoCat && l.precio > 0;
+    return `<div class="admRow" data-cod="${esc(l.codigo)}"><div class="admImg">${img}</div>
+     <div class="admInfo"><b>${esc(l.titulo)}</b><span class="muted">${esc(l.autor || "")}</span>
+      <span>${st.stock > 0 ? `<span class="tag v">Hay ${st.stock}</span>` : `<span class="tag r">Agotado</span>`} ${sale ? `<span class="tag">Se ve en el catálogo</span>` : `<span class="tag a">No aparece${!l.activo ? " (no lo traés más)" : l.ocultoCat ? " (oculto)" : !(l.precio > 0) ? " (sin precio)" : ""}</span>`} ${f ? "" : `<span class="muted" style="font-size:12px">Sin foto</span>`}</span></div>
+     <label class="admP">Precio<input inputmode="decimal" value="${l.precio || ""}" onchange="precioCat(this.closest('.admRow').dataset.cod,this.value)"></label>
+     <div class="admBtns"><button type="button" class="b b2" onclick="elegirFoto(this.closest('.admRow').dataset.cod)">📷 ${f ? "Cambiar foto" : "Subir foto"}</button>
+      ${propia ? `<button type="button" class="b b2" onclick="quitarFoto(this.closest('.admRow').dataset.cod)">Quitar foto</button>` : ""}
+      <label class="chk"><input type="checkbox" ${l.ocultoCat ? "" : "checked"} onchange="mostrarCat(this.closest('.admRow').dataset.cod,this.checked)"> Mostrar</label></div></div>`; }).join("");
+}
+function pintarAdmCat() { const el = $("#catAdm"); if (!el) return; el.innerHTML = admCatHTML(calc()); cargarFotosAdm(); }
+function cargarFotosAdm() { document.querySelectorAll("#catAdm img[data-fs]").forEach(im => { const id = im.dataset.fs;
+  const poner = src => document.querySelectorAll(`#catAdm img[data-fs="${id}"]`).forEach(x => { x.src = src; x.style.display = ""; if (x.nextElementSibling) x.nextElementSibling.remove(); });
+  if (FOTOCACHE[id]) return poner(FOTOCACHE[id]); if (FOTOPEND[id]) return; FOTOPEND[id] = 1;
+  db.doc("publico/" + id).get().then(s => { const d = s.exists && s.data(); if (d && d.img) { FOTOCACHE[id] = d.img; poner(d.img); } }).catch(e => console.warn(e)).finally(() => delete FOTOPEND[id]); }); }
+function precioCat(cod, v) { const l = libro(cod); if (!l) return; const p = num(v); if (!(p >= 0)) return toast("Precio inválido");
+  l.precio = p; persist("Precio actualizado: " + money(p)); pintarAdmCat(); }
+function mostrarCat(cod, on) { const l = libro(cod); if (!l) return; l.ocultoCat = !on; persist(on ? "Se muestra en el catálogo" : "Oculto del catálogo"); pintarAdmCat(); }
+function elegirFoto(cod) { let inp = $("#fotoIn"); if (!inp) { document.body.insertAdjacentHTML("beforeend", `<input type="file" id="fotoIn" accept="image/*" style="display:none">`); inp = $("#fotoIn"); }
+  inp.value = ""; inp.onchange = () => { if (inp.files[0]) subirFoto(cod, inp.files[0]); }; inp.click(); }
+function achicarFoto(file) { return new Promise((ok, mal) => { const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { URL.revokeObjectURL(url); let lado = 600, q = .82, out = "";
+    for (let i = 0; i < 8; i++) { const k = Math.min(1, lado / Math.max(im.width, im.height)), cv = document.createElement("canvas");
+      cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k));
+      const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height);
+      out = cv.toDataURL("image/jpeg", q); if (out.length < 250000) break; lado = Math.round(lado * .8); q = Math.max(.5, q - .08); }
+    ok(out); };
+  im.onerror = () => { URL.revokeObjectURL(url); mal(new Error("No se pudo leer la imagen")); }; im.src = url; }); }
+async function subirFoto(cod, file) { const l = libro(cod); if (!l) return; if (!userId) return toast("Tenés que estar conectado");
+  if (!/^image\//.test(file.type || "image/")) return toast("Elegí una imagen");
+  toast("Subiendo foto…");
+  try { const img = await achicarFoto(file), id = fotoId(l);
+    await db.doc("publico/" + id).set({img, t: l.titulo, actualizado: new Date().toISOString()});
+    FOTOCACHE[id] = img; l.foto = "fs:" + id; persist("Foto guardada ✅ Ya se ve en el catálogo"); pintarAdmCat();
+  } catch (e) { console.warn(e); toast("No se pudo subir la foto. Revisá la conexión e intentá de nuevo."); } }
+async function quitarFoto(cod) { const l = libro(cod); if (!l) return;
+  if (!confirm("¿Quitar la foto de \"" + l.titulo + "\"? Si estaba en CatalogoLink, vuelve a usar esa.")) return;
+  if (/^fs:/.test(l.foto || "")) { const id = l.foto.slice(3); try { await db.doc("publico/" + id).delete(); } catch (e) { console.warn(e); } delete FOTOCACHE[id]; }
+  l.foto = ""; persist("Foto quitada"); pintarAdmCat(); }
+catalogo.after = () => cargarFotosAdm();
 function catalogo(C) {
   const {filas, sinPublicar} = cruceCatalogo(C);
   const ok = filas.filter(f => f.l), faltan = filas.filter(f => !f.l);
@@ -1065,6 +1121,8 @@ function catalogo(C) {
    <div class="tools" style="margin-top:10px"><button class="b" onclick="navigator.clipboard.writeText('${esc(link)}').then(()=>toast('Link copiado'))">Copiar link</button><a class="b b2" style="text-decoration:none" href="${esc(link)}" target="_blank">Ver mi catálogo</a>
    <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" ${D.config.catAgotados !== false ? "checked" : ""} onchange="D.config.catAgotados=this.checked;persist('Guardado')"> Mostrar también los agotados</label></div>
    <p class="info">Los clientes consultan por WhatsApp al ${esc(D.insta.whatsapp || "(cargá el WhatsApp en Instagram → Datos de la cuenta)")}. Aparecen los libros que seguís trayendo y tienen precio.</p></div>
+  <h2 style="margin-top:26px">Administrar el catálogo</h2><p class="sub">Cambiá precios, subí la foto de cada libro y elegí cuáles se muestran. Los cambios se ven en el catálogo de clientes al instante. El precio es el mismo que se usa para las ventas.</p>
+  <div class="card"><input id="catQ" placeholder="🔎 Buscar libro…" value="${esc(catQ)}" oninput="catQ=this.value;pintarAdmCat()" style="margin-bottom:12px"><div id="catAdm">${admCatHTML(C)}</div></div>
   <h2 style="margin-top:26px">Comparación con CatalogoLink</h2><p class="sub">Comparación con tu catálogo de <a href="${CATALOGO.url}" target="_blank">CatalogoLink</a> (copiado el ${CATALOGO.fecha}, ${CATALOGO.items.length} libros). La app no se conecta sola a internet: cuando cambies el catálogo, pedí una versión nueva de la app.</p>
   <div class="cajas">${box(ok.length, "Coinciden con la app", "c2")}${box(estado.length, "Corregir agotado / disponible", estado.length ? "c1" : "c4")}${box(precios.length, "Precios distintos", precios.length ? "c1" : "c4")}${box(faltan.length, "Faltan en la app", faltan.length ? "c3" : "c4")}</div>
   <div class="card" style="margin-top:16px"><h3 style="margin-top:0">1. Corregir en CatalogoLink: agotado o disponible</h3><p class="sub">Según el stock que tenés cargado en la app.</p>

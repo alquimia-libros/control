@@ -78,6 +78,10 @@ function waLink(txt) { return CAT.whatsapp ? `https://wa.me/${CAT.whatsapp}?text
 function chips() { const gs = [...new Set(CAT.libros.map(l => l.g).filter(Boolean))].sort();
   const all = ["Todos", "Disponibles", ...gs];
   $("#chips").innerHTML = all.map(g => `<button class="${g === filtro ? "on" : ""}" onclick="filtro=this.textContent;chips();pintar()">${esc(g)}</button>`).join(""); }
+const FS = {}, FSpend = {};
+function cargarFotos() { document.querySelectorAll("img[data-fs]").forEach(im => { const id = im.dataset.fs;
+  if (FS[id]) { im.src = FS[id]; im.style.display = ""; return; } if (FSpend[id]) return; FSpend[id] = 1;
+  firebase.firestore().doc("publico/" + id).get().then(s => { const d = s.exists && s.data(); if (d && /^data:image\//.test(d.img || "")) { FS[id] = d.img; document.querySelectorAll(`img[data-fs="${id}"]`).forEach(x => { x.src = d.img; x.style.display = ""; }); } }).catch(() => {}); }); }
 function pintar() {
   const q = norm($("#q").value).trim();
   let ls = CAT.libros.filter(l => filtro === "Todos" || (filtro === "Disponibles" ? l.d : l.g === filtro));
@@ -87,10 +91,11 @@ function pintar() {
   $("#info").textContent = `${ls.length} ${ls.length === 1 ? "libro" : "libros"}${filtro === "Todos" && !q ? ` · ${disp} disponibles` : ""}`;
   $("#grid").innerHTML = ls.length ? ls.map((l, i) => { let h = 0; for (const ch of l.t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     const msg = l.d ? `Hola! Quiero consultar por "${l.t}"${l.a ? " de " + l.a : ""} (${money(l.p)}) 📚` : `Hola! ¿Cuándo vuelve a entrar "${l.t}"${l.a ? " de " + l.a : ""}? 📚`;
-    return `<div class="libro"><div class="tapa" style="background:linear-gradient(160deg,${COLORES[h % COLORES.length]},#4a1414)">${l.d ? "" : '<span class="ag">Agotado</span>'}<b>${esc(l.t)}</b>${l.a ? `<i>${esc(l.a)}</i>` : ""}${/^https:\/\//.test(l.f || "") ? `<img src="${esc(l.f)}" alt="${esc(l.t)}" loading="lazy" onerror="this.remove()">` : ""}</div>
+    return `<div class="libro"><div class="tapa" style="background:linear-gradient(160deg,${COLORES[h % COLORES.length]},#4a1414)">${l.d ? "" : '<span class="ag">Agotado</span>'}<b>${esc(l.t)}</b>${l.a ? `<i>${esc(l.a)}</i>` : ""}${/^https:\/\//.test(l.f || "") ? `<img src="${esc(l.f)}" alt="${esc(l.t)}" loading="lazy" onerror="this.remove()">` : /^fs:[\w-]+$/.test(l.f || "") ? (FS[l.f.slice(3)] ? `<img src="${FS[l.f.slice(3)]}" alt="${esc(l.t)}">` : `<img data-fs="${esc(l.f.slice(3))}" alt="${esc(l.t)}" style="display:none">`) : ""}</div>
      <div class="datos"><div class="t">${esc(l.t)}</div>${l.a ? `<div class="a">${esc(l.a)}</div>` : ""}<div class="p">${money(l.p)}</div>
      <a class="wa ${l.d ? "" : "gris"}" target="_blank" href="${waLink(msg)}">💬 ${l.d ? "Consultar por WhatsApp" : "Avisame cuando vuelva"}</a></div></div>`; }).join("")
     : `<div class="vacio">No encontramos ese libro 😕<br><br><a class="wa" style="display:inline-flex;padding:10px 16px" target="_blank" href="${waLink(`Hola! ¿Tienen "${$("#q").value}"? 📚`)}">💬 Preguntanos si lo conseguimos</a></div>`;
+  cargarFotos();
 }
 firebase.initializeApp(FBCONF);
 firebase.firestore().doc("publico/catalogo").get().then(s => {
