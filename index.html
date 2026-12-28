@@ -162,8 +162,8 @@ header>img:hover{animation:logoGiraYa 1s ease-in-out}
 @media (prefers-reduced-motion:reduce){header>img{animation:none}}
 #alquiBtn{overflow:visible}
 .jrBrazo,.jrAnte{transform-box:view-box}
-.jrBrazo{opacity:0;transform-origin:72px 86px;transform:rotate(55deg);transition:transform .35s ease,opacity .2s}
-.jrAnte{transform-origin:86px 63px}
+.jrBrazo{opacity:0;transform-origin:142px 162px;transform:rotate(60deg);transition:transform .35s ease,opacity .2s}
+.jrAnte{transform-origin:170px 138px}
 #alquiBtn:hover .jrBrazo,#alquiBtn.saluda .jrBrazo{opacity:1;transform:rotate(0)}
 #alquiBtn:hover .jrAnte,#alquiBtn.saluda .jrAnte{animation:jrSaluda .45s ease-in-out .3s 4 alternate}
 @keyframes jrSaluda{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
@@ -216,7 +216,7 @@ input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "202612280014";
+const APP_VERSION = "202612280024";
 const FBCONF = {"apiKey":"AIzaSyCXDvxgk9mynVxUuxBOCLEJ9_bocoMs3V8","authDomain":"alquimia-libros.firebaseapp.com","projectId":"alquimia-libros","storageBucket":"alquimia-libros.firebasestorage.app","messagingSenderId":"919307709656","appId":"1:919307709656:web:452866bee8cb5b7185bbad"};
 const SEED = {libros: [], ventas: [], compras: [], gastos: []};
 const CATALOGO = {fecha: "26/12/2026", url: "https://catalogolink.com/alquimia-libros/", items: [{"titulo": "Alas De Sangre Rebecca Yarros", "precio": 20000, "agotado": false, "codigo": null}, {"titulo": "50 Proverbios Estoicos", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "76 Felipe Pigna", "precio": 23000, "agotado": false, "codigo": "F76"}, {"titulo": "Antes Que Se Enfríe El Café Toshikazu Kawaguchi", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "Antología Fernando Pessoa", "precio": 8000, "agotado": false, "codigo": null}, {"titulo": "Buscando A Ashley Danielle Steel", "precio": 12000, "agotado": false, "codigo": null}, {"titulo": "Así Habló Zaratustra Nietzsche", "precio": 12000, "agotado": false, "codigo": "Fasi"}, {"titulo": "Caos Magali Tajes", "precio": 13000, "agotado": false, "codigo": "Fcao"}, {"titulo": "Cómo Hacer Que Te Pasen Cosas Buenas Marián Rojas Estapé", "precio": 18000, "agotado": false, "codigo": "Fhac"}, {"titulo": "Crimen Y Castigo Dostoievsky", "precio": 14000, "agotado": false, "codigo": "Fcri"}, {"titulo": "Cuentos Poe", "precio": 13000, "agotado": false, "codigo": "Fcue"}, {"titulo": "Curioso Caso De Benjamín Button", "precio": 9000, "agotado": false, "codigo": "Fcur"}, {"titulo": "De La Tierra A La Luna Julio Verne", "precio": 10000, "agotado": false, "codigo": "Ftie"}, {"titulo": "El Buen Mal Samanta Schweblin", "precio": 21500, "agotado": false, "codigo": "Fbue"}, {"titulo": "El Camino Del Artista", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "El Eternauta", "precio": 23000, "agotado": false, "codigo": "Feter"}, {"titulo": "El Hombre En Busca De Sentido Viktor Frankl", "precio": 16000, "agotado": false, "codigo": "Fhom"}, {"titulo": "El Hombre Más Rico De Babilonia", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "El Hombre Y Sus Símbolos Carl Jung", "precio": 21000, "agotado": false, "codigo": null}, {"titulo": "El Idiota Dostoievsky", "precio": 15000, "agotado": false, "codigo": "Fidi"}, {"titulo": "Libro La Leyenda Del Jinete Sin Cabeza / El Fantasma De Canterville, De Washington Irving / Oscar Wilde", "precio": 9, "agotado": false, "codigo": "Fjin"}, {"titulo": "En Agosto Nos Vemos García Márquez", "precio": 19700, "agotado": false, "codigo": "Fago"}, {"titulo": "Si Lo Crees Lo Creas", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Encuentra Tu Persona Vitamina", "precio": 18000, "agotado": false, "codigo": "Fenc"}, {"titulo": "Este Dolor No Es Mio", "precio": 17000, "agotado": true, "codigo": "Fest"}, {"titulo": "Frankenstein Libertador", "precio": 11000, "agotado": false, "codigo": "Ffra"}, {"titulo": "Hábitos Atómicos", "precio": 18000, "agotado": false, "codigo": "Fhab"}, {"titulo": "Hamblet Shakespeare", "precio": 10000, "agotado": false, "codigo": "Fham"}, {"titulo": "Harry Potter I", "precio": 23000, "agotado": false, "codigo": "Fha1"}, {"titulo": "Harry Potter II", "precio": 23000, "agotado": false, "codigo": "Fha2"}, {"titulo": "La Clase De Griego Han Kang", "precio": 23500, "agotado": false, "codigo": "Fcla"}, {"titulo": "La Disciplina Marcará Tu Destino", "precio": 14000, "agotado": false, "codigo": "Fdis"}, {"titulo": "La Felicidad Rolón", "precio": 19000, "agotado": false, "codigo": "Ffel"}, {"titulo": "La Guerra De Los Mundos", "precio": 11000, "agotado": false, "codigo": "Fgue"}, {"titulo": "La Inteligencia Emocional Daniel Goleman", "precio": 18000, "agotado": false, "codigo": "Femo"}, {"titulo": "La Interpretación De Los Sueños Freud", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "La Paciente Silenciosa", "precio": 18000, "agotado": true, "codigo": null}, {"titulo": "La Soledad Gabriel Rolón", "precio": 19000, "agotado": true, "codigo": "Fsol"}, {"titulo": "La Vegetariana Han Kang", "precio": 21500, "agotado": false, "codigo": null}, {"titulo": "Las Cosas Que Perdímos En El Fuego Mariana Enrique", "precio": 22000, "agotado": true, "codigo": null}, {"titulo": "Los Cuatro Acuerdos", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Peligros De Fumar En La Cama", "precio": 22000, "agotado": false, "codigo": "Fpel"}, {"titulo": "Piensa Y Hágase Rico", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Secretos De La Mente Millonaria", "precio": 16500, "agotado": false, "codigo": null}, {"titulo": "Los Simpson Y La Filosofía", "precio": 16500, "agotado": true, "codigo": "Fsim"}, {"titulo": "Manual De Vida Epicteto", "precio": 15000, "agotado": false, "codigo": "Fepic"}, {"titulo": "Meditaciones Marco Aurelio T/B", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Memorias Del Subsuelo", "precio": 11000, "agotado": false, "codigo": null}, {"titulo": "Mi Psicóloga Me Dijo", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Muchas Vidas Muchos Maestros", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Noticia De Un Secuestro Gabriel García Márquez", "precio": 12000, "agotado": true, "codigo": null}, {"titulo": "Nuestra Parte De Noche Mariana Enriquez", "precio": 38000, "agotado": false, "codigo": null}, {"titulo": "Odisea Homero", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Padre Rico Padre Pobre", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "Rebelión En La Granja Orwell", "precio": 9000, "agotado": true, "codigo": null}, {"titulo": "Recupera Tu Mente, Reconquista Tu Vida - Marian Rojas Estapé", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "El Contrato Social - Rousseau - Tomo I - Gredos", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Sobre La Brevedad De La Vida Séneca", "precio": 15000, "agotado": false, "codigo": "Fsen"}, {"titulo": "Todo Mafalda", "precio": 34000, "agotado": true, "codigo": "Fmaf"}, {"titulo": "Tras Las Huellas De Su Padre Danielle Steel", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "Túnel Ernesto Sabato", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Veinte Mil Leguas De Viaje Submarino", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Noches Blancas Dostoievski", "precio": 8000, "agotado": true, "codigo": null}, {"titulo": "Relato De Un Náufrago - Debolsillo - Gabriel Garcia Marquez", "precio": 11000, "agotado": true, "codigo": null}, {"titulo": "El Alquimista", "precio": 16000, "agotado": true, "codigo": "Falq"}, {"titulo": "Bushido El Alma De Japón", "precio": 10000, "agotado": true, "codigo": null}, {"titulo": "Harry Potter III", "precio": 23000, "agotado": false, "codigo": "Fha3"}, {"titulo": "1984 Orwell", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "El Monje Que Vendió Su Ferrari - Sharman Robin", "precio": 14000, "agotado": true, "codigo": null}, {"titulo": "La Biblioteca De Media Noche", "precio": 17000, "agotado": true, "codigo": "Fbib"}, {"titulo": "La Casa De Los Espíritus Isabel Allende", "precio": 25000, "agotado": true, "codigo": "Fcas"}, {"titulo": "El Club De Las 5 Am", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Amanecer En La Cosecha Suzanne Collins.", "precio": 25000, "agotado": true, "codigo": null}, {"titulo": "De Mi Para Mi Vol 1", "precio": 18000, "agotado": true, "codigo": "Fdem"}, {"titulo": "Cadáver Exquisito", "precio": 17000, "agotado": true, "codigo": "Fcad"}, {"titulo": "El Duelo Grabiel Rolón", "precio": 17000, "agotado": true, "codigo": "Fdue"}, {"titulo": "El Poder De Las Palabras Mariano Sigman", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Meditaciones Marco Aurelio T/D", "precio": 20000, "agotado": true, "codigo": "Fmed"}]};
@@ -921,79 +921,48 @@ function generarTexto(l, seed) {
 function otraIdea() { IG.seed = (Math.random() * 1e9) | 0; IG.extraAuto = true; IG.capAuto = true; const e = $("#igExtra"); dibujar(); }
 
 /* ---------- ALQUI: asistente ---------- */
-const ALQUI_SVG = `<svg viewBox="0 0 100 100" width="100%" height="100%">
-<defs>
-<radialGradient id="jrBg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#f7efe2"/><stop offset="1" stop-color="#d9c9ad"/></radialGradient>
-<radialGradient id="jrSk" cx="42%" cy="36%" r="68%"><stop offset="0" stop-color="#f6d2b6"/><stop offset=".55" stop-color="#e9b592"/><stop offset="1" stop-color="#c98a66"/></radialGradient>
-<linearGradient id="jrNk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b87756"/><stop offset=".5" stop-color="#d9a07d"/></linearGradient>
-<linearGradient id="jrHa" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#7a4b2c"/><stop offset=".6" stop-color="#55321c"/><stop offset="1" stop-color="#3a2112"/></linearGradient>
-<linearGradient id="jrAp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e3030"/><stop offset="1" stop-color="#6a1b1b"/></linearGradient>
-<linearGradient id="jrSh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8aa3bb"/><stop offset="1" stop-color="#4f6a86"/></linearGradient>
-<radialGradient id="jrIr" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#8a5a34"/><stop offset=".7" stop-color="#5a3519"/><stop offset="1" stop-color="#2c170a"/></radialGradient>
-<linearGradient id="jrLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b86a5c"/><stop offset="1" stop-color="#cf8a78"/></linearGradient>
-<filter id="jrB1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
-<filter id="jrB2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
-<filter id="jrB0"><feGaussianBlur stdDeviation=".45"/></filter>
-<clipPath id="jrCl"><circle cx="50" cy="50" r="49"/></clipPath>
-<clipPath id="jrFace"><path d="M28 40 Q28 20 50 19 Q72 20 72 40 Q72 55 67 63 Q60 72 50 73 Q40 72 33 63 Q28 55 28 40 Z"/></clipPath>
-</defs>
-<circle cx="50" cy="50" r="49" fill="url(#jrBg)"/>
-<g clip-path="url(#jrCl)">
- <ellipse cx="50" cy="99" rx="40" ry="10" fill="#000" opacity=".12" filter="url(#jrB2)"/>
- <path d="M10 100 Q11 82 32 77 L68 77 Q89 82 90 100 Z" fill="url(#jrSh)"/>
- <path d="M22 90 Q26 84 31 82 M78 90 Q74 84 69 82" stroke="#3f5770" stroke-width="1.2" fill="none" opacity=".5" filter="url(#jrB0)"/>
- <path d="M41 76 L50 86 L59 76 Z" fill="#efe3cf"/>
- <path d="M32 79 L39.5 76.5 L43.5 100 L30.5 100 Z M68 79 L60.5 76.5 L56.5 100 L69.5 100 Z" fill="url(#jrAp)"/>
- <path d="M35 88 Q50 85.5 65 88 L67 100 L33 100 Z" fill="url(#jrAp)"/>
- <path d="M35 88 Q50 85.5 65 88" stroke="#c45050" stroke-width=".6" fill="none" opacity=".7"/>
- <path d="M44 91.5 Q47 90 50 91.5 Q53 90 56 91.5 V98 Q53 96.6 50 98 Q47 96.6 44 98 Z" fill="#efe4cc" opacity=".92"/><path d="M50 91.5 V98" stroke="#b9a37c" stroke-width=".6"/>
- <path d="M42 62 L58 62 L58.5 77 Q50 83 41.5 77 Z" fill="url(#jrNk)"/>
- <ellipse cx="50" cy="70" rx="9" ry="4" fill="#8f553a" opacity=".35" filter="url(#jrB1)"/>
- <g transform="rotate(-22 75 38)"><rect x="63" y="36.2" width="19" height="3.2" rx=".7" fill="#e9b52c"/><rect x="63" y="36.2" width="19" height="1" fill="#f6d36a"/><path d="M82 36.2 L86.5 37.8 L82 39.4 Z" fill="#e8c9a0"/><path d="M85.2 37.4 L86.5 37.8 L85.2 38.2 Z" fill="#333"/></g>
- <ellipse cx="28" cy="46" rx="3.8" ry="6" fill="#d99d79"/><ellipse cx="72" cy="46" rx="3.8" ry="6" fill="#d99d79"/>
- <path d="M27.5 43 Q29.5 46 27.8 49.5" stroke="#b07052" stroke-width="1" fill="none"/><path d="M72.5 43 Q70.5 46 72.2 49.5" stroke="#b07052" stroke-width="1" fill="none"/>
- <path d="M28 40 Q28 20 50 19 Q72 20 72 40 Q72 55 67 63 Q60 72 50 73 Q40 72 33 63 Q28 55 28 40 Z" fill="url(#jrSk)"/>
- <g clip-path="url(#jrFace)">
-  <ellipse cx="50" cy="26" rx="22" ry="6" fill="#7a4630" opacity=".35" filter="url(#jrB2)"/>
-  <path d="M30 56 Q36 70 50 72 Q64 70 70 56" stroke="#a8694a" stroke-width="4" fill="none" opacity=".35" filter="url(#jrB2)"/>
-  <ellipse cx="36" cy="55" rx="5" ry="3" fill="#e88f7a" opacity=".3" filter="url(#jrB1)"/><ellipse cx="64" cy="55" rx="5" ry="3" fill="#e88f7a" opacity=".3" filter="url(#jrB1)"/>
-  <ellipse cx="41.5" cy="44" rx="6" ry="3.4" fill="#b8795a" opacity=".35" filter="url(#jrB1)"/><ellipse cx="58.5" cy="44" rx="6" ry="3.4" fill="#b8795a" opacity=".35" filter="url(#jrB1)"/>
-  <path d="M52 44 Q54.5 51 53.5 54" stroke="#b9775a" stroke-width="2" fill="none" opacity=".45" filter="url(#jrB0)"/>
- </g>
- <path d="M27 44 Q24 25 36 17.5 Q46 11.5 59 14 Q71 15.5 75 26 Q77.5 34 73 45 Q72 36 67 31 Q65 26.5 59 25.5 Q61 30 56.5 31.5 Q47 32.5 40 29.5 Q36 28 34.5 26 Q30.5 33 29.5 44 Z" fill="url(#jrHa)"/>
- <g stroke="#2e1a0d" stroke-width=".55" fill="none" opacity=".55" stroke-linecap="round"><path d="M32 27 Q38 18 50 16.5"/><path d="M36 25 Q44 18 56 18.5"/><path d="M41 28.5 Q49 22 60 22"/><path d="M60 18 Q69 20 72.5 30"/><path d="M57 22.5 Q66 24 70 33"/><path d="M31 31 Q30 37 30 42"/></g>
- <g stroke="#a9744b" stroke-width=".8" fill="none" opacity=".6" stroke-linecap="round"><path d="M38 20.5 Q46 15.5 56 16"/><path d="M61 17 Q68 19 71 25"/><path d="M44 24 Q50 20.5 57 20.8"/></g>
- <path d="M35.5 38.2 Q40.5 36 46 37.6" stroke="#4a2a16" stroke-width="1.9" fill="none" stroke-linecap="round"/>
- <path d="M54 37.6 Q59.5 36 64.5 38.2" stroke="#4a2a16" stroke-width="1.9" fill="none" stroke-linecap="round"/>
- <path d="M36.2 44.5 Q41.5 40.5 46.8 44.5 Q41.5 47.6 36.2 44.5 Z" fill="#fbf6f1"/><path d="M53.2 44.5 Q58.5 40.5 63.8 44.5 Q58.5 47.6 53.2 44.5 Z" fill="#fbf6f1"/>
- <circle cx="41.6" cy="44.3" r="2.6" fill="url(#jrIr)"/><circle cx="58.4" cy="44.3" r="2.6" fill="url(#jrIr)"/>
- <circle cx="41.6" cy="44.3" r="1.15" fill="#120904"/><circle cx="58.4" cy="44.3" r="1.15" fill="#120904"/>
- <circle cx="42.4" cy="43.5" r=".7" fill="#fff"/><circle cx="59.2" cy="43.5" r=".7" fill="#fff"/>
- <path d="M36 44.5 Q41.5 40 47 44.3" stroke="#2c1a10" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M53 44.3 Q58.5 40 64 44.5" stroke="#2c1a10" stroke-width="1.1" fill="none" stroke-linecap="round"/>
- <path d="M37 41.6 Q41.5 39 46 41.4" stroke="#a5694c" stroke-width=".6" fill="none" opacity=".7"/><path d="M54 41.4 Q58.5 39 63 41.6" stroke="#a5694c" stroke-width=".6" fill="none" opacity=".7"/>
- <path d="M37.5 47.3 Q41.5 48.6 45.5 47.3" stroke="#b8795a" stroke-width=".6" fill="none" opacity=".6"/><path d="M54.5 47.3 Q58.5 48.6 62.5 47.3" stroke="#b8795a" stroke-width=".6" fill="none" opacity=".6"/>
- <path d="M47 53.5 Q50 55.5 53 53.5" stroke="#a5654a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
- <ellipse cx="50" cy="51.5" rx="2" ry="1.4" fill="#f7d6bf" opacity=".6" filter="url(#jrB0)"/>
- <path d="M43 59.6 Q50 64.8 57 59.6 Q50 61.2 43 59.6 Z" fill="#6e2f27"/>
- <path d="M44.4 60.1 Q50 61.9 55.6 60.1 L55 61.1 Q50 62.6 45 61.1 Z" fill="#f4eee6"/>
- <path d="M43 59.6 Q46.5 58.1 50 58.9 Q53.5 58.1 57 59.6 Q50 60.7 43 59.6 Z" fill="#b5695b"/>
- <ellipse cx="50" cy="63.6" rx="4.6" ry="1.2" fill="#c98376" opacity=".75" filter="url(#jrB0)"/>
- <path d="M42.2 59 Q42.6 59.9 43.4 60.2" stroke="#a8684e" stroke-width=".6" fill="none"/><path d="M57.8 59 Q57.4 59.9 56.6 60.2" stroke="#a8684e" stroke-width=".6" fill="none"/>
- <ellipse cx="50" cy="68.5" rx="4" ry="1.6" fill="#a66848" opacity=".25" filter="url(#jrB1)"/>
+const ALQUI_SVG = `<svg viewBox="0 0 200 200" width="100%" height="100%">
+<defs><clipPath id="jrc"><circle cx="100" cy="100" r="99"/></clipPath></defs>
+<circle cx="100" cy="100" r="99" fill="#efe4d1"/>
+<g clip-path="url(#jrc)">
+ <path d="M28 200 C30 168 52 154 78 148 L122 148 C148 154 170 168 172 200 Z" fill="#e8e0d2"/>
+ <path d="M28 200 C30 175 42 163 58 156 L64 200 Z" fill="#d6ccbb"/>
+ <path d="M84 147 L100 166 L116 147 Z" fill="#e9dcc6"/>
+ <path d="M66 154 L76 150 L82 200 L64 200 Z M134 154 L124 150 L118 200 L136 200 Z" fill="#8a2626"/>
+ <path d="M70 174 Q100 168 130 174 L133 200 L67 200 Z" fill="#8a2626"/>
+ <path d="M70 174 Q100 168 130 174" stroke="#a83a3a" stroke-width="1.2" fill="none"/>
+ <path d="M86 118 L114 118 L116 150 Q100 160 84 150 Z" fill="#d9a27f"/>
+ <path d="M86 128 Q100 138 114 128 L114 136 Q100 144 86 136 Z" fill="#c48c6b"/>
+ <path d="M70 88 C61 85 57 95 59 103 C61 110 66 113 70 110 Z" fill="#cd9672"/>
+ <path d="M130 88 C139 85 143 95 141 103 C139 110 134 113 130 110 Z" fill="#cd9672"/>
+ <path d="M66 84 C66 58 82 46 100 46 C118 46 134 58 134 84 C134 104 130 118 120 128 C114 134 107 137 100 137 C93 137 86 134 80 128 C70 118 66 104 66 84 Z" fill="#d9a07a"/>
+ <path d="M126 70 C134 84 132 108 122 124 C116 132 108 136 100 137 C112 130 124 112 126 70 Z" fill="#c48c66"/>
+ <path d="M76 112 C80 126 90 134 100 134 C110 134 120 126 124 112 C118 122 110 127 100 127 C90 127 82 122 76 112 Z" fill="#c9926f" opacity=".55"/>
+ <path d="M64 88 C60 62 72 40 96 37 C112 35 128 40 136 54 C140 62 138 76 135 86 C133 74 128 64 120 60 C110 66 92 66 80 60 C72 66 68 76 67 90 Z" fill="#2b1b12"/>
+ <path d="M78 46 C90 36 112 34 126 44 C114 41 100 44 92 52 C88 48 82 46 78 46 Z" fill="#463024"/>
+ <path d="M80 60 C92 66 110 66 120 60 C114 54 104 50 96 52 C90 54 84 56 80 60 Z" fill="#20140c"/>
+ <path d="M75 79 C80 75 87 75 92 77" stroke="#20140c" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+ <path d="M108 77 C113 75 120 75 125 79" stroke="#20140c" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+ <path d="M77 88 C80 84.5 87 84.5 90 88 C87 90.5 80 90.5 77 88 Z" fill="#fbf7f2"/>
+ <path d="M110 88 C113 84.5 120 84.5 123 88 C120 90.5 113 90.5 110 88 Z" fill="#fbf7f2"/>
+ <circle cx="83.5" cy="87.6" r="2.9" fill="#3a2214"/><circle cx="116.5" cy="87.6" r="2.9" fill="#3a2214"/>
+ <circle cx="84.5" cy="86.6" r=".9" fill="#fff"/><circle cx="117.5" cy="86.6" r=".9" fill="#fff"/>
+ <path d="M76.5 88 C80 84 87 84 90.5 87.6" stroke="#2c1a10" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+ <path d="M109.5 87.6 C113 84 120 84 123.5 88" stroke="#2c1a10" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+ <path d="M100 90 C99 98 96 104 95 107 C97 109 103 109 105 107" stroke="#c48a66" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M89 116 C95 121 105 121 111 116 C105 118 95 118 89 116 Z" fill="#9c4a3e"/>
+ <path d="M89 116 C95 121.5 105 121.5 111 116" stroke="#8a3d33" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ <path d="M94 123 C98 124.5 102 124.5 106 123" stroke="#c98a70" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+ <g fill="none" stroke="#2a1b13" stroke-width="2.6"><rect x="72" y="80" width="23" height="17" rx="7"/><rect x="105" y="80" width="23" height="17" rx="7"/><path d="M95 86 Q100 83 105 86"/><path d="M72 85 L66 83 M128 85 L134 83"/></g>
 <g class="jrBrazo">
- <path d="M70 84 Q83 76 86 62" stroke="url(#jrSh)" stroke-width="11" fill="none" stroke-linecap="round"/>
+ <path d="M140 160 C150 154 162 148 170 138" stroke="#e8e0d2" stroke-width="20" fill="none" stroke-linecap="round"/>
  <g class="jrAnte">
- <path d="M86 63 L85.5 52" stroke="#d99d79" stroke-width="6.5" fill="none" stroke-linecap="round"/>
- <g transform="translate(85.5 45)">
-  <ellipse cx="0" cy="2" rx="5.2" ry="5.8" fill="#e8b08c"/>
-  <path d="M-3.6 -1 V-8.5 M-1.2 -2 V-10.2 M1.3 -2 V-9.8 M3.6 -1 V-7.6" stroke="#e8b08c" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M-5 2.5 Q-8.5 -0.5 -7.8 -3.5" stroke="#e8b08c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <path d="M-2.5 3.5 Q0 5 2.5 3.5" stroke="#c98a66" stroke-width=".7" fill="none"/>
- </g>
+  <path d="M170 138 L168 110" stroke="#d9a07a" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M159 104 C158 94 160 86 162 84 C164 82 166 84 166 88 L166 96 L167 80 C167 76 171 76 171 80 L171 95 L173 81 C173 77 177 77 177 81 L176 97 L179 86 C180 82 184 83 183 87 L180 103 C179 110 174 113 168 113 C162 113 159 110 159 104 Z" fill="#d9a07a"/>
+  <path d="M159 104 C156 100 152 97 150 98 C148 99 150 103 153 106 C156 110 160 112 163 112 Z" fill="#d9a07a"/>
  </g>
 </g>
-</g>
-</svg>`;
+</g></svg>`;
 const SUGIERE = ["¿Qué me falta?", "¿Cuánto vendí hoy?", "¿Qué tengo que reponer?", "¿Cómo cargo una venta?", "¿Cuánta plata tengo?", "¿Cómo subo una historia?", "¿Cómo uso la pistola?", "¿Cuántos libros tengo?", "¿Qué sabés hacer?"];
 const GUIA_CAT_TXT = "En <b>🌐 Catálogo online</b> manejás la página que ven tus clientes: copiás el link para Instagram, cambiás precios, subís fotos y elegís qué libros se muestran. Se actualiza solo con cada venta y compra.";
 const AYUDA = [
