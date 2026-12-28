@@ -45,6 +45,7 @@ header p{margin:0;opacity:.9;font-size:14px}
 .wa.gris{background:#e9e4dc;color:#6f6763}
 .flot{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:10}
 footer{text-align:center;color:var(--gris);font-size:12px;padding:30px 10px 90px}
+.chips small{opacity:.6;font-size:11px;margin-left:2px}.sec{margin:8px 0 26px}.sec h2{font-family:Georgia,serif;color:var(--bordo);font-size:21px;margin:6px 2px 12px;display:flex;align-items:center;gap:8px}.sec h2 small{font:600 12px "Segoe UI",Arial;color:var(--gris);background:#fff;border:1px solid var(--linea);border-radius:20px;padding:2px 8px}
 .vacio{text-align:center;color:var(--gris);padding:40px 10px}
 .acc{display:flex;gap:6px}.acc .wa{flex:1}
 .add{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--bordo);color:#fff;border:0;font-weight:700;font-size:13px;padding:9px;border-radius:10px;cursor:pointer;font-family:inherit}
@@ -95,9 +96,14 @@ const money = n => "$ " + Math.round(n || 0).toLocaleString("es-AR");
 const COLORES = ["#9B2C2C", "#7a1f1f", "#a8462f", "#6e2b3a", "#8a3b1f", "#5e2a2a"];
 let CAT = {libros: []}, filtro = "Todos";
 function waLink(txt) { return CAT.whatsapp ? `https://wa.me/${CAT.whatsapp}?text=${encodeURIComponent(txt)}` : "#"; }
-function chips() { const gs = [...new Set(CAT.libros.map(l => l.g).filter(Boolean))].sort();
-  const all = ["Todos", "Disponibles", ...gs];
-  $("#chips").innerHTML = all.map(g => `<button class="${g === filtro ? "on" : ""}" onclick="filtro=this.textContent;chips();pintar()">${esc(g)}</button>`).join(""); }
+const ORDEN_G = [["Novela","📖"],["Literatura latinoamericana","🌎"],["Clásicos","🏛️"],["Romance","💕"],["Fantasía y sagas","🐉"],["Terror y suspenso","🔪"],
+  ["Psicología y bienestar","🧠"],["Desarrollo personal y finanzas","🚀"],["Estoicismo y filosofía","🦉"],["Otros","📚"]];
+const ICO_G = Object.fromEntries(ORDEN_G); const posG = g => { const i = ORDEN_G.findIndex(x => x[0] === g); return i < 0 ? (g === "Otros" ? 999 : 900) : (g === "Otros" ? 999 : i); };
+function generos() { const cnt = {}; for (const l of CAT.libros) { const g = l.g || "Otros"; cnt[g] = (cnt[g] || 0) + 1; }
+  return Object.keys(cnt).sort((a, b) => posG(a) - posG(b) || a.localeCompare(b, "es")).map(g => ({g, n: cnt[g]})); }
+function chips() { const disp = CAT.libros.filter(l => l.d).length;
+  const all = [{k: "Todos", t: "Todos", n: CAT.libros.length}, {k: "Disponibles", t: "✅ Disponibles", n: disp}, ...generos().map(x => ({k: x.g, t: (ICO_G[x.g] || "📚") + " " + x.g, n: x.n}))];
+  $("#chips").innerHTML = all.map(x => `<button class="${x.k === filtro ? "on" : ""}" data-k="${esc(x.k)}" onclick="filtro=this.dataset.k;chips();pintar();this.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})">${esc(x.t)} <small>${x.n}</small></button>`).join(""); }
 /* ---------- PEDIDO (carrito) ---------- */
 let PED = {};  // título -> cantidad
 try { PED = JSON.parse(localStorage.getItem("alq_pedido") || "{}") || {}; } catch (e) { PED = {}; }
@@ -106,7 +112,7 @@ function guardarPed() { try { localStorage.setItem("alq_pedido", JSON.stringify(
 const libroT = t => CAT.libros.find(l => l.t === t);
 function botonCarrito(t) { const n = PED[t] || 0;
   return n ? `<div class="qty"><button onclick="cant(this,-1)" aria-label="Sacar uno">−</button><span>${n} 🛒</span><button onclick="cant(this,1)" aria-label="Agregar otro">+</button></div>`
-           : `<button class="add" onclick="cant(this,1)">🛒 Agregar al pedido</button>`; }
+           : `<button class="add" onclick="cant(this,1)">🛒 Agregar</button>`; }
 function cant(el, d) { const box = el.closest("[data-k]"), t = box.dataset.k; PED[t] = Math.max(0, Math.min(20, (PED[t] || 0) + d)); if (!PED[t]) delete PED[t];
   guardarPed(); document.querySelectorAll(".acc[data-k]").forEach(b => { if (b.dataset.k === t) b.innerHTML = botonCarrito(t); }); barra(); if ($("#fondo").classList.contains("on")) hoja(); }
 function items() { return Object.entries(PED).map(([t, n]) => ({l: libroT(t), n, t})).filter(x => x.l && x.l.d); }
@@ -127,7 +133,7 @@ function hoja() { const its = items(), tot = its.reduce((a, x) => a + x.n * x.l.
      <button class="enviar" onclick="enviarPedido()">💬 Enviar pedido por WhatsApp</button>
      <p class="nota">Te confirmamos disponibilidad, forma de pago y entrega por WhatsApp. Todavía no se cobra nada.</p>
      <button class="vaciar" onclick="if(confirm('¿Vaciar el pedido?')){PED={};guardarPed();pintar();barra();cerrarPedido()}">Vaciar pedido</button>`
-     : `<p style="color:var(--gris)">Todavía no agregaste libros. Tocá <b>🛒 Agregar al pedido</b> en los que te gusten.</p>`}`;
+     : `<p style="color:var(--gris)">Todavía no agregaste libros. Tocá <b>🛒 Agregar</b> en los que te gusten.</p>`}`;
   if (DATOS.ent && $("#pEnt")) $("#pEnt").value = DATOS.ent; }
 function enviarPedido() { const its = items(); if (!its.length) return;
   const nom = $("#pNom").value.trim(), ent = $("#pEnt").value, com = $("#pCom").value.trim(), tot = its.reduce((a, x) => a + x.n * x.l.p, 0);
@@ -146,13 +152,17 @@ function pintar() {
   ls = [...ls].sort((a, b) => (b.d - a.d) || a.t.localeCompare(b.t, "es", {sensitivity: "base"}));
   const disp = CAT.libros.filter(l => l.d).length;
   $("#info").textContent = `${ls.length} ${ls.length === 1 ? "libro" : "libros"}${filtro === "Todos" && !q ? ` · ${disp} disponibles` : ""}`;
-  $("#grid").innerHTML = ls.length ? ls.map((l, i) => { let h = 0; for (const ch of l.t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const tarjeta = l => { let h = 0; for (const ch of l.t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     const msg = l.d ? `Hola! Quiero consultar por "${l.t}"${l.a ? " de " + l.a : ""} (${money(l.p)}) 📚` : `Hola! ¿Cuándo vuelve a entrar "${l.t}"${l.a ? " de " + l.a : ""}? 📚`;
     return `<div class="libro"><div class="tapa" style="background:linear-gradient(160deg,${COLORES[h % COLORES.length]},#4a1414)">${l.d ? "" : '<span class="ag">Agotado</span>'}<b>${esc(l.t)}</b>${l.a ? `<i>${esc(l.a)}</i>` : ""}${/^https:\/\//.test(l.f || "") ? `<img src="${esc(l.f)}" alt="${esc(l.t)}" loading="lazy" onerror="this.remove()">` : /^fs:[\w-]+$/.test(l.f || "") ? (FS[l.f.slice(3)] ? `<img src="${FS[l.f.slice(3)]}" alt="${esc(l.t)}">` : `<img data-fs="${esc(l.f.slice(3))}" alt="${esc(l.t)}" style="display:none">`) : ""}</div>
      <div class="datos"><div class="t">${esc(l.t)}</div>${l.a ? `<div class="a">${esc(l.a)}</div>` : ""}<div class="p">${money(l.p)}</div>
      ${l.d ? `<div class="acc" data-k="${esc(l.t)}">${botonCarrito(l.t)}</div><a class="mini" target="_blank" href="${waLink(msg)}">💬 Consultar por WhatsApp</a>`
-       : `<a class="wa gris" target="_blank" href="${waLink(msg)}">💬 Avisame cuando vuelva</a>`}</div></div>`; }).join("")
-    : `<div class="vacio">No encontramos ese libro 😕<br><br><a class="wa" style="display:inline-flex;padding:10px 16px" target="_blank" href="${waLink(`Hola! ¿Tienen "${$("#q").value}"? 📚`)}">💬 Preguntanos si lo conseguimos</a></div>`;
+       : `<a class="wa gris" target="_blank" href="${waLink(msg)}">💬 Avisame cuando vuelva</a>`}</div></div>`; };
+  if (!ls.length) { $("#grid").className = "grid"; $("#grid").innerHTML = `<div class="vacio">No encontramos ese libro 😕<br><br><a class="wa" style="display:inline-flex;padding:10px 16px" target="_blank" href="${waLink(`Hola! ¿Tienen "${$("#q").value}"? 📚`)}">💬 Preguntanos si lo conseguimos</a></div>`; cargarFotos(); return; }
+  if (filtro === "Todos" && !q) { $("#grid").className = "";
+    $("#grid").innerHTML = generos().map(x => { const del = ls.filter(l => (l.g || "Otros") === x.g); if (!del.length) return "";
+      return `<section class="sec"><h2>${ICO_G[x.g] || "📚"} ${esc(x.g)} <small>${del.length}</small></h2><div class="grid">${del.map(tarjeta).join("")}</div></section>`; }).join("");
+  } else { $("#grid").className = "grid"; $("#grid").innerHTML = ls.map(tarjeta).join(""); }
   cargarFotos();
 }
 firebase.initializeApp(FBCONF);
