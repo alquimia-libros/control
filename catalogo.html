@@ -122,7 +122,7 @@ function hoja() { const its = items(), tot = its.reduce((a, x) => a + x.n * x.l.
      <div class="qty" data-k="${esc(x.t)}"><button onclick="cant(this,-1)">−</button><span>${x.n}</span><button onclick="cant(this,1)">+</button></div><div class="st">${money(x.n * x.l.p)}</div></div>`).join("")
      + `<div class="tot"><span>Total</span><span>${money(tot)}</span></div>
      <label>Tu nombre<input id="pNom" value="${esc(DATOS.nom || "")}" placeholder="Para saber quién sos" autocomplete="name"></label>
-     <label>¿Cómo lo recibís?<select id="pEnt"><option>Lo retiro</option><option>Envío a domicilio</option><option>Lo coordinamos por WhatsApp</option></select></label>
+     <label>¿Cómo lo recibís?<select id="pEnt"><option>Lo retiro</option><option>Lo coordinamos por WhatsApp</option></select></label>
      <label>Comentario (opcional)<input id="pCom" placeholder="Ej: ¿lo tienen en tapa dura?"></label>
      <button class="enviar" onclick="enviarPedido()">💬 Enviar pedido por WhatsApp</button>
      <p class="nota">Te confirmamos disponibilidad, forma de pago y entrega por WhatsApp. Todavía no se cobra nada.</p>
