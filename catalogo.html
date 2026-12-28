@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alquimia Libros · Catálogo</title>
-<meta name="description" content="Mirá precios y disponibilidad, armá tu pedido y mandalo por WhatsApp 📚">
+<meta name="description" content="Mirá precios y disponibilidad, armá tu pedido y mandalo por WhatsApp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alquimia Libros">
 <meta property="og:title" content="Alquimia Libros · Catálogo">
-<meta property="og:description" content="Mirá precios y disponibilidad, armá tu pedido y mandalo por WhatsApp 📚">
+<meta property="og:description" content="Mirá precios y disponibilidad, armá tu pedido y mandalo por WhatsApp">
 <meta property="og:image" content="https://alquimia-libros.github.io/control/og-catalogo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -82,6 +82,25 @@ footer{text-align:center;color:var(--gris);font-size:12px;padding:30px 10px 90px
 .vaciar{display:block;margin:10px auto 0;border:0;background:none;color:var(--gris);text-decoration:underline;cursor:pointer;font-size:13px}
 .nota{font-size:12px;color:var(--gris);margin-top:8px;text-align:center}
 
+.beneficios span+span:before{content:"·";margin-right:14px;opacity:.5}
+.tapa{cursor:pointer}.datos .t{cursor:pointer}
+.verRes{border:0;background:none;padding:0;margin:2px 0 0;text-align:left;font:600 12px "Inter",Arial;color:#8f2424;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fichaH{max-width:620px}.fCab{display:flex;gap:18px;margin-top:6px}
+.fTapa{width:150px;flex:none;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center}
+.fTapa img{max-width:100%;max-height:100%;border-radius:2px 5px 5px 2px;box-shadow:0 10px 22px -6px rgba(40,20,10,.45)}
+.fTapa .ph{height:100%}
+.fDat{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.fCat{font:700 11px "Inter",Arial;letter-spacing:1.2px;text-transform:uppercase;color:#8a7a6c}
+.fDat h2{margin:0;font-size:24px;line-height:1.15}.fAut{color:#6f6763;font-size:14px}
+.fPre{font:700 22px "Inter",Arial;color:#2b2220;margin-top:4px}
+.fEst{font:600 12px "Inter",Arial}.fEst.ok{color:#2f7d4a}.fEst.no{color:#9a3a32}
+.fDat .acc{margin-top:4px}
+.fRes{margin-top:18px;border-top:1px solid #e6d9c4;padding-top:14px}.fRes h4,.fOtrosT{margin:0 0 6px;font:700 12px "Inter",Arial;letter-spacing:1.2px;text-transform:uppercase;color:#8a7a6c}
+.fRes p{margin:0;font-size:15px;line-height:1.6;color:#3a2e28}
+.fOtrosT{margin-top:18px}.fOtros{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.fOtros button{flex:none;width:140px;text-align:left;border:1px solid #e6d9c4;background:#faf6ef;border-radius:10px;padding:8px 10px;cursor:pointer;font-family:inherit}
+.fOtros span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:13px;color:#2b2220}.fOtros small{color:#8a7a6c}
+@media (max-width:420px){.fTapa{width:118px}.fDat h2{font-size:20px}}
 /* ===== Rediseño v2 ===== */
 body{font-family:"Inter","Segoe UI",Arial,sans-serif;background:#faf6ef;-webkit-font-smoothing:antialiased}
 header{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;background:linear-gradient(120deg,#8f2424,#6e1a1a);box-shadow:0 2px 10px rgba(60,10,10,.25)}
@@ -136,16 +155,17 @@ footer .wa-pie{display:inline-flex;align-items:center;gap:6px;margin-top:10px;co
   <div class="tx"><h1>Alquimia Libros</h1><p>Tu próxima lectura te está esperando</p></div>
   <div class="redes" id="redes"></div>
 </header>
-<div class="beneficios"><span>📍 Retiro en el local</span><span>💳 Efectivo o MP</span><span>💬 Te respondemos rápido</span></div>
+<div class="beneficios"><span>Retiro en el local</span><span>Efectivo o MP</span><span>Te respondemos rápido</span></div>
 <div class="wrap">
-  <div class="buscar"><input id="q" type="search" placeholder="🔎 Buscá por título o autor" oninput="pintar()">
+  <div class="buscar"><input id="q" type="search" placeholder="Buscá por título o autor" oninput="pintar()">
     <div class="chips" id="chips"></div></div>
   <div class="info" id="info">Cargando catálogo…</div>
   <div class="grid" id="grid"></div>
 </div>
 <footer id="pie">Alquimia Libros</footer>
-<a class="flot" id="flot" style="display:none" target="_blank">💬 WhatsApp</a>
+<a class="flot" id="flot" style="display:none" target="_blank">WhatsApp</a>
 <button class="barra" id="barra" onclick="abrirPedido()"></button>
+<div class="fondo" id="ficha" onclick="if(event.target===this)cerrarFicha()"><div class="hoja fichaH" id="fichaH"></div></div>
 <div class="fondo" id="fondo" onclick="if(event.target===this)cerrarPedido()"><div class="hoja" id="hoja"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -160,13 +180,11 @@ const TONOS = [["#7a1f1f","#4a1212"],["#1f3a5a","#11233a"],["#2f5a3e","#1b3826"]
 const COLORES = ["#9B2C2C", "#7a1f1f", "#a8462f", "#6e2b3a", "#8a3b1f", "#5e2a2a"];
 let CAT = {libros: []}, filtro = "Todos";
 function waLink(txt) { return CAT.whatsapp ? `https://wa.me/${CAT.whatsapp}?text=${encodeURIComponent(txt)}` : "#"; }
-const ORDEN_G = [["Novela","📖"],["Literatura latinoamericana","🌎"],["Clásicos","🏛️"],["Romance","💕"],["Fantasía y sagas","🐉"],["Terror y suspenso","🔪"],
-  ["Psicología y bienestar","🧠"],["Desarrollo personal y finanzas","🚀"],["Estoicismo y filosofía","🦉"],["Otros","📚"]];
-const ICO_G = Object.fromEntries(ORDEN_G); const posG = g => { const i = ORDEN_G.findIndex(x => x[0] === g); return i < 0 ? (g === "Otros" ? 999 : 900) : (g === "Otros" ? 999 : i); };
+const posG = g => { const L = (CAT.cats || []); const i = L.indexOf(g); return g === "Otros" ? 999 : i < 0 ? 900 : i; };
 function generos() { const cnt = {}; for (const l of CAT.libros) { const g = l.g || "Otros"; cnt[g] = (cnt[g] || 0) + 1; }
   return Object.keys(cnt).sort((a, b) => posG(a) - posG(b) || a.localeCompare(b, "es")).map(g => ({g, n: cnt[g]})); }
 function chips() { const disp = CAT.libros.filter(l => l.d).length;
-  const all = [{k: "Todos", t: "Todos", n: CAT.libros.length}, {k: "Disponibles", t: "✅ Disponibles", n: disp}, ...generos().map(x => ({k: x.g, t: (ICO_G[x.g] || "📚") + " " + x.g, n: x.n}))];
+  const all = [{k: "Todos", t: "Todos", n: CAT.libros.length}, {k: "Disponibles", t: "Disponibles", n: disp}, ...generos().map(x => ({k: x.g, t: x.g, n: x.n}))];
   $("#chips").innerHTML = all.map(x => `<button class="${x.k === filtro ? "on" : ""}" data-k="${esc(x.k)}" onclick="filtro=this.dataset.k;chips();pintar();this.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})">${esc(x.t)} <small>${x.n}</small></button>`).join(""); }
 /* ---------- PEDIDO (carrito) ---------- */
 let PED = {};  // título -> cantidad
@@ -175,34 +193,46 @@ let DATOS = {}; try { DATOS = JSON.parse(localStorage.getItem("alq_datos") || "{
 function guardarPed() { try { localStorage.setItem("alq_pedido", JSON.stringify(PED)); } catch (e) {} }
 const libroT = t => CAT.libros.find(l => l.t === t);
 function botonCarrito(t) { const n = PED[t] || 0;
-  return n ? `<div class="qty"><button onclick="cant(this,-1)" aria-label="Sacar uno">−</button><span>${n} 🛒</span><button onclick="cant(this,1)" aria-label="Agregar otro">+</button></div>`
-           : `<button class="add" onclick="cant(this,1)">🛒 Agregar</button>`; }
+  return n ? `<div class="qty"><button onclick="cant(this,-1)" aria-label="Sacar uno">−</button><span>${n} en el pedido</span><button onclick="cant(this,1)" aria-label="Agregar otro">+</button></div>`
+           : `<button class="add" onclick="cant(this,1)">Agregar</button>`; }
 function cant(el, d) { const box = el.closest("[data-k]"), t = box.dataset.k; PED[t] = Math.max(0, Math.min(20, (PED[t] || 0) + d)); if (!PED[t]) delete PED[t];
   guardarPed(); document.querySelectorAll(".acc[data-k]").forEach(b => { if (b.dataset.k === t) b.innerHTML = botonCarrito(t); }); barra(); if ($("#fondo").classList.contains("on")) hoja(); }
 function items() { return Object.entries(PED).map(([t, n]) => ({l: libroT(t), n, t})).filter(x => x.l && x.l.d); }
 function limpiarPed() { let cambio = false; for (const t of Object.keys(PED)) { const l = libroT(t); if (!l || !l.d) { delete PED[t]; cambio = true; } } if (cambio) guardarPed(); return cambio; }
 function barra() { const its = items(), u = its.reduce((a, x) => a + x.n, 0), tot = its.reduce((a, x) => a + x.n * x.l.p, 0), b = $("#barra");
   if (!u) { b.style.display = "none"; if (CAT.whatsapp) $("#flot").style.display = "block"; return; }
-  b.innerHTML = `🛒 Ver pedido <span class="n">${u} ${u === 1 ? "libro" : "libros"}</span> ${money(tot)}`; b.style.display = "flex"; $("#flot").style.display = "none"; }
+  b.innerHTML = `Ver pedido <span class="n">${u} ${u === 1 ? "libro" : "libros"}</span> ${money(tot)}`; b.style.display = "flex"; $("#flot").style.display = "none"; }
+function abrirFicha(t) { const l = CAT.libros.find(x => x.t === t); if (!l) return; let h = 0; for (const ch of l.t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const img = /^https:\/\//.test(l.f || "") ? `<img src="${esc(l.f)}" alt="${esc(l.t)}">` : /^fs:[\w-]+$/.test(l.f || "") && FS[l.f.slice(3)] ? `<img src="${FS[l.f.slice(3)]}" alt="${esc(l.t)}">` : `<div class="ph" style="background:linear-gradient(135deg,${TONOS[h % TONOS.length][0]},${TONOS[h % TONOS.length][1]})"><i>${esc(l.a || "")}</i><b>${esc(l.t)}</b><u>ALQUIMIA</u></div>`;
+  const msg = l.d ? `Hola! Quiero consultar por "${l.t}"${l.a ? " de " + l.a : ""} (${money(l.p)})` : `Hola! ¿Cuándo vuelve a entrar "${l.t}"${l.a ? " de " + l.a : ""}?`;
+  const otros = CAT.libros.filter(x => x.g === l.g && x.t !== l.t && x.d).slice(0, 6);
+  $("#fichaH").innerHTML = `<button class="x" onclick="cerrarFicha()" aria-label="Cerrar">✕</button>
+   <div class="fCab"><div class="fTapa">${img}</div><div class="fDat"><div class="fCat">${esc(l.g || "")}</div><h2>${esc(l.t)}</h2>${l.a ? `<div class="fAut">${esc(l.a)}</div>` : ""}
+    <div class="fPre">${money(l.p)}</div><div class="fEst ${l.d ? "ok" : "no"}">${l.d ? "Disponible" : "Agotado"}</div>
+    ${l.d ? `<div class="acc" data-k="${esc(l.t)}">${botonCarrito(l.t)}</div>` : ""}<a class="mini" target="_blank" href="${waLink(msg)}">${l.d ? "Consultar por WhatsApp" : "Avisame cuando vuelva"}</a></div></div>
+   ${l.r ? `<div class="fRes"><h4>Reseña</h4><p>${esc(l.r)}</p></div>` : ""}
+   ${otros.length ? `<h4 class="fOtrosT">También en ${esc(l.g)}</h4><div class="fOtros">${otros.map(o => `<button onclick="abrirFicha(this.dataset.t)" data-t="${esc(o.t)}"><span>${esc(o.t)}</span><small>${money(o.p)}</small></button>`).join("")}</div>` : ""}`;
+  $("#ficha").classList.add("on"); document.body.style.overflow = "hidden"; $("#fichaH").scrollTop = 0; }
+function cerrarFicha() { $("#ficha").classList.remove("on"); document.body.style.overflow = ""; }
 function abrirPedido() { hoja(); $("#fondo").classList.add("on"); document.body.style.overflow = "hidden"; }
 function cerrarPedido() { $("#fondo").classList.remove("on"); document.body.style.overflow = ""; }
 function hoja() { const its = items(), tot = its.reduce((a, x) => a + x.n * x.l.p, 0);
-  $("#hoja").innerHTML = `<button class="x" onclick="cerrarPedido()" aria-label="Cerrar">✕</button><h2>Tu pedido</h2>
+  $("#hoja").innerHTML = `<button class="x" onclick="cerrarPedido()" aria-label="Cerrar"></button><h2>Tu pedido</h2>
    ${its.length ? its.map(x => `<div class="it"><div class="d"><b>${esc(x.t)}</b><span>${x.l.a ? esc(x.l.a) + " · " : ""}${money(x.l.p)} c/u</span></div>
      <div class="qty" data-k="${esc(x.t)}"><button onclick="cant(this,-1)">−</button><span>${x.n}</span><button onclick="cant(this,1)">+</button></div><div class="st">${money(x.n * x.l.p)}</div></div>`).join("")
      + `<div class="tot"><span>Total</span><span>${money(tot)}</span></div>
      <label>Tu nombre<input id="pNom" value="${esc(DATOS.nom || "")}" placeholder="Para saber quién sos" autocomplete="name"></label>
      <label>¿Cómo lo recibís?<select id="pEnt"><option>Lo retiro</option><option>Lo coordinamos por WhatsApp</option></select></label>
      <label>Comentario (opcional)<input id="pCom" placeholder="Ej: ¿lo tienen en tapa dura?"></label>
-     <button class="enviar" onclick="enviarPedido()">💬 Enviar pedido por WhatsApp</button>
+     <button class="enviar" onclick="enviarPedido()">Enviar pedido por WhatsApp</button>
      <p class="nota">Te confirmamos disponibilidad, forma de pago y entrega por WhatsApp. Todavía no se cobra nada.</p>
      <button class="vaciar" onclick="if(confirm('¿Vaciar el pedido?')){PED={};guardarPed();pintar();barra();cerrarPedido()}">Vaciar pedido</button>`
-     : `<p style="color:var(--gris)">Todavía no agregaste libros. Tocá <b>🛒 Agregar</b> en los que te gusten.</p>`}`;
+     : `<p style="color:var(--gris)">Todavía no agregaste libros. Tocá <b>Agregar</b> en los que te gusten.</p>`}`;
   if (DATOS.ent && $("#pEnt")) $("#pEnt").value = DATOS.ent; }
 function enviarPedido() { const its = items(); if (!its.length) return;
   const nom = $("#pNom").value.trim(), ent = $("#pEnt").value, com = $("#pCom").value.trim(), tot = its.reduce((a, x) => a + x.n * x.l.p, 0);
   DATOS = {nom, ent}; try { localStorage.setItem("alq_datos", JSON.stringify(DATOS)); } catch (e) {}
-  const txt = `Hola Alquimia! 📚 Quiero hacer este pedido:\n\n` + its.map(x => `• ${x.n} × ${x.t}${x.l.a ? " (" + x.l.a + ")" : ""} — ${money(x.n * x.l.p)}`).join("\n")
+  const txt = `Hola Alquimia! Quiero hacer este pedido:\n\n` + its.map(x => `• ${x.n} × ${x.t}${x.l.a ? " (" + x.l.a + ")" : ""} — ${money(x.n * x.l.p)}`).join("\n")
     + `\n\nTotal: ${money(tot)}\nEntrega: ${ent}` + (nom ? `\nNombre: ${nom}` : "") + (com ? `\nComentario: ${com}` : "") + `\n\n¿Me confirman si está todo disponible?`;
   window.open(waLink(txt), "_blank"); }
 const FS = {}, FSpend = {};
@@ -217,27 +247,27 @@ function pintar() {
   const disp = CAT.libros.filter(l => l.d).length;
   $("#info").textContent = `${ls.length} ${ls.length === 1 ? "libro" : "libros"}${filtro === "Todos" && !q ? ` · ${disp} disponibles` : ""}`;
   const tarjeta = l => { let h = 0; for (const ch of l.t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    const msg = l.d ? `Hola! Quiero consultar por "${l.t}"${l.a ? " de " + l.a : ""} (${money(l.p)}) 📚` : `Hola! ¿Cuándo vuelve a entrar "${l.t}"${l.a ? " de " + l.a : ""}? 📚`;
-    return `<div class="libro${l.d ? "" : " ago"}"><div class="tapa">${l.d ? "" : '<span class="ag">Agotado</span>'}<div class="ph" style="background:linear-gradient(135deg,${TONOS[h % TONOS.length][0]},${TONOS[h % TONOS.length][1]})"><i>${esc(l.a || "")}</i><b>${esc(l.t)}</b><u>ALQUIMIA</u></div>${/^https:\/\//.test(l.f || "") ? `<img src="${esc(l.f)}" alt="${esc(l.t)}" loading="lazy" onload="this.parentNode.classList.add('cf')" onerror="this.remove()">` : /^fs:[\w-]+$/.test(l.f || "") ? `<img ${FS[l.f.slice(3)] ? `src="${FS[l.f.slice(3)]}"` : `data-fs="${esc(l.f.slice(3))}"`} alt="${esc(l.t)}" onload="this.parentNode.classList.add('cf')">` : ""}</div>
-     <div class="datos"><div class="t">${esc(l.t)}</div>${l.a ? `<div class="a">${esc(l.a)}</div>` : ""}<div class="p">${money(l.p)}</div>
-     ${l.d ? `<div class="acc" data-k="${esc(l.t)}">${botonCarrito(l.t)}</div><a class="mini" target="_blank" href="${waLink(msg)}">💬 Consultar</a>`
-       : `<a class="wa gris" target="_blank" href="${waLink(msg)}">💬 Avisame cuando vuelva</a>`}</div></div>`; };
-  if (!ls.length) { $("#grid").className = "grid"; $("#grid").innerHTML = `<div class="vacio">No encontramos ese libro 😕<br><br><a class="wa" style="display:inline-flex;padding:10px 16px" target="_blank" href="${waLink(`Hola! ¿Tienen "${$("#q").value}"? 📚`)}">💬 Preguntanos si lo conseguimos</a></div>`; cargarFotos(); return; }
+    const msg = l.d ? `Hola! Quiero consultar por "${l.t}"${l.a ? " de " + l.a : ""} (${money(l.p)})` : `Hola! ¿Cuándo vuelve a entrar "${l.t}"${l.a ? " de " + l.a : ""}?`;
+    return `<div class="libro${l.d ? "" : " ago"}" data-t="${esc(l.t)}"><div class="tapa" onclick="abrirFicha(this.closest('.libro').dataset.t)">${l.d ? "" : '<span class="ag">Agotado</span>'}<div class="ph" style="background:linear-gradient(135deg,${TONOS[h % TONOS.length][0]},${TONOS[h % TONOS.length][1]})"><i>${esc(l.a || "")}</i><b>${esc(l.t)}</b><u>ALQUIMIA</u></div>${/^https:\/\//.test(l.f || "") ? `<img src="${esc(l.f)}" alt="${esc(l.t)}" loading="lazy" onload="this.parentNode.classList.add('cf')" onerror="this.remove()">` : /^fs:[\w-]+$/.test(l.f || "") ? `<img ${FS[l.f.slice(3)] ? `src="${FS[l.f.slice(3)]}"` : `data-fs="${esc(l.f.slice(3))}"`} alt="${esc(l.t)}" onload="this.parentNode.classList.add('cf')">` : ""}</div>
+     <div class="datos"><div class="t" onclick="abrirFicha(this.closest('.libro').dataset.t)">${esc(l.t)}</div>${l.a ? `<div class="a">${esc(l.a)}</div>` : ""}${l.r ? `<button class="verRes" onclick="abrirFicha(this.closest('.libro').dataset.t)">Leer reseña</button>` : ""}<div class="p">${money(l.p)}</div>
+     ${l.d ? `<div class="acc" data-k="${esc(l.t)}">${botonCarrito(l.t)}</div><a class="mini" target="_blank" href="${waLink(msg)}">Consultar</a>`
+       : `<a class="wa gris" target="_blank" href="${waLink(msg)}">Avisame cuando vuelva</a>`}</div></div>`; };
+  if (!ls.length) { $("#grid").className = "grid"; $("#grid").innerHTML = `<div class="vacio">No encontramos ese libro<br><br><a class="wa" style="display:inline-flex;padding:10px 16px" target="_blank" href="${waLink(`Hola! ¿Tienen "${$("#q").value}"?`)}">Preguntanos si lo conseguimos</a></div>`; cargarFotos(); return; }
   if (filtro === "Todos" && !q) { $("#grid").className = "";
     $("#grid").innerHTML = generos().map(x => { const del = ls.filter(l => (l.g || "Otros") === x.g); if (!del.length) return "";
-      return `<section class="sec"><h2>${ICO_G[x.g] || "📚"} ${esc(x.g)} <small>${del.length}</small></h2><div class="grid">${del.map(tarjeta).join("")}</div></section>`; }).join("");
+      return `<section class="sec"><h2>${esc(x.g)} <small>${del.length}</small></h2><div class="grid">${del.map(tarjeta).join("")}</div></section>`; }).join("");
   } else { $("#grid").className = "grid"; $("#grid").innerHTML = ls.map(tarjeta).join(""); }
   cargarFotos();
 }
 firebase.initializeApp(FBCONF);
 firebase.firestore().doc("publico/catalogo").get().then(s => {
-  if (!s.exists) { $("#info").textContent = "El catálogo se está preparando. Volvé en un ratito 📚"; return; }
+  if (!s.exists) { $("#info").textContent = "El catálogo se está preparando. Volvé en un ratito"; return; }
   CAT = s.data(); CAT.libros = CAT.libros || [];
   const r = [];
-  if (CAT.whatsapp) { r.push(`<a target="_blank" aria-label="WhatsApp" href="${waLink("Hola Alquimia! 📚")}"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3a2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2c.2-.6.2-1 .1-1.2l-.4-.2z"/></svg></a>`); const f = $("#flot"); f.href = waLink("Hola Alquimia! Quiero hacer una consulta 📚"); f.style.display = "block"; }
+  if (CAT.whatsapp) { r.push(`<a target="_blank" aria-label="WhatsApp" href="${waLink("Hola Alquimia!")}"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3a2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2c.2-.6.2-1 .1-1.2l-.4-.2z"/></svg></a>`); const f = $("#flot"); f.href = waLink("Hola Alquimia! Quiero hacer una consulta"); f.style.display = "block"; }
   if (CAT.insta) r.push(`<a target="_blank" aria-label="Instagram" href="https://instagram.com/${encodeURIComponent(CAT.insta)}"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.4 2 9.6 2 7.9 2.1 6.3 2.2 4.9 2.5 3.7 3.7S2.2 6.3 2.1 7.9C2 9.6 2 14.4 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.5 0-8.2zm-2.1 10a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.4-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></svg></a>`);
   $("#redes").innerHTML = r.join("");
-  $("#pie").innerHTML = "Alquimia Libros" + (CAT.actualizado ? " · Precios actualizados al " + new Date(CAT.actualizado).toLocaleDateString("es-AR") : "") + (CAT.whatsapp ? `<br><a class="wa-pie" target="_blank" href="${waLink("Hola Alquimia! ¿Me ayudan a buscar un libro? 📚")}">💬 ¿No encontrás lo que buscás? Escribinos</a>` : "");
+  $("#pie").innerHTML = "Alquimia Libros" + (CAT.actualizado ? " · Precios actualizados al " + new Date(CAT.actualizado).toLocaleDateString("es-AR") : "") + (CAT.whatsapp ? `<br><a class="wa-pie" target="_blank" href="${waLink("Hola Alquimia! ¿Me ayudan a buscar un libro?")}">¿No encontrás lo que buscás? Escribinos</a>` : "");
   if (limpiarPed()) setTimeout(() => alert("Algunos libros de tu pedido ya no están disponibles y los sacamos."), 300);
   chips(); pintar(); barra();
 }).catch(e => { console.error(e); $("#info").textContent = "No pudimos cargar el catálogo. Probá de nuevo en un rato."; });

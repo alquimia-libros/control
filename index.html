@@ -91,7 +91,7 @@ tfoot td{font-weight:700;background:var(--crema);border-top:2px solid var(--line
 .admImg{width:52px;height:70px;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#b9483f,#4a1414);display:flex;align-items:center;justify-content:center;flex:none;font-size:22px;position:relative}
 .admImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .admInfo{flex:1 1 200px;display:flex;flex-direction:column;gap:3px;min-width:0}.admInfo b{font-size:15px}
-.admP{width:120px;flex:none}.admP input{width:100%}.admBtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.admBtns .b{padding:7px 10px;font-size:13px}
+.admCat{max-width:200px;font-size:13px;padding:6px 8px}.admP{width:120px;flex:none}.admP input{width:100%}.admBtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.admBtns .b{padding:7px 10px;font-size:13px}
 .chk{flex-direction:row!important;align-items:center;gap:5px;font-size:13px;white-space:nowrap}
 .ch{display:flex;gap:8px;margin-top:18px}.gw .card h3{margin-top:0}.chY{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--gris);text-align:right;padding-bottom:22px;transform:translateY(6px);white-space:nowrap}
 .chP{position:relative;flex:1;padding-bottom:22px;margin-left:60px}.chG{position:absolute;inset:0 0 22px 0}.chG i{position:absolute;left:0;right:0;border-top:1px solid #efe6d6}
@@ -222,6 +222,7 @@ body.oscuro .tag.g{background:#2b231f;color:#bbb}
 body.oscuro .chG i{border-top-color:#33291f}body.oscuro .chG i:first-child{border-top-color:#4a3c33}
 body.oscuro .seg button{background:#2b231f;color:#efe6da}body.oscuro .seg button.on{background:#8f2424}
 body.oscuro .toast{background:#efe6da;color:#1b1614}
+.catLista{display:flex;flex-direction:column;gap:8px}.catFila{display:flex;gap:8px;align-items:center}.catFila input{flex:1;min-width:0}.catFila .b{padding:6px 10px}.catFila .b:disabled{opacity:.35}
 .temaOpc{display:flex;gap:10px;flex-wrap:wrap}.temaOpc button{flex:1 1 150px;border:2px solid var(--linea);border-radius:12px;padding:12px;background:var(--crema2);color:var(--tinta);font:600 14px inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
 .temaOpc button.on{border-color:var(--bordo);box-shadow:0 0 0 2px rgba(143,36,36,.15)}.temaOpc .mu{width:70px;height:42px;border-radius:8px;border:1px solid rgba(0,0,0,.15)}
 .viejoCat{margin-top:30px}.viejoCat>summary{cursor:pointer;color:var(--gris);font-size:14px;padding:10px 0}
@@ -273,7 +274,7 @@ input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "202612280045";
+const APP_VERSION = "202612281937";
 const FBCONF = {"apiKey":"AIzaSyCXDvxgk9mynVxUuxBOCLEJ9_bocoMs3V8","authDomain":"alquimia-libros.firebaseapp.com","projectId":"alquimia-libros","storageBucket":"alquimia-libros.firebasestorage.app","messagingSenderId":"919307709656","appId":"1:919307709656:web:452866bee8cb5b7185bbad"};
 const SEED = {libros: [], ventas: [], compras: [], gastos: []};
 const CATALOGO = {fecha: "26/12/2026", url: "https://catalogolink.com/alquimia-libros/", items: [{"titulo": "Alas De Sangre Rebecca Yarros", "precio": 20000, "agotado": false, "codigo": null}, {"titulo": "50 Proverbios Estoicos", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "76 Felipe Pigna", "precio": 23000, "agotado": false, "codigo": "F76"}, {"titulo": "Antes Que Se Enfríe El Café Toshikazu Kawaguchi", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "Antología Fernando Pessoa", "precio": 8000, "agotado": false, "codigo": null}, {"titulo": "Buscando A Ashley Danielle Steel", "precio": 12000, "agotado": false, "codigo": null}, {"titulo": "Así Habló Zaratustra Nietzsche", "precio": 12000, "agotado": false, "codigo": "Fasi"}, {"titulo": "Caos Magali Tajes", "precio": 13000, "agotado": false, "codigo": "Fcao"}, {"titulo": "Cómo Hacer Que Te Pasen Cosas Buenas Marián Rojas Estapé", "precio": 18000, "agotado": false, "codigo": "Fhac"}, {"titulo": "Crimen Y Castigo Dostoievsky", "precio": 14000, "agotado": false, "codigo": "Fcri"}, {"titulo": "Cuentos Poe", "precio": 13000, "agotado": false, "codigo": "Fcue"}, {"titulo": "Curioso Caso De Benjamín Button", "precio": 9000, "agotado": false, "codigo": "Fcur"}, {"titulo": "De La Tierra A La Luna Julio Verne", "precio": 10000, "agotado": false, "codigo": "Ftie"}, {"titulo": "El Buen Mal Samanta Schweblin", "precio": 21500, "agotado": false, "codigo": "Fbue"}, {"titulo": "El Camino Del Artista", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "El Eternauta", "precio": 23000, "agotado": false, "codigo": "Feter"}, {"titulo": "El Hombre En Busca De Sentido Viktor Frankl", "precio": 16000, "agotado": false, "codigo": "Fhom"}, {"titulo": "El Hombre Más Rico De Babilonia", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "El Hombre Y Sus Símbolos Carl Jung", "precio": 21000, "agotado": false, "codigo": null}, {"titulo": "El Idiota Dostoievsky", "precio": 15000, "agotado": false, "codigo": "Fidi"}, {"titulo": "Libro La Leyenda Del Jinete Sin Cabeza / El Fantasma De Canterville, De Washington Irving / Oscar Wilde", "precio": 9, "agotado": false, "codigo": "Fjin"}, {"titulo": "En Agosto Nos Vemos García Márquez", "precio": 19700, "agotado": false, "codigo": "Fago"}, {"titulo": "Si Lo Crees Lo Creas", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Encuentra Tu Persona Vitamina", "precio": 18000, "agotado": false, "codigo": "Fenc"}, {"titulo": "Este Dolor No Es Mio", "precio": 17000, "agotado": true, "codigo": "Fest"}, {"titulo": "Frankenstein Libertador", "precio": 11000, "agotado": false, "codigo": "Ffra"}, {"titulo": "Hábitos Atómicos", "precio": 18000, "agotado": false, "codigo": "Fhab"}, {"titulo": "Hamblet Shakespeare", "precio": 10000, "agotado": false, "codigo": "Fham"}, {"titulo": "Harry Potter I", "precio": 23000, "agotado": false, "codigo": "Fha1"}, {"titulo": "Harry Potter II", "precio": 23000, "agotado": false, "codigo": "Fha2"}, {"titulo": "La Clase De Griego Han Kang", "precio": 23500, "agotado": false, "codigo": "Fcla"}, {"titulo": "La Disciplina Marcará Tu Destino", "precio": 14000, "agotado": false, "codigo": "Fdis"}, {"titulo": "La Felicidad Rolón", "precio": 19000, "agotado": false, "codigo": "Ffel"}, {"titulo": "La Guerra De Los Mundos", "precio": 11000, "agotado": false, "codigo": "Fgue"}, {"titulo": "La Inteligencia Emocional Daniel Goleman", "precio": 18000, "agotado": false, "codigo": "Femo"}, {"titulo": "La Interpretación De Los Sueños Freud", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "La Paciente Silenciosa", "precio": 18000, "agotado": true, "codigo": null}, {"titulo": "La Soledad Gabriel Rolón", "precio": 19000, "agotado": true, "codigo": "Fsol"}, {"titulo": "La Vegetariana Han Kang", "precio": 21500, "agotado": false, "codigo": null}, {"titulo": "Las Cosas Que Perdímos En El Fuego Mariana Enrique", "precio": 22000, "agotado": true, "codigo": null}, {"titulo": "Los Cuatro Acuerdos", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Peligros De Fumar En La Cama", "precio": 22000, "agotado": false, "codigo": "Fpel"}, {"titulo": "Piensa Y Hágase Rico", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Secretos De La Mente Millonaria", "precio": 16500, "agotado": false, "codigo": null}, {"titulo": "Los Simpson Y La Filosofía", "precio": 16500, "agotado": true, "codigo": "Fsim"}, {"titulo": "Manual De Vida Epicteto", "precio": 15000, "agotado": false, "codigo": "Fepic"}, {"titulo": "Meditaciones Marco Aurelio T/B", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Memorias Del Subsuelo", "precio": 11000, "agotado": false, "codigo": null}, {"titulo": "Mi Psicóloga Me Dijo", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Muchas Vidas Muchos Maestros", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Noticia De Un Secuestro Gabriel García Márquez", "precio": 12000, "agotado": true, "codigo": null}, {"titulo": "Nuestra Parte De Noche Mariana Enriquez", "precio": 38000, "agotado": false, "codigo": null}, {"titulo": "Odisea Homero", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Padre Rico Padre Pobre", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "Rebelión En La Granja Orwell", "precio": 9000, "agotado": true, "codigo": null}, {"titulo": "Recupera Tu Mente, Reconquista Tu Vida - Marian Rojas Estapé", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "El Contrato Social - Rousseau - Tomo I - Gredos", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Sobre La Brevedad De La Vida Séneca", "precio": 15000, "agotado": false, "codigo": "Fsen"}, {"titulo": "Todo Mafalda", "precio": 34000, "agotado": true, "codigo": "Fmaf"}, {"titulo": "Tras Las Huellas De Su Padre Danielle Steel", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "Túnel Ernesto Sabato", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Veinte Mil Leguas De Viaje Submarino", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Noches Blancas Dostoievski", "precio": 8000, "agotado": true, "codigo": null}, {"titulo": "Relato De Un Náufrago - Debolsillo - Gabriel Garcia Marquez", "precio": 11000, "agotado": true, "codigo": null}, {"titulo": "El Alquimista", "precio": 16000, "agotado": true, "codigo": "Falq"}, {"titulo": "Bushido El Alma De Japón", "precio": 10000, "agotado": true, "codigo": null}, {"titulo": "Harry Potter III", "precio": 23000, "agotado": false, "codigo": "Fha3"}, {"titulo": "1984 Orwell", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "El Monje Que Vendió Su Ferrari - Sharman Robin", "precio": 14000, "agotado": true, "codigo": null}, {"titulo": "La Biblioteca De Media Noche", "precio": 17000, "agotado": true, "codigo": "Fbib"}, {"titulo": "La Casa De Los Espíritus Isabel Allende", "precio": 25000, "agotado": true, "codigo": "Fcas"}, {"titulo": "El Club De Las 5 Am", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Amanecer En La Cosecha Suzanne Collins.", "precio": 25000, "agotado": true, "codigo": null}, {"titulo": "De Mi Para Mi Vol 1", "precio": 18000, "agotado": true, "codigo": "Fdem"}, {"titulo": "Cadáver Exquisito", "precio": 17000, "agotado": true, "codigo": "Fcad"}, {"titulo": "El Duelo Grabiel Rolón", "precio": 17000, "agotado": true, "codigo": "Fdue"}, {"titulo": "El Poder De Las Palabras Mariano Sigman", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Meditaciones Marco Aurelio T/D", "precio": 20000, "agotado": true, "codigo": "Fmed"}]};
@@ -303,6 +304,7 @@ function fix(d) {
   d.libros.forEach(l => { if (l.activo === undefined) l.activo = true; });
   d.catVinculos = d.catVinculos || {};
   if (d.config.nombre === undefined) d.config.nombre = "David";
+  if (!Array.isArray(d.config.categorias) || !d.config.categorias.length) d.config.categorias = CAT_DEF.map(([id, n]) => ({id, n}));
   d.insta = Object.assign({usuario: "", whatsapp: "3772 69-4726", frase: "Pedilo por WhatsApp o desde el link de la bio"}, d.insta || {});
   return d;
 }
@@ -326,9 +328,9 @@ function fotosLibros(C) { const m = {};
   for (const l of D.libros) if (/^https?:\/\//.test(l.foto || "") || /^fs:[\w-]+$/.test(l.foto || "")) m[l.codigo] = l.foto.trim();
   return m; }
 function catalogoPublico() { const C = calc(), mostrar = D.config.catAgotados !== false, F = fotosLibros(C);
-  const libros = D.libros.filter(l => l.activo && !l.ocultoCat && l.precio > 0 && (l.titulo || "").trim()).map(l => Object.assign({t: l.titulo.trim(), a: /tapa/i.test(l.autor || "") ? "" : (l.autor || "").trim(), p: Math.round(l.precio), d: C.st[l.codigo].stock > 0, g: GEN_NOMBRE[generoDe(l)]}, F[l.codigo] ? {f: F[l.codigo]} : {}))
+  const libros = D.libros.filter(l => l.activo && !l.ocultoCat && l.precio > 0 && (l.titulo || "").trim()).map(l => Object.assign({t: l.titulo.trim(), a: /tapa/i.test(l.autor || "") ? "" : (l.autor || "").trim(), p: Math.round(l.precio), d: C.st[l.codigo].stock > 0, g: catNombre(catDe(l))}, F[l.codigo] ? {f: F[l.codigo]} : {}, (l.resena || "").trim() ? {r: l.resena.trim()} : {}))
     .filter(x => mostrar || x.d).sort((a, b) => cmpTxt(a.t, b.t));
-  return {libros, whatsapp: waNumero(D.insta.whatsapp), insta: (D.insta.usuario || "").replace(/^@/, "")}; }
+  return {libros, cats: cats().map(c => c.n), whatsapp: waNumero(D.insta.whatsapp), insta: (D.insta.usuario || "").replace(/^@/, "")}; }
 async function publicar() { if (!userId) return; const c = catalogoPublico(), js = JSON.stringify(c); if (js === ultimoPub) return;
   try { await db.doc("publico/catalogo").set(Object.assign({}, c, {actualizado: new Date().toISOString()})); ultimoPub = js; pubError = false; }
   catch (e) { console.warn("catálogo público", e); pubError = true; }
@@ -678,6 +680,9 @@ function formLibro(cod, barrasPre) {
    <label>Avisar cuando queden<input type="number" id="lMin" value="${l && l.minimo != null ? l.minimo : ""}" placeholder="0"></label>
    <label class="wide">¿Lo seguís trayendo?<select id="lAct"><option value="1">Sí</option><option value="0" ${l && !l.activo ? "selected" : ""}>No, no lo traigo más</option></select></label>
    <label class="wide">Nota<input id="lNota" value="${l ? esc(l.nota) : ""}"></label>
+   <label class="wide">Categoría del catálogo<select id="lCat">${catOptions(l, true)}</select></label>
+   <div class="wide" style="grid-column:1/-1"><label style="display:block">Reseña para el catálogo (breve)<textarea id="lRes" rows="3" style="width:100%;margin-top:4px" placeholder="Dos o tres líneas sobre el libro. Tocá Generar reseña y la app la escribe.">${l ? esc(l.resena || "") : ""}</textarea></label>
+    <button type="button" class="b b2" style="margin-top:6px" onclick="generarResena('#lRes', ${l ? `'${esc(l.codigo)}'` : "null"})">✨ Generar reseña</button> <span class="muted" style="font-size:12px">Tocá de nuevo para otra versión.</span></div>
    <div class="wide fotoForm" style="grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="admImg" id="lFotoPrev">${l && /^fs:/.test(l.foto || "") && FOTOCACHE[l.foto.slice(3)] ? `<img src="${FOTOCACHE[l.foto.slice(3)]}">` : "<span>📖</span>"}</div>
     <div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">Foto para el catálogo</b><button type="button" class="b b2" onclick="fotoFormElegir()">📷 ${l && l.foto ? "Cambiar foto" : "Subir foto"}</button><span class="muted" id="lFotoInfo" style="font-size:12px">${l && l.foto ? "Ya tiene foto." : "Opcional. Desde el celu podés sacarla con la cámara."}</span></div></div>
    <label class="wide">o pegá el link de una imagen (opcional)<input id="lFoto" inputmode="url" value="${l && !/^fs:/.test(l.foto || "") ? esc(l.foto || "") : ""}" placeholder="${l && /^fs:/.test(l.foto || "") ? "Ya tiene una foto subida (se cambia en Catálogo online)" : "Link de una imagen (https://...) o subila en Catálogo online"}"></label>
@@ -694,7 +699,7 @@ function guardarLibro(ev, viejo) {
   const bar = limpiaBarras(val("lBar")); const otroB = bar && D.libros.find(x => limpiaBarras(x.barras) === bar && x.codigo !== viejo);
   if (otroB) return toast("Ese código de barras ya es de: " + otroB.titulo);
   const datos = {codigo: cod, titulo: val("lTit").trim(), autor: val("lAut").trim(), proveedor: val("lProv").trim(), costo: num(val("lCosto")), precio: num(val("lPrecio")),
-    stockIni: Math.round(num(val("lIni"))), minimo: val("lMin") === "" ? null : Math.round(num(val("lMin"))), activo: val("lAct") === "1", nota: val("lNota"), barras: bar, foto: val("lFoto").trim() || (viejo && /^fs:/.test(libro(viejo).foto || "") ? libro(viejo).foto : "")};
+    stockIni: Math.round(num(val("lIni"))), minimo: val("lMin") === "" ? null : Math.round(num(val("lMin"))), activo: val("lAct") === "1", nota: val("lNota"), cat: val("lCat"), resena: val("lRes").trim(), barras: bar, foto: val("lFoto").trim() || (viejo && /^fs:/.test(libro(viejo).foto || "") ? libro(viejo).foto : "")};
   if (viejo) Object.assign(libro(viejo), datos); else D.libros.push(Object.assign({id: uid()}, datos));
   const img = fotoPend; fotoPend = null;
   persist(viejo ? "Libro modificado" : "Libro agregado"); closeModal(); render();
@@ -1236,6 +1241,8 @@ La app separa sola cuánto de cada venta va a <b>reposición</b> (el costo) y cu
 };
 const AYUDA2 = [
  {q: "¿Qué pasa si borro una venta?", k: ["que pasa si borro","si borro","borro tengo que cargar","cargar de nuevo","volver a cargar","se pierde si borro","borrar y cargar"], tab: "vender", r: "Si <b>borrás</b> una venta (o compra, o gasto), desaparece del todo: el stock y las cajas se recalculan solos como si nunca hubiera existido. Si la venta era real y solo tenía un error, <b>no la borres</b>: tocá <b>Editar</b>, corregí y guardá, así no tenés que cargarla de nuevo. Si la borraste por error, sí hay que volver a cargarla."},
+ {q: "¿Cómo cambio la categoría de un libro?", k: ["categoria","categorias","cambiar categoria","tematica","genero del libro","nueva categoria","borrar categoria"], tab: "ajustes", r: "Cada libro se asigna solo a una categoría, pero podés elegirla a mano: al <b>agregar o editar el libro</b> (📚 Libros) en <b>Categoría del catálogo</b>, o en <b>🌐 Catálogo online → Administrar el catálogo</b> con el selector de cada libro. Para crear, renombrar, ordenar o borrar categorías: <b>⚙️ Ajustes → Categorías del catálogo</b>."},
+ {q: "¿Cómo agrego una reseña?", k: ["resena","resenas","descripcion del libro","sinopsis","generar resena"], tab: "catalogo", r: "Al agregar o editar un libro, en <b>Reseña para el catálogo</b> tocá <b>✨ Generar reseña</b> (tocá de nuevo para otra versión) y guardá. También en <b>🌐 Catálogo online → Administrar el catálogo</b>: botón <b>Reseña</b> en cada libro, o <b>✨ Generar reseñas faltantes</b> para todos de una vez. En el catálogo, el cliente la ve al tocar el libro."},
  {q: "¿Cómo aumento todos los precios?", k: ["aumentar precios","aumento","subir todos los precios","inflacion","actualizar todos","precios en bloque","bajar precios","remarcar"], tab: "libros", r: "En <b>📚 Libros</b> tocá <b>📈 Aumentar precios</b>. Elegís qué libros (todos o de un proveedor), si aumentás el precio de venta, el costo o ambos, el porcentaje y a cuánto redondear. Te muestra cómo queda cada libro <b>antes</b> de aplicar. El catálogo se actualiza solo, las ventas viejas no cambian, y si te equivocaste podés tocar <b>↩️ Deshacer el último</b>."},
  {q: "¿Cómo borro una venta?", k: ["borrar venta","eliminar venta","anular venta","sacar una venta","venta mal"], tab: "vender", r: "En <b>💰 Ventas</b>, bajá a la lista de ventas cargadas, buscá la venta y tocá <b>Borrar</b>. El stock y las cajas se corrigen solos. Si solo te equivocaste en algo, tocá <b>Editar</b>."},
  {q: "¿Cómo edito una venta?", k: ["editar venta","modificar venta","corregir venta","cambiar venta","equivoque venta","error venta","venta equivocada"], tab: "vender", r: "En <b>💰 Ventas</b>, en la lista de abajo, tocá <b>Editar</b> en la venta. Arriba se carga el formulario con sus datos; cambiá lo que necesites y tocá <b>Guardar cambios</b>."},
@@ -1417,6 +1424,113 @@ function deshacerAumento() { const u = D.config.ultimoAumento; if (!u) return;
   if (!confirm(`¿Volver los ${u.cambios.length} libros a los precios de antes del ${fFecha(u.fecha)}?`)) return;
   u.cambios.forEach(([c, p, k]) => { const l = libro(c); if (l) { l.precio = p; l.costo = k; } }); delete D.config.ultimoAumento;
   persist("↩️ Aumento deshecho"); closeModal(); render(); }
+/* ---------- CATEGORÍAS ---------- */
+const CAT_DEF = [["contemporanea", "Narrativa contemporánea"], ["ficcion", "Novela"], ["latino", "Literatura latinoamericana"], ["clasicos", "Clásicos"], ["romance", "Romance"], ["fantasia", "Fantasía y sagas"], ["terror", "Terror y suspenso"], ["psicologia", "Psicología y bienestar"], ["habitos", "Desarrollo personal y finanzas"], ["filosofia", "Filosofía"], ["general", "Otros"]];
+const cats = () => (D.config.categorias && D.config.categorias.length ? D.config.categorias : CAT_DEF.map(([id, n]) => ({id, n})));
+const catNombre = id => (cats().find(c => c.id === id) || {n: "Otros"}).n;
+function catAuto(l) { const tx = norm((l.titulo || "") + " " + (l.autor || "")); if (/nietzsche|zaratustra|filosof|platon|aristoteles|kant\b|schopenhauer/.test(tx) && cats().some(c => c.id === "filosofia")) return "filosofia"; let g = generoDe(l); if (g === "estoicismo") g = "filosofia"; if (g === "ficcion") g = "contemporanea"; return cats().some(c => c.id === g) ? g : "general"; }
+function catDe(l) { return l.cat && cats().some(c => c.id === l.cat) ? l.cat : catAuto(l); }
+function catOptions(l, conAuto) { const sel = l && l.cat && cats().some(c => c.id === l.cat) ? l.cat : "";
+  return (conAuto ? `<option value="">Automática (${esc(catNombre(l ? catAuto(l) : "general"))})</option>` : "") + cats().map(c => `<option value="${esc(c.id)}" ${sel === c.id ? "selected" : ""}>${esc(c.n)}</option>`).join(""); }
+/* ---------- RESEÑAS ---------- */
+const RESENAS = [
+ [["metas","tracy"], "Brian Tracy propone un método práctico para definir objetivos claros y convertirlos en un plan de acción concreto. Un libro directo, con ejercicios aplicables, para quienes quieren ordenar sus prioridades y avanzar con constancia."],
+ [["cadaver exquisito"], "En un mundo donde la carne animal dejó de ser apta para el consumo, la sociedad legaliza lo impensable. Agustina Bazterrica construye una distopía inquietante y precisa, ganadora del Premio Clarín de Novela, que interpela sobre la violencia naturalizada."],
+ [["coraline"], "Al mudarse a una casa antigua, Coraline descubre una puerta que conduce a una versión aparentemente perfecta de su propia vida. Una fábula oscura y elegante sobre la valentía y el valor de lo real, ideal para lectores de todas las edades."],
+ [["alquimista"], "Santiago, un joven pastor andaluz, emprende un viaje hacia Egipto en busca de un tesoro soñado. Paulo Coelho narra una fábula sencilla y luminosa sobre los sueños, el destino y la importancia de escuchar al propio corazón."],
+ [["color de las cosas invisibles"], "Andrea Longarela construye una novela romántica e intimista sobre los vínculos y aquello que se siente aunque no se diga. Una lectura emotiva, de prosa cálida, para quienes disfrutan de las historias de amor con profundidad."],
+ [["biblioteca de medianoche","bibilioteca de medianoche"], "Entre la vida y la muerte, Nora Seed llega a una biblioteca donde cada libro le permite vivir una de las vidas que pudo haber tenido. Matt Haig reflexiona con sensibilidad sobre el arrepentimiento, las decisiones y el valor de la vida que elegimos."],
+ [["casa de los espiritus"], "La saga de la familia Trueba recorre cuatro generaciones marcadas por el amor, la ambición y los conflictos políticos de un país latinoamericano. La primera novela de Isabel Allende, un clásico que combina realismo mágico e historia."],
+ [["nosotras en la luna","nosotros en la luna"], "Dos desconocidos se encuentran por casualidad en París y, a partir de esa noche, sostienen un vínculo a la distancia a lo largo de los años. Alice Kellen escribe una historia romántica y reflexiva sobre el amor, el tiempo y las elecciones."],
+ [["fin del mundo","longarela"], "Una novela romántica sobre los encuentros que cambian el rumbo de una vida y las heridas que piden ser sanadas. Andrea Longarela ofrece una historia emotiva y cercana, de lectura ágil."],
+ [["como ser un estoico","pigliucci"], "Massimo Pigliucci presenta el estoicismo como una filosofía práctica, en diálogo con Epicteto y aplicada a los dilemas de la vida actual. Una introducción clara y accesible para pensar mejor y vivir con mayor serenidad."],
+ [["no queden mas estrellas"], "Una historia sobre empezar de nuevo cuando los planes se rompen, ambientada en los paisajes de Italia. María Martínez combina romance, superación y emociones intensas en una novela que se lee de un tirón."],
+ [["de mi para mi","mi para mi"], "Una historia sobre crecer, atravesar las tormentas personales y aprender a quererse. Una lectura sensible y esperanzadora, muy elegida por lectores jóvenes."],
+ [["duelo"], "Gabriel Rolón aborda desde el psicoanálisis una de las experiencias más difíciles: la pérdida. Un ensayo claro y profundo sobre el dolor, sus etapas y la posibilidad de atravesarlo."],
+ [["felicidad"], "¿Qué es la felicidad y por qué la buscamos con tanta insistencia? Gabriel Rolón propone una reflexión lúcida, desde el psicoanálisis, sobre el deseo, la ilusión y lo que realmente nos hace bien."],
+ [["soledad"], "Gabriel Rolón explora la soledad como una experiencia inevitable de la vida humana: sus formas, sus miedos y lo que puede enseñarnos. Un ensayo cercano para pensar los vínculos y el encuentro con uno mismo."],
+ [["meditaciones","marco aurelio"], "Las notas personales que el emperador Marco Aurelio escribió para sí mismo, sin intención de publicarlas. Una obra fundamental del estoicismo, sobre el deber, la serenidad y la aceptación de lo que no depende de nosotros."],
+ [["simpson"], "Un recorrido por las grandes ideas de la filosofía a través de Homero, Lisa, Bart y compañía. Ensayos amenos que acercan a Aristóteles, Kant o Nietzsche de una manera original y divertida."],
+ [["habitos atomicos"], "James Clear demuestra cómo pequeños cambios sostenidos en el tiempo producen grandes resultados. Un método práctico y bien fundamentado para crear buenos hábitos, abandonar los malos y construir un sistema que funcione."],
+ [["este dolor no es mio","wolynn"], "Mark Wolynn explica cómo los traumas familiares pueden transmitirse de generación en generación y afectar nuestra vida actual. Una guía para identificarlos, comprenderlos y comenzar a sanar."],
+ [["76","pigna"], "Felipe Pigna reconstruye 1976, el año que cambió la historia argentina: la política, la cultura, la vida cotidiana y el inicio de la dictadura. Una crónica rigurosa y atrapante, contada con el estilo ameno de su autor."],
+ [["mujeres que aman demasiado","norwood"], "Un clásico sobre las relaciones de dependencia emocional y los patrones que se repiten en el amor. Robin Norwood ofrece herramientas claras para reconocerlos y construir vínculos más sanos."],
+ [["arte de la guerra"], "El célebre tratado de estrategia atribuido a Sun Tzu, escrito hace más de dos mil años en China. Sus principios sobre planificación, liderazgo y conocimiento del adversario siguen vigentes en los negocios y en la vida."],
+ [["mil besos tuyos","tillie cole"], "Rune y Poppy se conocen de niños y hacen una promesa que marcará sus vidas: mil besos. Tillie Cole escribe una historia de amor intensa y conmovedora, de esas que se recuerdan."],
+ [["poder del ahora","tolle"], "Eckhart Tolle propone dejar de vivir atrapados en el pasado o en el futuro y descubrir el valor del momento presente. Un libro de referencia en el camino del crecimiento personal y la conciencia."],
+ [["centrate","deep work","newport"], "Cal Newport defiende el valor del trabajo profundo: la capacidad de concentrarse sin distracciones en tareas exigentes. Un enfoque práctico para rendir más y mejor en un mundo lleno de interrupciones."],
+ [["poder de los habitos","duhigg"], "Charles Duhigg explica la ciencia detrás de los hábitos: cómo se forman, por qué persisten y cómo pueden transformarse. Un libro revelador, con historias reales, aplicable a la vida personal y profesional."],
+ [["mente subconsciente","murphy"], "Un clásico del desarrollo personal sobre la influencia de los pensamientos y las creencias en nuestra vida. Joseph Murphy propone ejercicios simples para orientar la mente hacia el bienestar y los objetivos."],
+ [["habitan las sirenas"], "María Martínez presenta una historia romántica sobre segundas oportunidades, secretos y el poder sanador de los vínculos. Una novela emotiva y envolvente, de lectura ágil."],
+ [["sutil arte","manson"], "Mark Manson propone, con un tono directo y sin vueltas, dejar de preocuparse por todo y elegir qué es lo que realmente importa. Una mirada honesta sobre los límites, el fracaso y la responsabilidad personal."],
+ [["psicologia del dinero","housel"], "Morgan Housel muestra que manejar bien el dinero tiene menos que ver con saber de números y más con el comportamiento. Historias breves y claras sobre el ahorro, el riesgo y la riqueza."],
+ [["zaratustra"], "La obra más poética de Friedrich Nietzsche, en la que el profeta Zaratustra anuncia ideas como el superhombre y el eterno retorno. Un texto fundamental de la filosofía moderna, intenso y provocador."],
+ [["caos","tajes"], "Magalí Tajes reúne textos sobre la identidad, las emociones y la búsqueda de uno mismo, con una voz cercana y sincera. Un libro para quienes atraviesan momentos de cambio y necesitan sentirse acompañados."],
+ [["cosas buenas","rojas estape"], "Marian Rojas Estapé explica cómo funcionan el cerebro y las emociones, y cómo influyen en nuestra salud y en nuestra forma de vivir. Un libro claro y práctico para gestionar el estrés y cultivar una actitud positiva."],
+ [["crimen y castigo"], "Raskólnikov, un estudiante empobrecido de San Petersburgo, comete un crimen convencido de que está justificado. Dostoievski construye una obra maestra sobre la culpa, la moral y la redención."],
+ [["cuentos","poe"], "Una selección de los relatos de Edgar Allan Poe, maestro del misterio y del terror psicológico. Historias breves e inquietantes que siguen atrapando a los lectores más de un siglo y medio después."],
+ [["benjamin button"], "Benjamin Button nace con la apariencia de un anciano y, con el paso de los años, rejuvenece. F. Scott Fitzgerald escribe un relato breve y original sobre el tiempo, la identidad y el paso de la vida."],
+ [["tierra a la luna"], "Los miembros de un club de artilleros se proponen un desafío asombroso: lanzar un proyectil hacia la Luna. Julio Verne anticipa la aventura espacial con humor, ingenio y espíritu científico."],
+ [["sherlock"], "La última colección de relatos protagonizados por Sherlock Holmes y el doctor Watson. Casos ingeniosos y atmósfera victoriana de la mano de Arthur Conan Doyle, el creador del detective más famoso de la literatura."],
+ [["buen mal","schweblin"], "Samanta Schweblin reúne relatos donde lo cotidiano se vuelve inquietante. Una prosa precisa y una tensión constante confirman a la autora como una de las voces más destacadas de la literatura actual."],
+ [["eternauta"], "Una nevada mortal cae sobre Buenos Aires y un grupo de sobrevivientes organiza la resistencia ante una invasión. El clásico de Oesterheld y Solano López, una de las obras fundamentales de la historieta argentina."],
+ [["busca de sentido","frankl"], "Viktor Frankl relata su experiencia en los campos de concentración y, a partir de ella, presenta la logoterapia. Un libro profundo e imprescindible sobre la capacidad humana de encontrar sentido aun en las peores circunstancias."],
+ [["el idiota"], "El príncipe Myshkin, un hombre bondadoso e ingenuo, regresa a Rusia y se enfrenta a una sociedad dominada por la ambición. Dostoievski indaga en la bondad, el amor y la fragilidad humana."],
+ [["jinete sin cabeza","irving"], "En el valle de Sleepy Hollow, el maestro Ichabod Crane se cruza con la leyenda de un jinete fantasma. Un clásico del relato gótico de Washington Irving, de atmósfera inquietante y tono irónico."],
+ [["agosto nos vemos"], "Cada agosto, Ana Magdalena Bach viaja a una isla para visitar la tumba de su madre, y ese viaje se vuelve una oportunidad de vivir otra vida. La novela póstuma de Gabriel García Márquez, breve y llena de sensualidad."],
+ [["persona vitamina"], "Marian Rojas Estapé explica cómo los vínculos influyen en nuestro bienestar y cómo reconocer a las personas que nos hacen bien. Un libro práctico sobre las relaciones en la familia, la pareja, los amigos y el trabajo."],
+ [["frankenstein"], "Victor Frankenstein da vida a una criatura y luego la rechaza, desatando consecuencias trágicas. La novela de Mary Shelley, pionera de la ciencia ficción, es una reflexión vigente sobre la ambición y la responsabilidad."],
+ [["hamlet","hamblet"], "El príncipe de Dinamarca busca vengar la muerte de su padre mientras duda entre la acción y la reflexión. Una de las tragedias más célebres de Shakespeare, sobre el poder, la traición y la condición humana."],
+ [["harry potter iii","prisionero"], "En su tercer año en Hogwarts, Harry descubre que un peligroso prisionero escapó de Azkaban y parece buscarlo. Una entrega más oscura y madura de la saga de J. K. Rowling."],
+ [["harry potter ii","camara"], "Harry vuelve a Hogwarts para su segundo año, donde una serie de ataques misteriosos amenaza a los alumnos. La saga de J. K. Rowling crece en misterio y aventura."],
+ [["harry potter i","piedra filosofal","harry potter"], "Harry descubre en su cumpleaños número once que es un mago y comienza su primer año en el Colegio Hogwarts. El inicio de la saga de J. K. Rowling que conquistó a lectores de todas las edades."],
+ [["clase de griego"], "Una mujer que perdió el habla asiste a clases de griego antiguo, dictadas por un profesor que está perdiendo la vista. Han Kang, Premio Nobel de Literatura, escribe una novela delicada sobre el lenguaje, la pérdida y el encuentro."],
+ [["disciplina marcara","holiday"], "Ryan Holiday dedica este libro a la templanza, una de las virtudes estoicas: el autocontrol como base para una vida plena. Historias de grandes figuras y reflexiones prácticas para el día a día."],
+ [["guerra de los mundos"], "Un cilindro cae en la campiña inglesa y da inicio a una invasión marciana que pone en jaque a la humanidad. H. G. Wells firma un clásico fundacional de la ciencia ficción."],
+ [["inteligencia emocional","goleman"], "Daniel Goleman demuestra que la capacidad de comprender y manejar las emociones es tan importante como el coeficiente intelectual. Un libro de referencia, claro y bien fundamentado."],
+ [["mafalda"], "Todas las tiras de Mafalda reunidas en un solo volumen. El humor lúcido y crítico de Quino, que sigue vigente generación tras generación."],
+ [["peligros de fumar"], "Mariana Enriquez reúne relatos de terror arraigados en la realidad argentina: lo siniestro aparece en barrios, casas y vidas cotidianas. Una colección perturbadora y magnética."],
+ [["brevedad de la vida","seneca"], "Séneca sostiene que la vida no es breve: somos nosotros quienes desperdiciamos el tiempo. Un texto clásico del estoicismo, breve y certero, sobre cómo vivir con más conciencia."],
+ [["manual de vida","epicteto","enquiridion"], "El Enquiridión reúne las enseñanzas esenciales de Epicteto: distinguir lo que depende de nosotros de lo que no. Un manual breve y profundo, base de la filosofía estoica."],
+ [["vegetariana"], "Yeong-hye decide dejar de comer carne y esa elección desata una ruptura con su familia y su entorno. Han Kang, Premio Nobel de Literatura, escribe una novela perturbadora y poética sobre el cuerpo y la libertad."],
+ [["antes de que se enfrie","kawaguchi"], "En un pequeño café de Tokio es posible viajar en el tiempo, con una condición: volver antes de que se enfríe el café. Una novela tierna y melancólica sobre las segundas oportunidades."],
+ [["alas de sangre","yarros"], "Violet Sorrengail es obligada a ingresar en una academia de jinetes de dragones donde sobrevivir es el primer desafío. Una fantasía épica y adictiva, primera entrega de la saga Empíreo."]
+];
+const RES_PLANT = {
+ general: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} es una lectura para disfrutar con calma. Un libro recomendado por Alquimia para sumar a tu biblioteca.`,
+           t => `Una propuesta${t.au ? ` de ${t.au}` : ""} para lectores curiosos, que encuentran en cada libro una nueva forma de mirar el mundo. Recomendado por Alquimia.`],
+ contemporanea: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} es una novela de la narrativa actual, de prosa cuidada y personajes que quedan resonando. Una lectura intensa y cercana.`,
+                 t => `Una historia contemporánea sobre los vínculos, las decisiones y lo que nos transforma. ${t.au ? t.au + " ofrece" : "Ofrece"} una lectura profunda y bien escrita.`],
+ ficcion: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} es una novela para sumergirse en otra vida y no soltar hasta el final. Una historia atrapante, de lectura fluida.`,
+           t => `Una novela que combina emoción y buena narrativa. ${t.au ? "La pluma de " + t.au + " convierte" : "Convierte"} cada página en una invitación a seguir leyendo.`],
+ latino: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} es parte de lo mejor de la literatura latinoamericana. Una obra con identidad, memoria y una voz propia.`,
+          t => `Un libro de nuestra región, que retrata con sensibilidad su historia y su gente. Una lectura imprescindible de la literatura latinoamericana.`],
+ clasicos: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} es un clásico que atravesó generaciones y sigue vigente. Una lectura fundamental para cualquier biblioteca.`,
+            t => `Una obra clásica que todo lector debería conocer. Su vigencia confirma por qué ${t.au ? t.au + " es" : "es"} una referencia de la literatura universal.`],
+ romance: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} es una historia de amor emotiva, de esas que se leen de un tirón. Ideal para quienes disfrutan de las novelas románticas con sentimiento.`,
+           t => `Una novela romántica sobre los encuentros que cambian una vida. ${t.au ? t.au + " escribe" : "Escrita"} con emoción y cercanía.`],
+ fantasia: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} abre las puertas a un mundo de magia, aventura y personajes inolvidables. Una lectura que atrapa desde la primera página.`,
+            t => `Fantasía, aventura y un universo propio para perderse en sus páginas. Ideal para lectores que buscan historias épicas.`],
+ terror: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} construye una atmósfera inquietante que crece página a página. Para lectores que disfrutan del suspenso y lo perturbador.`,
+          t => `Una lectura oscura y magnética, donde lo cotidiano se vuelve amenazante. Ideal para quienes buscan historias que inquieten.`],
+ psicologia: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} invita a comprender mejor nuestras emociones y vínculos. Un libro claro y profundo para el bienestar personal.`,
+              t => `Una lectura para conocerse mejor y atravesar los desafíos emocionales con más herramientas. Claro, cercano y bien fundamentado.`],
+ habitos: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} ofrece ideas prácticas para mejorar hábitos, objetivos y finanzas personales. Un libro directo, aplicable desde el primer día.`,
+           t => `Un libro de desarrollo personal con herramientas concretas para crecer y ordenar las prioridades. Claro, práctico y motivador.`],
+ filosofia: [t => `${t.ti}${t.au ? `, de ${t.au},` : ""} propone preguntas profundas sobre cómo vivir y pensar. Una lectura filosófica accesible y estimulante.`,
+             t => `Un libro para detenerse, reflexionar y mirar la vida desde otra perspectiva. Filosofía clara y vigente.`]
+};
+function resenaDe(l, n) { const t = norm(l.titulo || "");
+  const a = norm(l.autor || ""); const cur = RESENAS.find(([ks]) => ks.some(k => t.includes(k))) || (a ? RESENAS.find(([ks]) => ks.some(k => k.length > 4 && a.includes(k))) : null);
+  const cat = catDe(l), pl = RES_PLANT[cat] || RES_PLANT[generoDe(l) === "estoicismo" ? "filosofia" : "general"] || RES_PLANT.general;
+  const datos = {ti: (l.titulo || "").trim().replace(/^./, c => c.toUpperCase()), au: /tapa/i.test(l.autor || "") ? "" : (l.autor || "").trim()};
+  const opciones = (cur ? [cur[1]] : []).concat(pl.map(f => f(datos)));
+  return opciones[(n || 0) % opciones.length]; }
+let resN = {};
+function generarResena(target, cod) { const l = $("#lTit") && target === "#lRes" ? {titulo: val("lTit"), autor: val("lAut"), codigo: cod || "_nuevo", cat: val("lCat")} : libro(cod);
+  if (!l || !(l.titulo || "").trim()) return toast("Primero escribí el título");
+  const k = l.codigo || "_"; resN[k] = (resN[k] === undefined ? 0 : resN[k] + 1); const r = resenaDe(l, resN[k]);
+  if (target) { const el = $(target); if (el) el.value = r; } return r; }
 /* ---------- GRÁFICOS ---------- */
 let gRango = 6, gMes = "";
 const MESC = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
@@ -1460,7 +1574,7 @@ function graf(C) {
   const desde = meses[0], vs = D.ventas.filter(v => (v.fecha || "").slice(0, 7) >= desde), porL = {}, porG = {}, porM = {};
   for (const v of vs) { const k = vCalc(v), l = libro(v.codigo), n = l ? l.titulo : v.codigo;
     const a = porL[n] || (porL[n] = {n, u: 0, t: 0}); a.u += v.cantidad; a.t += k.total;
-    const g = GEN_NOMBRE[l ? generoDe(l) : ""] || "Otros"; const b = porG[g] || (porG[g] = {n: g, u: 0, t: 0}); b.u += v.cantidad; b.t += k.total;
+    const g = l ? catNombre(catDe(l)) : "Otros"; const b = porG[g] || (porG[g] = {n: g, u: 0, t: 0}); b.u += v.cantidad; b.t += k.total;
     const md = v.medio || "Otro"; const c = porM[md] || (porM[md] = {n: md, u: 0, t: 0}); c.u += v.cantidad; c.t += k.total; }
   const top = Object.values(porL).sort((a, b) => b.u - a.u || b.t - a.t).slice(0, 10).map(f => ({n: f.n, v: f.u, txt: `${f.u} ${f.u === 1 ? "vendido" : "vendidos"} · ${money(f.t)}`}));
   const gens = Object.values(porG).sort((a, b) => b.t - a.t).map(f => ({n: f.n, v: f.t, txt: `${money(f.t)} · ${f.u} libros`}));
@@ -1509,6 +1623,8 @@ function admCatHTML(C) {
      <label class="admP">Precio<input inputmode="decimal" value="${l.precio || ""}" onchange="precioCat(this.closest('.admRow').dataset.cod,this.value)"></label>
      <div class="admBtns"><button type="button" class="b b2" onclick="elegirFoto(this.closest('.admRow').dataset.cod)">📷 ${f ? "Cambiar foto" : "Subir foto"}</button>
       ${propia ? `<button type="button" class="b b2" onclick="quitarFoto(this.closest('.admRow').dataset.cod)">Quitar foto</button>` : ""}
+      <button type="button" class="b b2" onclick="editarResena(this.closest('.admRow').dataset.cod)">${(l.resena || "").trim() ? "Reseña ✓" : "Reseña"}</button>
+      <select class="admCat" title="Categoría" onchange="cambiarCat(this.closest('.admRow').dataset.cod,this.value)">${catOptions(l, true)}</select>
       <label class="chk"><input type="checkbox" ${l.ocultoCat ? "" : "checked"} onchange="mostrarCat(this.closest('.admRow').dataset.cod,this.checked)"> Mostrar</label></div></div>`; }).join("");
 }
 function irAdmCat() { go("catalogo"); setTimeout(() => { const h = $("#admCatTit"); if (h) h.scrollIntoView({behavior: "smooth", block: "start"}); }, 80); }
@@ -1517,6 +1633,16 @@ function cargarFotosAdm() { document.querySelectorAll("#catAdm img[data-fs]").fo
   const poner = src => document.querySelectorAll(`#catAdm img[data-fs="${id}"]`).forEach(x => { x.src = src; x.style.display = ""; if (x.nextElementSibling) x.nextElementSibling.remove(); });
   if (FOTOCACHE[id]) return poner(FOTOCACHE[id]); if (FOTOPEND[id]) return; FOTOPEND[id] = 1;
   db.doc("publico/" + id).get().then(s => { const d = s.exists && s.data(); if (d && d.img) { FOTOCACHE[id] = d.img; poner(d.img); } }).catch(e => console.warn(e)).finally(() => delete FOTOPEND[id]); }); }
+function cambiarCat(cod, v) { const l = libro(cod); if (!l) return; l.cat = v; persist("Categoría: " + catNombre(catDe(l))); pintarAdmCat(); }
+function editarResena(cod) { const l = libro(cod); if (!l) return;
+  modal(`<h3 style="margin-top:0">Reseña · ${esc(l.titulo)}</h3><p class="sub">Aparece en el catálogo al tocar el libro. Breve y sin emojis.</p>
+   <textarea id="rTxt" rows="5" style="width:100%">${esc(l.resena || "")}</textarea>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="b b2" onclick="$('#rTxt').value=generarResena(null,'${esc(cod)}')">✨ Generar reseña</button>
+   <button class="b" onclick="guardarResena('${esc(cod)}')">Guardar</button><button class="b b2" onclick="closeModal()">Cancelar</button></div>`); }
+function guardarResena(cod) { const l = libro(cod); if (!l) return; l.resena = $("#rTxt").value.trim(); persist("Reseña guardada"); closeModal(); pintarAdmCat(); }
+function resenasMasivas() { const sin = D.libros.filter(l => (l.titulo || "").trim() && !(l.resena || "").trim()); if (!sin.length) return toast("Todos los libros ya tienen reseña");
+  if (!confirm(`¿Generar reseña para ${sin.length} libros que no tienen? Después podés editar cualquiera.`)) return;
+  sin.forEach(l => { l.resena = resenaDe(l, 0); }); persist(`${sin.length} reseñas generadas`); pintarAdmCat(); }
 function precioCat(cod, v) { const l = libro(cod); if (!l) return; const p = num(v); if (!(p >= 0)) return toast("Precio inválido");
   l.precio = p; persist("Precio actualizado: " + money(p)); pintarAdmCat(); }
 function mostrarCat(cod, on) { const l = libro(cod); if (!l) return; l.ocultoCat = !on; persist(on ? "Se muestra en el catálogo" : "Oculto del catálogo"); pintarAdmCat(); }
@@ -1563,7 +1689,7 @@ function catalogo(C) {
    <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" ${D.config.catAgotados !== false ? "checked" : ""} onchange="D.config.catAgotados=this.checked;persist('Guardado')"> Mostrar también los agotados</label></div>
    <p class="info">Los clientes consultan por WhatsApp al ${esc(D.insta.whatsapp || "(cargá el WhatsApp en Instagram → Datos de la cuenta)")}. Aparecen los libros que seguís trayendo y tienen precio.</p></div>
   <h2 id="admCatTit" style="margin-top:26px;scroll-margin-top:80px">Administrar el catálogo</h2><p class="sub">Cambiá precios, subí la foto de cada libro y elegí cuáles se muestran. Los cambios se ven en el catálogo de clientes al instante. El precio es el mismo que se usa para las ventas.</p>
-  <div class="card"><input id="catQ" placeholder="🔎 Buscar libro…" value="${esc(catQ)}" oninput="catQ=this.value;pintarAdmCat()" style="margin-bottom:12px"><div id="catAdm">${admCatHTML(C)}</div></div>
+  <div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input id="catQ" placeholder="🔎 Buscar libro…" value="${esc(catQ)}" oninput="catQ=this.value;pintarAdmCat()" style="flex:1 1 220px"><button class="b b2" onclick="resenasMasivas()">✨ Generar reseñas faltantes</button><button class="b b2" onclick="go('ajustes')">Editar categorías</button></div><div id="catAdm">${admCatHTML(C)}</div></div>
   <details class="viejoCat"><summary>Herramientas del catálogo viejo (CatalogoLink) · ya no hace falta usarlo</summary>
   <h2 style="margin-top:16px">Comparación con CatalogoLink</h2><p class="sub">Comparación con tu catálogo de <a href="${CATALOGO.url}" target="_blank">CatalogoLink</a> (copiado el ${CATALOGO.fecha}, ${CATALOGO.items.length} libros). La app no se conecta sola a internet: cuando cambies el catálogo, pedí una versión nueva de la app.</p>
   <div class="cajas">${box(ok.length, "Coinciden con la app", "c2")}${box(estado.length, "Corregir agotado / disponible", estado.length ? "c1" : "c4")}${box(precios.length, "Precios distintos", precios.length ? "c1" : "c4")}${box(faltan.length, "Faltan en la app", faltan.length ? "c3" : "c4")}</div>
@@ -1666,10 +1792,24 @@ function ajustes() {
    <label>% de la ganancia para el dueño<input id="aPct" inputmode="decimal" value="${Math.round(c.pctDueno * 100)}"></label>
    <div class="info">El resto (${100 - Math.round(c.pctDueno * 100)}%) es para el negocio.</div>
    <div><button class="b">Guardar ajustes</button></div></form></div>
+  <div class="card"><h3 style="margin-top:0">Categorías del catálogo</h3><p class="sub" style="margin-bottom:12px">El orden de esta lista es el orden en que aparecen en el catálogo. Cada libro se asigna solo, o lo elegís a mano al editarlo.</p>
+   <div class="catLista">${cats().map((c, i, a) => { const n = D.libros.filter(l => catDe(l) === c.id).length; return `<div class="catFila"><input value="${esc(c.n)}" onchange="renombrarCat('${esc(c.id)}',this.value)">
+     <span class="muted" style="font-size:12px;white-space:nowrap">${n} libros</span>
+     <button type="button" class="b b2" title="Subir" ${i ? "" : "disabled"} onclick="moverCat(${i},-1)">↑</button><button type="button" class="b b2" title="Bajar" ${i < a.length - 1 ? "" : "disabled"} onclick="moverCat(${i},1)">↓</button>
+     ${c.id === "general" ? `<span class="muted" style="font-size:12px;width:62px">fija</span>` : `<button type="button" class="b b2" onclick="borrarCat('${esc(c.id)}')">Borrar</button>`}</div>`; }).join("")}</div>
+   <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><input id="catNueva" placeholder="Nueva categoría (ej: Infantil)" style="flex:1 1 220px"><button type="button" class="b" onclick="agregarCat()">+ Agregar categoría</button></div></div>
   <div class="card"><h3 style="margin-top:0">🎨 Apariencia</h3><p class="sub" style="margin-bottom:12px">Se guarda en este dispositivo: podés tener la compu en un modo y el celu en otro.</p>
    <div class="temaOpc">${[["claro", "☀️ Claro", "#efe2c9"], ["oscuro", "🌙 Oscuro", "#231c19"], ["auto", "🔄 Automático", "linear-gradient(90deg,#efe2c9 50%,#231c19 50%)"]].map(([k, t, bg]) => `<button type="button" class="${temaActual() === k ? "on" : ""}" onclick="elegirTema('${k}')"><span class="mu" style="background:${bg}"></span>${t}</button>`).join("")}</div>
    <p class="muted" style="font-size:12.5px;margin:10px 0 0">Automático: se pone oscuro cuando tu celu o compu está en modo oscuro.</p></div>`;
 }
+function setCats(a) { D.config.categorias = a; persist("Categorías actualizadas"); render(); }
+function renombrarCat(id, n) { n = n.trim(); if (!n) return render(); setCats(cats().map(c => c.id === id ? {id, n} : c)); }
+function moverCat(i, d) { const a = cats().slice(); const [x] = a.splice(i, 1); a.splice(i + d, 0, x); setCats(a); }
+function borrarCat(id) { const n = D.libros.filter(l => l.cat === id).length;
+  if (!confirm(`¿Borrar la categoría "${catNombre(id)}"?` + (n ? ` Los ${n} libros asignados a mano vuelven a la categoría automática.` : ""))) return;
+  D.libros.forEach(l => { if (l.cat === id) l.cat = ""; }); setCats(cats().filter(c => c.id !== id)); }
+function agregarCat() { const n = val("catNueva").trim(); if (!n) return toast("Escribí el nombre"); if (cats().some(c => norm(c.n) === norm(n))) return toast("Ya existe esa categoría");
+  const a = cats().slice(), gi = a.findIndex(c => c.id === "general"); a.splice(gi < 0 ? a.length : gi, 0, {id: "c" + Date.now().toString(36), n}); setCats(a); }
 function guardarAjustes() {
   D.config.nombre = val("aNom").trim(); D.config.comision = num(val("aCom")) / 100; D.config.arranque = num(val("aArr")); D.config.pctDueno = Math.min(100, Math.max(0, num(val("aPct")))) / 100;
   persist("Ajustes guardados"); render();
