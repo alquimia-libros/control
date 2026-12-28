@@ -90,6 +90,24 @@ tfoot td{font-weight:700;background:var(--crema);border-top:2px solid var(--line
 .admInfo{flex:1 1 200px;display:flex;flex-direction:column;gap:3px;min-width:0}.admInfo b{font-size:15px}
 .admP{width:120px;flex:none}.admP input{width:100%}.admBtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.admBtns .b{padding:7px 10px;font-size:13px}
 .chk{flex-direction:row!important;align-items:center;gap:5px;font-size:13px;white-space:nowrap}
+.ch{display:flex;gap:8px;margin-top:18px}.gw .card h3{margin-top:0}.chY{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--gris);text-align:right;padding-bottom:22px;transform:translateY(6px);white-space:nowrap}
+.chP{position:relative;flex:1;padding-bottom:22px;margin-left:60px}.chG{position:absolute;inset:0 0 22px 0}.chG i{position:absolute;left:0;right:0;border-top:1px solid #efe6d6}
+.chG i:first-child{border-top-color:#cbbfa9}.chG i span{font-style:normal;position:absolute;right:100%;margin-right:8px;transform:translateY(-50%);font-size:11px;color:var(--gris);white-space:nowrap}
+.chC{position:absolute;inset:0 0 22px 0;display:flex;align-items:flex-end;gap:2px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;cursor:pointer;min-width:0}
+.col:hover .stk{filter:brightness(1.08)}.stk{width:min(70%,46px);display:flex;flex-direction:column-reverse;gap:2px;border-radius:4px 4px 0 0;overflow:hidden;min-height:0}
+.stk b{display:block;min-height:1px}.cx{position:absolute;bottom:-20px;font-size:11px;color:var(--gris);white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:4px 0 6px;align-items:center}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.gH{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.gH h3{margin:0}
+.seg{display:inline-flex;border:1px solid var(--linea);border-radius:20px;overflow:hidden}.seg button{border:0;background:#fff;padding:6px 12px;font-size:13px;cursor:pointer}.seg button.on{background:var(--bordo);color:#fff}
+.gTop{display:flex;justify-content:flex-end;margin:-6px 0 10px}.gTop select{margin-left:6px}
+.gK .card{padding:14px 16px}.kl{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--gris);font-weight:700}.kv{font-size:24px;font-weight:800;margin:4px 0 2px}
+.dl{font-size:12px;font-weight:700}.dl.up{color:var(--verde)}.dl.dn{color:var(--rojo)}
+.hb{display:flex;flex-direction:column;gap:8px}.hr{display:grid;grid-template-columns:minmax(0,40%) 1fr auto;gap:10px;align-items:center;font-size:13px;cursor:pointer}
+.hn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ht{height:14px}.ht b{display:block;height:100%;background:var(--bordo);border-radius:0 4px 4px 0}
+.hv{color:var(--gris);font-size:12px;white-space:nowrap;min-width:150px;text-align:right}
+#gtip{position:fixed;z-index:80;display:none;background:#2b2220;color:#fff;font-size:13px;padding:8px 11px;border-radius:8px;white-space:pre-line;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:260px}
+@media (max-width:600px){.hv{min-width:0}.hr{grid-template-columns:minmax(0,1fr) auto}.ht{grid-column:1/-1;order:3;height:10px}.kv{font-size:20px}.cx{font-size:10px}}
 .catLink{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;border:2px solid var(--bordo)}
 .verCat{margin-left:auto;margin-right:10px;background:#fff;color:var(--bordo);border-radius:20px;padding:7px 14px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)}.verCat:hover{filter:brightness(.95)}
 @media (max-width:600px){.verCat .txt{display:none}.verCat{padding:7px 10px}}
@@ -136,7 +154,7 @@ input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "202612262223";
+const APP_VERSION = "202612272252";
 const FBCONF = {"apiKey":"AIzaSyCXDvxgk9mynVxUuxBOCLEJ9_bocoMs3V8","authDomain":"alquimia-libros.firebaseapp.com","projectId":"alquimia-libros","storageBucket":"alquimia-libros.firebasestorage.app","messagingSenderId":"919307709656","appId":"1:919307709656:web:452866bee8cb5b7185bbad"};
 const SEED = {libros: [], ventas: [], compras: [], gastos: []};
 const CATALOGO = {fecha: "26/12/2026", url: "https://catalogolink.com/alquimia-libros/", items: [{"titulo": "Alas De Sangre Rebecca Yarros", "precio": 20000, "agotado": false, "codigo": null}, {"titulo": "50 Proverbios Estoicos", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "76 Felipe Pigna", "precio": 23000, "agotado": false, "codigo": "F76"}, {"titulo": "Antes Que Se Enfríe El Café Toshikazu Kawaguchi", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "Antología Fernando Pessoa", "precio": 8000, "agotado": false, "codigo": null}, {"titulo": "Buscando A Ashley Danielle Steel", "precio": 12000, "agotado": false, "codigo": null}, {"titulo": "Así Habló Zaratustra Nietzsche", "precio": 12000, "agotado": false, "codigo": "Fasi"}, {"titulo": "Caos Magali Tajes", "precio": 13000, "agotado": false, "codigo": "Fcao"}, {"titulo": "Cómo Hacer Que Te Pasen Cosas Buenas Marián Rojas Estapé", "precio": 18000, "agotado": false, "codigo": "Fhac"}, {"titulo": "Crimen Y Castigo Dostoievsky", "precio": 14000, "agotado": false, "codigo": "Fcri"}, {"titulo": "Cuentos Poe", "precio": 13000, "agotado": false, "codigo": "Fcue"}, {"titulo": "Curioso Caso De Benjamín Button", "precio": 9000, "agotado": false, "codigo": "Fcur"}, {"titulo": "De La Tierra A La Luna Julio Verne", "precio": 10000, "agotado": false, "codigo": "Ftie"}, {"titulo": "El Buen Mal Samanta Schweblin", "precio": 21500, "agotado": false, "codigo": "Fbue"}, {"titulo": "El Camino Del Artista", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "El Eternauta", "precio": 23000, "agotado": false, "codigo": "Feter"}, {"titulo": "El Hombre En Busca De Sentido Viktor Frankl", "precio": 16000, "agotado": false, "codigo": "Fhom"}, {"titulo": "El Hombre Más Rico De Babilonia", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "El Hombre Y Sus Símbolos Carl Jung", "precio": 21000, "agotado": false, "codigo": null}, {"titulo": "El Idiota Dostoievsky", "precio": 15000, "agotado": false, "codigo": "Fidi"}, {"titulo": "Libro La Leyenda Del Jinete Sin Cabeza / El Fantasma De Canterville, De Washington Irving / Oscar Wilde", "precio": 9, "agotado": false, "codigo": "Fjin"}, {"titulo": "En Agosto Nos Vemos García Márquez", "precio": 19700, "agotado": false, "codigo": "Fago"}, {"titulo": "Si Lo Crees Lo Creas", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Encuentra Tu Persona Vitamina", "precio": 18000, "agotado": false, "codigo": "Fenc"}, {"titulo": "Este Dolor No Es Mio", "precio": 17000, "agotado": true, "codigo": "Fest"}, {"titulo": "Frankenstein Libertador", "precio": 11000, "agotado": false, "codigo": "Ffra"}, {"titulo": "Hábitos Atómicos", "precio": 18000, "agotado": false, "codigo": "Fhab"}, {"titulo": "Hamblet Shakespeare", "precio": 10000, "agotado": false, "codigo": "Fham"}, {"titulo": "Harry Potter I", "precio": 23000, "agotado": false, "codigo": "Fha1"}, {"titulo": "Harry Potter II", "precio": 23000, "agotado": false, "codigo": "Fha2"}, {"titulo": "La Clase De Griego Han Kang", "precio": 23500, "agotado": false, "codigo": "Fcla"}, {"titulo": "La Disciplina Marcará Tu Destino", "precio": 14000, "agotado": false, "codigo": "Fdis"}, {"titulo": "La Felicidad Rolón", "precio": 19000, "agotado": false, "codigo": "Ffel"}, {"titulo": "La Guerra De Los Mundos", "precio": 11000, "agotado": false, "codigo": "Fgue"}, {"titulo": "La Inteligencia Emocional Daniel Goleman", "precio": 18000, "agotado": false, "codigo": "Femo"}, {"titulo": "La Interpretación De Los Sueños Freud", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "La Paciente Silenciosa", "precio": 18000, "agotado": true, "codigo": null}, {"titulo": "La Soledad Gabriel Rolón", "precio": 19000, "agotado": true, "codigo": "Fsol"}, {"titulo": "La Vegetariana Han Kang", "precio": 21500, "agotado": false, "codigo": null}, {"titulo": "Las Cosas Que Perdímos En El Fuego Mariana Enrique", "precio": 22000, "agotado": true, "codigo": null}, {"titulo": "Los Cuatro Acuerdos", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Peligros De Fumar En La Cama", "precio": 22000, "agotado": false, "codigo": "Fpel"}, {"titulo": "Piensa Y Hágase Rico", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Secretos De La Mente Millonaria", "precio": 16500, "agotado": false, "codigo": null}, {"titulo": "Los Simpson Y La Filosofía", "precio": 16500, "agotado": true, "codigo": "Fsim"}, {"titulo": "Manual De Vida Epicteto", "precio": 15000, "agotado": false, "codigo": "Fepic"}, {"titulo": "Meditaciones Marco Aurelio T/B", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Memorias Del Subsuelo", "precio": 11000, "agotado": false, "codigo": null}, {"titulo": "Mi Psicóloga Me Dijo", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Muchas Vidas Muchos Maestros", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Noticia De Un Secuestro Gabriel García Márquez", "precio": 12000, "agotado": true, "codigo": null}, {"titulo": "Nuestra Parte De Noche Mariana Enriquez", "precio": 38000, "agotado": false, "codigo": null}, {"titulo": "Odisea Homero", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Padre Rico Padre Pobre", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "Rebelión En La Granja Orwell", "precio": 9000, "agotado": true, "codigo": null}, {"titulo": "Recupera Tu Mente, Reconquista Tu Vida - Marian Rojas Estapé", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "El Contrato Social - Rousseau - Tomo I - Gredos", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Sobre La Brevedad De La Vida Séneca", "precio": 15000, "agotado": false, "codigo": "Fsen"}, {"titulo": "Todo Mafalda", "precio": 34000, "agotado": true, "codigo": "Fmaf"}, {"titulo": "Tras Las Huellas De Su Padre Danielle Steel", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "Túnel Ernesto Sabato", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Veinte Mil Leguas De Viaje Submarino", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Noches Blancas Dostoievski", "precio": 8000, "agotado": true, "codigo": null}, {"titulo": "Relato De Un Náufrago - Debolsillo - Gabriel Garcia Marquez", "precio": 11000, "agotado": true, "codigo": null}, {"titulo": "El Alquimista", "precio": 16000, "agotado": true, "codigo": "Falq"}, {"titulo": "Bushido El Alma De Japón", "precio": 10000, "agotado": true, "codigo": null}, {"titulo": "Harry Potter III", "precio": 23000, "agotado": false, "codigo": "Fha3"}, {"titulo": "1984 Orwell", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "El Monje Que Vendió Su Ferrari - Sharman Robin", "precio": 14000, "agotado": true, "codigo": null}, {"titulo": "La Biblioteca De Media Noche", "precio": 17000, "agotado": true, "codigo": "Fbib"}, {"titulo": "La Casa De Los Espíritus Isabel Allende", "precio": 25000, "agotado": true, "codigo": "Fcas"}, {"titulo": "El Club De Las 5 Am", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Amanecer En La Cosecha Suzanne Collins.", "precio": 25000, "agotado": true, "codigo": null}, {"titulo": "De Mi Para Mi Vol 1", "precio": 18000, "agotado": true, "codigo": "Fdem"}, {"titulo": "Cadáver Exquisito", "precio": 17000, "agotado": true, "codigo": "Fcad"}, {"titulo": "El Duelo Grabiel Rolón", "precio": 17000, "agotado": true, "codigo": "Fdue"}, {"titulo": "El Poder De Las Palabras Mariano Sigman", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Meditaciones Marco Aurelio T/D", "precio": 20000, "agotado": true, "codigo": "Fmed"}]};
@@ -256,7 +274,7 @@ function proveedores(C) {
 
 /* ---------- interfaz general ---------- */
 const TABS = [["inicio","🏠","Inicio"],["vender","💰","Ventas"],["comprar","📦","Compras"],["gastos","🧾","Gastos y retiros"],
-  ["libros","📚","Libros"],["prov","🚚","Proveedores"],["diario","📅","Diario y mensual"],["insta","📸","Instagram"],["catalogo","🌐","Catálogo online"],["datos","💾","Mis datos y copias"],["ajustes","⚙️","Ajustes"]];
+  ["libros","📚","Libros"],["prov","🚚","Proveedores"],["diario","📅","Diario y mensual"],["graf","📈","Gráficos"],["insta","📸","Instagram"],["catalogo","🌐","Catálogo online"],["datos","💾","Mis datos y copias"],["ajustes","⚙️","Ajustes"]];
 function renderNav() { $("#nav").innerHTML = TABS.map(([k, i, t]) => `<button class="${tab === k ? "on" : ""}" onclick="go('${k}')"><span class="ico">${i}</span><span class="txt">${t}</span></button>`).join(""); }
 function go(k) { tab = k; renderNav(); render(); window.scrollTo(0, 0); if (typeof juniorTab === "function") juniorTab(k); }
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2200); }
@@ -270,7 +288,7 @@ function renderEstado() {
 }
 function bannerArchivo() { return estadoNube === "error" ? `<div class="banner w">⚠ No hay conexión con la nube. Lo que cargues queda en esta compu y se sube solo cuando vuelva internet. No cierres la página hasta que diga "Guardado en la nube".</div>` : ""; }
 function render() {
-  const C = calc(); const R = {inicio, vender, comprar, gastos, libros, prov, diario, insta, catalogo, datos, ajustes}[tab];
+  const C = calc(); const R = {inicio, vender, comprar, gastos, libros, prov, diario, graf, insta, catalogo, datos, ajustes}[tab];
   $("#main").innerHTML = R(C); if (R.after) R.after(C);
 }
 function libroOptions(sel) {
@@ -840,6 +858,8 @@ const ALQUI_SVG = `<svg viewBox="0 0 64 64" width="100%" height="100%"><circle c
 <path d="M26 35 Q32 40.5 38 35" stroke="#9b3a2c" stroke-width="2" fill="#fff" stroke-linecap="round"/><circle cx="22" cy="33" r="2.2" fill="#f0a08a" opacity=".6"/><circle cx="42" cy="33" r="2.2" fill="#f0a08a" opacity=".6"/></svg>`;
 const SUGIERE = ["¿Qué me falta?", "¿Cuánto vendí hoy?", "¿Qué tengo que reponer?", "¿Cómo cargo una venta?", "¿Cuánta plata tengo?", "¿Cómo subo una historia?", "¿Cómo uso la pistola?", "¿Cuántos libros tengo?", "¿Qué sabés hacer?"];
 const AYUDA = [
+  {k: ["grafico","graficos","estadisticas","como viene el negocio","crece","comparar meses"], tab: "graf",
+   r: "En <b>📈 Gráficos</b> ves las ventas de cada mes (con la ganancia y la reposición), las ventas por día, los libros más vendidos, por género y cómo te pagan. Tocá una barra para ver el detalle."},
   {k: ["subir foto","foto del libro","poner foto","imagen del libro","cambiar foto","precio del catalogo","precio en el catalogo","ocultar libro","administrar catalogo","modificar catalogo"], tab: "catalogo",
    r: "Para manejar el catálogo de clientes entrá a <b>🌐 Catálogo online</b> → <b>Administrar el catálogo</b>. Ahí podés:<br>• Cambiar el <b>precio</b> (es el mismo de las ventas).<br>• Tocar <b>📷 Subir foto</b> y elegir la imagen del libro (desde el celu podés sacarla con la cámara).<br>• Destildar <b>Mostrar</b> para ocultar un libro.<br>Los cambios se ven al instante en el catálogo."},
   {k: ["cargar venta","cargo una venta","registrar venta","anotar venta","vendi un libro","como vendo","hacer una venta","nueva venta"], tab: "vender",
@@ -920,7 +940,7 @@ let alquiAbierto = false, alquiMsgs = [];
 const TIPS = {inicio: "Acá ves de quién es la plata. Si tenés un minuto, cargá la plata real en Control de caja.",
   vender: "¡A vender! Escaneá el libro o escribí el título. Con Venta rápida se guarda solo.", comprar: "¿Llegaron libros? Acordate de elegir con qué plata los pagaste.",
   gastos: "Gasto del local sale del negocio; retiro para vos, de tu parte.", libros: "Buscá cualquier libro acá. Los que no traés más, marcalos con 'No'.",
-  prov: "Tocá un proveedor y te armo el pedido sugerido.", diario: "Mirá cómo te fue día por día y mes a mes.",
+  prov: "Tocá un proveedor y te armo el pedido sugerido.", diario: "Mirá cómo te fue día por día y mes a mes.", graf: "Con los gráficos ves de un vistazo si el negocio crece. Tocá una barra para ver el detalle.",
   insta: "Elegí un libro y te escribo la publicación. ¿Otra idea? Tocá ✨.", catalogo: "Fijate si hay algo para corregir en CatalogoLink.",
   datos: "Hacé una copia de seguridad cada tanto, por las dudas.", ajustes: "Acá ponés tu nombre, la comisión de Mercado Pago y el % del dueño."};
 function saludo() { const h = new Date().getHours(), n = (D && D.config.nombre) ? " " + D.config.nombre : ""; return (h < 13 ? "¡Buen día" : h < 20 ? "¡Buenas tardes" : "¡Buenas noches") + n + "!"; }
@@ -1071,6 +1091,82 @@ function cruceCatalogo(C) {
   });
   return {filas, sinPublicar: D.libros.filter(l => !usados.has(l.codigo) && l.activo).sort((a, b) => cmpTxt(a.titulo, b.titulo))};
 }
+/* ---------- GRÁFICOS ---------- */
+let gRango = 6, gMes = "";
+const MESC = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const mesNom = m => MESES[+m.slice(5) - 1] + " " + m.slice(0, 4);
+function mesMas(m, n) { let y = +m.slice(0, 4), mm = +m.slice(5) - 1 + n; y += Math.floor(mm / 12); mm = ((mm % 12) + 12) % 12; return y + "-" + String(mm + 1).padStart(2, "0"); }
+function escala(max) { if (max <= 0) return {top: 1, paso: 1}; const e = Math.pow(10, Math.floor(Math.log10(max))); for (const k of [1, 2, 2.5, 5, 10]) { const paso = k * e / 2; if (paso * 4 >= max) return {top: paso * 4, paso}; } return {top: max, paso: max / 4}; }
+const kMoney = n => n >= 1e6 ? "$ " + (n / 1e6).toLocaleString("es-AR", {maximumFractionDigits: 1}) + " M" : n >= 1e3 ? "$ " + Math.round(n / 1e3) + " mil" : "$ " + Math.round(n);
+function barrasV(cols, fmtY, alto) {   /* cols: [{x, segs:[{v,c}], tip}] apiladas */
+  const max = Math.max(0, ...cols.map(c => c.segs.reduce((a, s) => a + Math.max(0, s.v), 0))), E = escala(max);
+  const ys = [0, 1, 2, 3, 4].map(i => E.paso * i);
+  return `<div class="ch" style="height:${alto || 240}px"><div class="chP"><div class="chG">${ys.map(y => `<i style="bottom:${y / E.top * 100}%"><span>${fmtY(y)}</span></i>`).join("")}</div>
+    <div class="chC">${cols.map(c => { const tot = c.segs.reduce((a, s) => a + Math.max(0, s.v), 0);
+      return `<div class="col" data-tip="${esc(c.tip)}"><div class="stk" style="height:${tot / E.top * 100}%">${c.segs.filter(s => s.v > 0).map(s => `<b style="flex:${s.v};background:${s.c}"></b>`).join("")}</div><span class="cx">${esc(c.x)}</span></div>`; }).join("")}</div></div></div>`; }
+function barrasH(filas, fmt) {   /* filas: [{n, v, txt}] */
+  if (!filas.length) return `<p class="muted">Todavía no hay ventas en este período.</p>`;
+  const max = Math.max(...filas.map(f => f.v)) || 1;
+  return `<div class="hb">${filas.map(f => `<div class="hr" data-tip="${esc(f.n + ": " + f.txt)}"><span class="hn">${esc(f.n)}</span><span class="ht"><b style="width:${Math.max(2, f.v / max * 100)}%"></b></span><span class="hv">${esc(fmt ? fmt(f) : f.txt)}</span></div>`).join("")}</div>`; }
+function resumenMes(m, hastaDia) { let ventas = 0, gan = 0, repos = 0, com = 0, u = 0;
+  for (const v of D.ventas) if ((v.fecha || "").startsWith(m) && (!hastaDia || +v.fecha.slice(8) <= hastaDia)) { const k = vCalc(v); ventas += k.total; gan += k.gan; repos += k.repos; com += k.com; u += v.cantidad; }
+  return {ventas, gan, repos, com, u}; }
+let gVs = "vs mes anterior";
+function delta(a, b) { if (!(b > 0)) return `<span class="muted" style="font-size:12px">Sin datos del mes anterior</span>`; const p = (a - b) / b * 100; return `<span class="dl ${p >= 0 ? "up" : "dn"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(0)}% ${gVs}</span>`; }
+function graf(C) {
+  const hoyM = hoy().slice(0, 7), fechas = D.ventas.map(v => v.fecha).filter(Boolean).sort();
+  if (!fechas.length) return `<h2>Gráficos</h2><div class="card"><p>Todavía no hay ventas cargadas. Cuando empieces a vender, acá vas a ver cómo crece el negocio 📈</p></div>`;
+  const primero = fechas[0].slice(0, 7);
+  const meses = []; for (let i = gRango - 1; i >= 0; i--) { const m = mesMas(hoyM, -i); if (m >= primero || i === 0) meses.push(m); }
+  if (!gMes || gMes > hoyM) gMes = hoyM;
+  const enCurso = gMes === hoyM, diaHoy = +hoy().slice(8);
+  const R = resumenMes(gMes), P = resumenMes(mesMas(gMes, -1), enCurso ? diaHoy : 0);
+  gVs = enCurso ? `vs 1-${diaHoy} ${MESC[(+gMes.slice(5) + 10) % 12].toLowerCase()}` : "vs mes anterior";
+  const COL = {rep: "#c08a1e", gan: "#2f7d4a", com: "#b9b0a8"};
+  const cols = meses.map(m => { const r = resumenMes(m); return {x: MESC[+m.slice(5) - 1] + (meses.length > 6 || m.slice(0, 4) !== hoyM.slice(0, 4) ? " " + m.slice(2, 4) : ""),
+    segs: [{v: r.repos, c: COL.rep}, {v: r.gan, c: COL.gan}, {v: r.com, c: COL.com}],
+    tip: `${mesNom(m)}\nVentas: ${money(r.ventas)}\nGanancia: ${money(r.gan)}\nReposición: ${money(r.repos)}${r.com ? "\nComisión MP: " + money(r.com) : ""}\nLibros vendidos: ${r.u}`}; });
+  // diario del mes elegido
+  const [yy, mm] = gMes.split("-").map(Number), nd = new Date(yy, mm, 0).getDate(), hastaD = gMes === hoyM ? +hoy().slice(8) : nd, porDia = {};
+  for (const v of D.ventas) if ((v.fecha || "").startsWith(gMes)) { const d = +v.fecha.slice(8); const o = porDia[d] || (porDia[d] = {t: 0, u: 0}); o.t += vCalc(v).total; o.u += v.cantidad; }
+  const dias = []; for (let d = 1; d <= hastaD; d++) { const o = porDia[d] || {t: 0, u: 0}; dias.push({x: d % 5 === 0 || d === 1 ? String(d) : "", segs: [{v: o.t, c: "var(--bordo)"}], tip: `${d} de ${MESES[mm - 1]}\nVentas: ${money(o.t)}\nLibros: ${o.u}`}); }
+  // top libros y géneros del período
+  const desde = meses[0], vs = D.ventas.filter(v => (v.fecha || "").slice(0, 7) >= desde), porL = {}, porG = {}, porM = {};
+  for (const v of vs) { const k = vCalc(v), l = libro(v.codigo), n = l ? l.titulo : v.codigo;
+    const a = porL[n] || (porL[n] = {n, u: 0, t: 0}); a.u += v.cantidad; a.t += k.total;
+    const g = GEN_NOMBRE[l ? generoDe(l) : ""] || "Otros"; const b = porG[g] || (porG[g] = {n: g, u: 0, t: 0}); b.u += v.cantidad; b.t += k.total;
+    const md = v.medio || "Otro"; const c = porM[md] || (porM[md] = {n: md, u: 0, t: 0}); c.u += v.cantidad; c.t += k.total; }
+  const top = Object.values(porL).sort((a, b) => b.u - a.u || b.t - a.t).slice(0, 10).map(f => ({n: f.n, v: f.u, txt: `${f.u} ${f.u === 1 ? "vendido" : "vendidos"} · ${money(f.t)}`}));
+  const gens = Object.values(porG).sort((a, b) => b.t - a.t).map(f => ({n: f.n, v: f.t, txt: `${money(f.t)} · ${f.u} libros`}));
+  const totM = Object.values(porM).reduce((a, f) => a + f.t, 0) || 1;
+  const medios = Object.values(porM).sort((a, b) => b.t - a.t).map(f => ({n: f.n, v: f.t, txt: `${money(f.t)} (${Math.round(f.t / totM * 100)}%)`}));
+  const mesesSel = []; for (let m = primero; m <= hoyM; m = mesMas(m, 1)) mesesSel.push(m);
+  return `<div class="gw"><h2>Gráficos</h2><p class="sub">Cómo viene el negocio. Tocá o pasá el mouse por una barra para ver el detalle.</p>
+  <div class="gTop"><label>Mes <select onchange="gMes=this.value;render()">${mesesSel.reverse().map(m => `<option value="${m}" ${m === gMes ? "selected" : ""}>${mesNom(m)}</option>`).join("")}</select></label></div>
+  <div class="cajas gK">
+   <div class="card"><div class="kl">Ventas de ${MESES[mm - 1]}${enCurso ? " (en curso)" : ""}</div><div class="kv">${money(R.ventas)}</div>${delta(R.ventas, P.ventas)}</div>
+   <div class="card"><div class="kl">Ganancia</div><div class="kv" style="color:var(--verde)">${money(R.gan)}</div>${delta(R.gan, P.gan)}</div>
+   <div class="card"><div class="kl">Libros vendidos</div><div class="kv">${R.u}</div>${delta(R.u, P.u)}</div>
+   <div class="card"><div class="kl">Precio promedio</div><div class="kv">${R.u ? money(R.ventas / R.u) : "—"}</div><span class="muted" style="font-size:12px">por libro vendido</span></div>
+  </div>
+  <div class="card"><div class="gH"><h3>Ventas por mes</h3><span class="seg">${[6, 12].map(n => `<button class="${gRango === n ? "on" : ""}" onclick="gRango=${n};render()">${n} meses</button>`).join("")}</span></div>
+   <div class="leg"><span><i style="background:${COL.gan}"></i>Ganancia</span><span><i style="background:${COL.rep}"></i>Reposición</span>${D.config.comision ? `<span><i style="background:${COL.com}"></i>Comisión MP</span>` : ""}<span class="muted">La barra entera es lo que vendiste.</span></div>
+   ${barrasV(cols, kMoney, 250)}
+   ${meses.length < 2 ? `<p class="muted" style="font-size:13px;margin:8px 0 0">Recién empezaste: cada mes nuevo suma una barra para comparar.</p>` : ""}</div>
+  <div class="card"><h3>Ventas por día · ${mesNom(gMes)}</h3>${barrasV(dias, kMoney, 200)}</div>
+  <div class="grid2">
+   <div class="card"><h3>Libros más vendidos</h3><p class="muted" style="margin-top:-6px;font-size:13px">Últimos ${gRango} meses</p>${barrasH(top)}</div>
+   <div class="card"><h3>Ventas por género</h3><p class="muted" style="margin-top:-6px;font-size:13px">Últimos ${gRango} meses</p>${barrasH(gens)}
+    <h3 style="margin-top:22px">Cómo te pagan</h3>${barrasH(medios)}</div>
+  </div></div>`;
+}
+graf.after = () => tipInit();
+function tipInit() { let t = $("#gtip"); if (!t) { document.body.insertAdjacentHTML("beforeend", `<div id="gtip"></div>`); t = $("#gtip"); }
+  const show = (el, x, y) => { t.textContent = el.dataset.tip; t.style.display = "block"; const r = t.getBoundingClientRect();
+    t.style.left = Math.max(8, Math.min(window.innerWidth - r.width - 8, x - r.width / 2)) + "px"; t.style.top = Math.max(8, y - r.height - 14) + "px"; };
+  document.querySelectorAll("#main [data-tip]").forEach(el => {
+    el.onmousemove = e => show(el, e.clientX, e.clientY); el.onmouseleave = () => t.style.display = "none";
+    el.onclick = e => { show(el, e.clientX, e.clientY); clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 3500); }; }); }
 /* ---------- ADMINISTRAR CATÁLOGO ---------- */
 let catQ = ""; const FOTOCACHE = {}, FOTOPEND = {};
 const fotoId = l => "f_" + String(l.id || l.codigo).replace(/[^\w-]/g, "_");
