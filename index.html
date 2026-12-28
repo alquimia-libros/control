@@ -240,6 +240,28 @@ body.oscuro .toast{background:#efe6da;color:#1b1614}
 input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter-spacing:1px}
 .dt table{font-size:13px}.dt td:first-child{white-space:nowrap}.dt th{white-space:normal;min-width:70px}
 @media (max-width:900px){.cajas{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}nav{width:64px}nav .txt{display:none}main{padding:16px}}
+
+/* calendario */
+.plTop{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.plTop label{display:flex;flex-direction:column;font-size:13px;gap:4px}.plRes{font-size:13px}
+.plWrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.plWrap{grid-template-columns:minmax(0,1fr)}}
+.plSem,.plGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.plSem div{font-size:12px;font-weight:600;text-align:center;opacity:.65;padding:4px 0}
+.plC{min-height:92px;border:1px solid var(--line,#e6dccb);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:3px;background:var(--card,#fff)}.plC.vac{border:none;background:none}
+.plC.hoy{outline:2px solid #8f2424}.plD{font-size:12px;font-weight:700;opacity:.7}
+.plI{border:none;border-radius:6px;padding:3px 5px;text-align:left;cursor:pointer;font:inherit;line-height:1.15;display:flex;flex-direction:column}
+.plI em{font-style:normal}.plI u{display:none;text-decoration:none}.plI b{font-size:10px;letter-spacing:.4px;text-transform:uppercase}.plI span{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plI.post{background:#f3dede;color:#6a1a1a}.plI.carrusel{background:#efe3c8;color:#5a4214}.plI.historia{background:#e2e4ec;color:#2c3550}
+.plI.ok{opacity:.45;text-decoration:line-through}.plI.sel{outline:2px solid #8f2424}
+.plLeg{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px}.plLeg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.plLeg .post::before{background:#f3dede}.plLeg .carrusel::before{background:#efe3c8}.plLeg .historia::before{background:#e2e4ec}.plLeg .okL::before{background:#ccc}
+@media(max-width:600px){.plC{min-height:64px;padding:2px}.plI span{display:none}.plI b{font-size:11px;text-align:center}.plI em{display:none}.plI u{display:inline}.plI{padding:3px 0}}
+.plDetCab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.plPrev{text-align:center;margin-top:8px}.plPrev canvas{max-width:100%;max-height:62vh;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.plSl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px}
+.plLibs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.plLibs span{background:#efe6d6;color:#2b2220;border-radius:14px;padding:4px 6px 4px 10px;font-size:13px}
+.plLibs span button{border:none;background:none;cursor:pointer;font-size:15px;color:#8f2424;padding:0 3px}.plLibs select{max-width:220px}
+.plCrit{padding-left:18px;font-size:14px;line-height:1.5}.plChks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.plChk{font-size:14px;display:flex;gap:4px;align-items:center}
+body.oscuro .plI.post{background:#4a2424;color:#f3dede}body.oscuro .plI.carrusel{background:#4a3c22;color:#efe3c8}body.oscuro .plI.historia{background:#2f3346;color:#dfe3f0}body.oscuro .plLibs span{background:#3a302b;color:#eee}
 </style>
 </head>
 <body>
@@ -274,7 +296,7 @@ input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "202612281937";
+const APP_VERSION = "plan";
 const FBCONF = {"apiKey":"AIzaSyCXDvxgk9mynVxUuxBOCLEJ9_bocoMs3V8","authDomain":"alquimia-libros.firebaseapp.com","projectId":"alquimia-libros","storageBucket":"alquimia-libros.firebasestorage.app","messagingSenderId":"919307709656","appId":"1:919307709656:web:452866bee8cb5b7185bbad"};
 const SEED = {libros: [], ventas: [], compras: [], gastos: []};
 const CATALOGO = {fecha: "26/12/2026", url: "https://catalogolink.com/alquimia-libros/", items: [{"titulo": "Alas De Sangre Rebecca Yarros", "precio": 20000, "agotado": false, "codigo": null}, {"titulo": "50 Proverbios Estoicos", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "76 Felipe Pigna", "precio": 23000, "agotado": false, "codigo": "F76"}, {"titulo": "Antes Que Se Enfríe El Café Toshikazu Kawaguchi", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "Antología Fernando Pessoa", "precio": 8000, "agotado": false, "codigo": null}, {"titulo": "Buscando A Ashley Danielle Steel", "precio": 12000, "agotado": false, "codigo": null}, {"titulo": "Así Habló Zaratustra Nietzsche", "precio": 12000, "agotado": false, "codigo": "Fasi"}, {"titulo": "Caos Magali Tajes", "precio": 13000, "agotado": false, "codigo": "Fcao"}, {"titulo": "Cómo Hacer Que Te Pasen Cosas Buenas Marián Rojas Estapé", "precio": 18000, "agotado": false, "codigo": "Fhac"}, {"titulo": "Crimen Y Castigo Dostoievsky", "precio": 14000, "agotado": false, "codigo": "Fcri"}, {"titulo": "Cuentos Poe", "precio": 13000, "agotado": false, "codigo": "Fcue"}, {"titulo": "Curioso Caso De Benjamín Button", "precio": 9000, "agotado": false, "codigo": "Fcur"}, {"titulo": "De La Tierra A La Luna Julio Verne", "precio": 10000, "agotado": false, "codigo": "Ftie"}, {"titulo": "El Buen Mal Samanta Schweblin", "precio": 21500, "agotado": false, "codigo": "Fbue"}, {"titulo": "El Camino Del Artista", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "El Eternauta", "precio": 23000, "agotado": false, "codigo": "Feter"}, {"titulo": "El Hombre En Busca De Sentido Viktor Frankl", "precio": 16000, "agotado": false, "codigo": "Fhom"}, {"titulo": "El Hombre Más Rico De Babilonia", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "El Hombre Y Sus Símbolos Carl Jung", "precio": 21000, "agotado": false, "codigo": null}, {"titulo": "El Idiota Dostoievsky", "precio": 15000, "agotado": false, "codigo": "Fidi"}, {"titulo": "Libro La Leyenda Del Jinete Sin Cabeza / El Fantasma De Canterville, De Washington Irving / Oscar Wilde", "precio": 9, "agotado": false, "codigo": "Fjin"}, {"titulo": "En Agosto Nos Vemos García Márquez", "precio": 19700, "agotado": false, "codigo": "Fago"}, {"titulo": "Si Lo Crees Lo Creas", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Encuentra Tu Persona Vitamina", "precio": 18000, "agotado": false, "codigo": "Fenc"}, {"titulo": "Este Dolor No Es Mio", "precio": 17000, "agotado": true, "codigo": "Fest"}, {"titulo": "Frankenstein Libertador", "precio": 11000, "agotado": false, "codigo": "Ffra"}, {"titulo": "Hábitos Atómicos", "precio": 18000, "agotado": false, "codigo": "Fhab"}, {"titulo": "Hamblet Shakespeare", "precio": 10000, "agotado": false, "codigo": "Fham"}, {"titulo": "Harry Potter I", "precio": 23000, "agotado": false, "codigo": "Fha1"}, {"titulo": "Harry Potter II", "precio": 23000, "agotado": false, "codigo": "Fha2"}, {"titulo": "La Clase De Griego Han Kang", "precio": 23500, "agotado": false, "codigo": "Fcla"}, {"titulo": "La Disciplina Marcará Tu Destino", "precio": 14000, "agotado": false, "codigo": "Fdis"}, {"titulo": "La Felicidad Rolón", "precio": 19000, "agotado": false, "codigo": "Ffel"}, {"titulo": "La Guerra De Los Mundos", "precio": 11000, "agotado": false, "codigo": "Fgue"}, {"titulo": "La Inteligencia Emocional Daniel Goleman", "precio": 18000, "agotado": false, "codigo": "Femo"}, {"titulo": "La Interpretación De Los Sueños Freud", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "La Paciente Silenciosa", "precio": 18000, "agotado": true, "codigo": null}, {"titulo": "La Soledad Gabriel Rolón", "precio": 19000, "agotado": true, "codigo": "Fsol"}, {"titulo": "La Vegetariana Han Kang", "precio": 21500, "agotado": false, "codigo": null}, {"titulo": "Las Cosas Que Perdímos En El Fuego Mariana Enrique", "precio": 22000, "agotado": true, "codigo": null}, {"titulo": "Los Cuatro Acuerdos", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Peligros De Fumar En La Cama", "precio": 22000, "agotado": false, "codigo": "Fpel"}, {"titulo": "Piensa Y Hágase Rico", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Secretos De La Mente Millonaria", "precio": 16500, "agotado": false, "codigo": null}, {"titulo": "Los Simpson Y La Filosofía", "precio": 16500, "agotado": true, "codigo": "Fsim"}, {"titulo": "Manual De Vida Epicteto", "precio": 15000, "agotado": false, "codigo": "Fepic"}, {"titulo": "Meditaciones Marco Aurelio T/B", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Memorias Del Subsuelo", "precio": 11000, "agotado": false, "codigo": null}, {"titulo": "Mi Psicóloga Me Dijo", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Muchas Vidas Muchos Maestros", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Noticia De Un Secuestro Gabriel García Márquez", "precio": 12000, "agotado": true, "codigo": null}, {"titulo": "Nuestra Parte De Noche Mariana Enriquez", "precio": 38000, "agotado": false, "codigo": null}, {"titulo": "Odisea Homero", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Padre Rico Padre Pobre", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "Rebelión En La Granja Orwell", "precio": 9000, "agotado": true, "codigo": null}, {"titulo": "Recupera Tu Mente, Reconquista Tu Vida - Marian Rojas Estapé", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "El Contrato Social - Rousseau - Tomo I - Gredos", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Sobre La Brevedad De La Vida Séneca", "precio": 15000, "agotado": false, "codigo": "Fsen"}, {"titulo": "Todo Mafalda", "precio": 34000, "agotado": true, "codigo": "Fmaf"}, {"titulo": "Tras Las Huellas De Su Padre Danielle Steel", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "Túnel Ernesto Sabato", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Veinte Mil Leguas De Viaje Submarino", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Noches Blancas Dostoievski", "precio": 8000, "agotado": true, "codigo": null}, {"titulo": "Relato De Un Náufrago - Debolsillo - Gabriel Garcia Marquez", "precio": 11000, "agotado": true, "codigo": null}, {"titulo": "El Alquimista", "precio": 16000, "agotado": true, "codigo": "Falq"}, {"titulo": "Bushido El Alma De Japón", "precio": 10000, "agotado": true, "codigo": null}, {"titulo": "Harry Potter III", "precio": 23000, "agotado": false, "codigo": "Fha3"}, {"titulo": "1984 Orwell", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "El Monje Que Vendió Su Ferrari - Sharman Robin", "precio": 14000, "agotado": true, "codigo": null}, {"titulo": "La Biblioteca De Media Noche", "precio": 17000, "agotado": true, "codigo": "Fbib"}, {"titulo": "La Casa De Los Espíritus Isabel Allende", "precio": 25000, "agotado": true, "codigo": "Fcas"}, {"titulo": "El Club De Las 5 Am", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Amanecer En La Cosecha Suzanne Collins.", "precio": 25000, "agotado": true, "codigo": null}, {"titulo": "De Mi Para Mi Vol 1", "precio": 18000, "agotado": true, "codigo": "Fdem"}, {"titulo": "Cadáver Exquisito", "precio": 17000, "agotado": true, "codigo": "Fcad"}, {"titulo": "El Duelo Grabiel Rolón", "precio": 17000, "agotado": true, "codigo": "Fdue"}, {"titulo": "El Poder De Las Palabras Mariano Sigman", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Meditaciones Marco Aurelio T/D", "precio": 20000, "agotado": true, "codigo": "Fmed"}]};
@@ -305,13 +327,14 @@ function fix(d) {
   d.catVinculos = d.catVinculos || {};
   if (d.config.nombre === undefined) d.config.nombre = "David";
   if (!Array.isArray(d.config.categorias) || !d.config.categorias.length) d.config.categorias = CAT_DEF.map(([id, n]) => ({id, n}));
+  d.plan = d.plan || {cfg: {}, meses: {}}; d.plan.meses = d.plan.meses || {};
   d.insta = Object.assign({usuario: "", whatsapp: "3772 69-4726", frase: "Pedilo por WhatsApp o desde el link de la bio"}, d.insta || {});
   return d;
 }
 let db = null, userId = null, ultimo = {}, estadoNube = "ok", syncing = false, pendiente = false, syncTimer = null;
 const COLS = ["libros", "ventas", "compras", "gastos"];
 function snapMap(d) { const m = {}; for (const c of COLS) for (const x of d[c]) m[c + "/" + x.id] = JSON.stringify(x);
-  m["meta/config"] = JSON.stringify({config: d.config, insta: d.insta, catVinculos: d.catVinculos, cajaReal: d.cajaReal ?? null, savedAt: d.savedAt || null}); return m; }
+  m["meta/config"] = JSON.stringify({config: d.config, insta: d.insta, catVinculos: d.catVinculos, cajaReal: d.cajaReal ?? null, plan: d.plan || null, savedAt: d.savedAt || null}); return m; }
 function persist(msg) {
   D.savedAt = new Date().toISOString();
   clearTimeout(syncTimer); syncTimer = setTimeout(sync, 300); estadoNube = "pend";
@@ -395,7 +418,7 @@ function proveedores(C) {
 
 /* ---------- interfaz general ---------- */
 const TABS = [["inicio","🏠","Inicio"],["vender","💰","Ventas"],["comprar","📦","Compras"],["gastos","🧾","Gastos y retiros"],
-  ["libros","📚","Libros"],["prov","🚚","Proveedores"],["diario","📅","Diario y mensual"],["graf","📈","Gráficos"],["insta","📸","Instagram"],["catalogo","🌐","Catálogo online"],["datos","💾","Mis datos y copias"],["ajustes","⚙️","Ajustes"]];
+  ["libros","📚","Libros"],["prov","🚚","Proveedores"],["diario","📅","Diario y mensual"],["graf","📈","Gráficos"],["insta","📸","Instagram"],["plan","🗓️","Calendario"],["catalogo","🌐","Catálogo online"],["datos","💾","Mis datos y copias"],["ajustes","⚙️","Ajustes"]];
 const TAB_MOV = ["inicio", "vender", "comprar", "libros"];
 function renderTabbar() { const tb = $("#tabbar"); if (!tb) return; const T = k => TABS.find(x => x[0] === k);
   const corto = {inicio: "Inicio", vender: "Vender", comprar: "Comprar", libros: "Libros"};
@@ -417,7 +440,7 @@ function renderEstado() {
 }
 function bannerArchivo() { return estadoNube === "error" ? `<div class="banner w">⚠ No hay conexión con la nube. Lo que cargues queda en esta compu y se sube solo cuando vuelva internet. No cierres la página hasta que diga "Guardado en la nube".</div>` : ""; }
 function render() {
-  const C = calc(); const R = {inicio, vender, comprar, gastos, libros, prov, diario, graf, insta, catalogo, datos, ajustes}[tab];
+  const C = calc(); const R = {inicio, vender, comprar, gastos, libros, prov, diario, graf, insta, plan, catalogo, datos, ajustes}[tab];
   $("#main").dataset.tab = tab; $("#main").innerHTML = R(C); if (R.after) R.after(C); tarjetizar();
 }
 function tarjetizar() { document.querySelectorAll("#main table").forEach(t => { const hs = [...t.querySelectorAll("thead th")].map(th => th.textContent.trim());
@@ -938,6 +961,10 @@ const GEN = {
 };
 function generoDe(l) { const t = norm((l.titulo || "") + " " + (l.autor || ""));
   for (const [g, v] of Object.entries(GEN)) if (v.k.some(k => t.includes(k))) return g; return "general"; }
+
+function sinEmojis(t) { let i = 0; t = String(t || "").replace(/(🥇|🥈|🥉|4️⃣|5️⃣)/gu, () => (++i) + ".");
+  return t.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu, "").replace(/^[ \t]+/gm, "").replace(/[ \t]{2,}/g, " ").replace(/^👉|^→/gm, "").replace(/ +$/gm, "").replace(/\n{3,}/g, "\n\n").trim(); }
+function generarTexto(l, seed) { const o = generarTextoBase(l, seed); return {extra: sinEmojis(o.extra), caption: sinEmojis(o.caption).replace(/^Ideal para/m, "Ideal para")}; }
 function ocasion() { const d = new Date(), m = d.getMonth() + 1, dia = d.getDate();
   if (m === 12 && dia <= 24) return {corto: "Ideal para regalar en Navidad", linea: "🎄 Un regalo que dura mucho más que las fiestas.", tag: "#regalosdenavidad"};
   if ((m === 12 && dia > 24) || (m === 1 && dia <= 6)) return {corto: "Un regalo de Reyes que suma", linea: "👑 ¿Ya pensaste qué te van a traer los Reyes?", tag: "#reyesmagos"};
@@ -947,7 +974,7 @@ function ocasion() { const d = new Date(), m = d.getMonth() + 1, dia = d.getDate
   if (m === 6 && dia <= 21) return {corto: "Regalo para el Día del Padre", linea: "👔 Para el Día del Padre, regalá algo que lo haga pensar.", tag: "#diadelpadre"};
   if (m === 10 && dia <= 20) return {corto: "Regalo para el Día de la Madre", linea: "💐 Para el Día de la Madre: un libro dice mucho más que una tarjeta.", tag: "#diadelamadre"};
   return null; }
-function generarTexto(l, seed) {
+function generarTextoBase(l, seed) {
   let h = seed ^ 0x9e3779b9; for (const ch of String((l && l.codigo) || "top") + IG.plantilla + IG.formato) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   const r = rng(h), pick = a => a[Math.floor(r() * a.length)];
   const w = D.insta.whatsapp, oc = ocasion(), story = IG.formato === "historia";
@@ -1129,6 +1156,7 @@ function pendientes() {
   if (sinCosto) p.push({t: `${sinCosto} ${sinCosto === 1 ? "libro no tiene" : "libros no tienen"} <b>costo</b>: sin eso no puedo calcular la ganancia.`, tab: "libros"});
   if (bajoCosto) p.push({t: `${bajoCosto} ${bajoCosto === 1 ? "libro tiene" : "libros tienen"} el <b>precio igual o menor al costo</b>.`, tab: "libros"});
   if (sinProv) p.push({t: `${sinProv} ${sinProv === 1 ? "libro no tiene" : "libros no tienen"} <b>proveedor</b> cargado.`, tab: "libros"});
+  const ph = planHoy(); if (ph.length) p.push({t: `Hoy tenés <b>${ph.length} ${ph.length === 1 ? "publicación" : "publicaciones"} de Instagram</b> en el calendario.`, tab: "plan"});
   if (sinFecha) p.push({t: `Hay ${sinFecha} ${sinFecha === 1 ? "movimiento" : "movimientos"} <b>sin fecha</b> (no aparecen en el diario).`, tab: "comprar"});
   if (rep) p.push({t: `Tenés <b>${rep} ${rep === 1 ? "libro" : "libros"} para reponer</b>. En Proveedores te armo el pedido.`, tab: "prov"});
   if (sinBar && sinBar < act.length) p.push({t: `${sinBar} libros todavía no tienen <b>código de barras</b>.`, tab: "libros"});
@@ -1531,6 +1559,393 @@ function generarResena(target, cod) { const l = $("#lTit") && target === "#lRes"
   if (!l || !(l.titulo || "").trim()) return toast("Primero escribí el título");
   const k = l.codigo || "_"; resN[k] = (resN[k] === undefined ? 0 : resN[k] + 1); const r = resenaDe(l, resN[k]);
   if (target) { const el = $(target); if (el) el.value = r; } return r; }
+/* ================= CALENDARIO DE PUBLICACIONES ================= */
+const PF = "https://cdn.jsdelivr.net/npm/@fontsource";
+let fuentesIG = null;
+function cargarFuentesIG() { if (fuentesIG) return fuentesIG; const L = [
+  ["PlayfairIG", `${PF}/playfair-display@5.3.1/files/playfair-display-latin-600-normal.woff2`, {weight: "600"}],
+  ["PlayfairIG", `${PF}/playfair-display@5.3.1/files/playfair-display-latin-700-normal.woff2`, {weight: "700"}],
+  ["PlayfairIG", `${PF}/playfair-display@5.3.1/files/playfair-display-latin-400-italic.woff2`, {weight: "400", style: "italic"}],
+  ["PlayfairIG", `${PF}/playfair-display@5.3.1/files/playfair-display-latin-600-italic.woff2`, {weight: "600", style: "italic"}],
+  ["InterIG", `${PF}/inter@5.2.8/files/inter-latin-400-normal.woff2`, {weight: "400"}],
+  ["InterIG", `${PF}/inter@5.2.8/files/inter-latin-600-normal.woff2`, {weight: "600"}],
+  ["InterIG", `${PF}/inter@5.2.8/files/inter-latin-700-normal.woff2`, {weight: "700"}]];
+  fuentesIG = Promise.all(L.map(([f, u, d]) => { try { const ff = new FontFace(f, `url(${u})`, d); return ff.load().then(x => document.fonts.add(x)).catch(() => {}); } catch (e) { return Promise.resolve(); } }));
+  return fuentesIG; }
+const SERIF = "PlayfairIG, Georgia, serif", SANS = "InterIG, Arial, sans-serif";
+const C_ = {bordo: "#8f2424", bordo2: "#5e1616", crema: "#f4ecdf", crema2: "#eadfcb", oro: "#c9a46a", tinta: "#2b2220", gris: "#7a6c60"};
+
+/* ---- imágenes de tapas ---- */
+const TAPA_IMG = {};
+function urlTapa(l) { const F = fotosLibros(calc()); return F[l.codigo] || ""; }
+function cargarTapa(l) { if (!l) return Promise.resolve(null); const u = urlTapa(l); if (!u) return Promise.resolve(null);
+  const k = l.codigo + "|" + u; if (TAPA_IMG[k]) return TAPA_IMG[k];
+  TAPA_IMG[k] = new Promise(async ok => { let src = u;
+    if (/^fs:/.test(u)) { const id = u.slice(3); if (!FOTOCACHE[id]) { try { const s = await db.doc("publico/" + id).get(); if (s.exists) FOTOCACHE[id] = s.data().img; } catch (e) {} } src = FOTOCACHE[id]; }
+    if (!src) return ok(null); const im = new Image(); if (/^https?:/.test(src)) im.crossOrigin = "anonymous";
+    im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+  return TAPA_IMG[k]; }
+
+/* ---- utilidades de dibujo ---- */
+function lineas(x, txt, maxW, maxL) { const out = wrap(x, txt, maxW); if (maxL && out.length > maxL) { const o = out.slice(0, maxL); let u = o[maxL - 1]; while (u && x.measureText(u + "…").width > maxW) u = u.slice(0, -1); o[maxL - 1] = u.trim() + "…"; return o; } return out; }
+function texto(x, t, px, py, font, color, align, ls) { x.font = font; x.fillStyle = color; x.textAlign = align || "left";
+  if (ls) { try { x.letterSpacing = ls + "px"; } catch (e) {} } x.fillText(t, px, py); if (ls) { try { x.letterSpacing = "0px"; } catch (e) {} } }
+function parrafo(x, t, px, py, maxW, lh, font, color, align, maxL) { x.font = font; const ls = lineas(x, t, maxW, maxL); ls.forEach((s, i) => texto(x, s, px, py + i * lh, font, color, align)); return py + ls.length * lh; }
+function tapaFalsa(x, l, a, b, w, h) { let hs = 0; for (const ch of (l.titulo || "")) hs = (hs * 31 + ch.charCodeAt(0)) >>> 0; const T = [["#7a1f1f", "#4a1212"], ["#1f3a5a", "#11233a"], ["#2f5a3e", "#1b3826"], ["#5a3a1f", "#3a2412"], ["#3d2f5a", "#241b3a"], ["#1f4f55", "#123236"]][hs % 6];
+  const g = x.createLinearGradient(a, b, a + w, b + h); g.addColorStop(0, T[0]); g.addColorStop(1, T[1]); x.fillStyle = g; x.fillRect(a, b, w, h);
+  x.strokeStyle = "rgba(232,201,140,.75)"; x.lineWidth = Math.max(1, w / 220); x.beginPath(); x.moveTo(a + w * .12, b + h * .1); x.lineTo(a + w * .88, b + h * .1); x.moveTo(a + w * .12, b + h * .86); x.lineTo(a + w * .88, b + h * .86); x.stroke();
+  const au = /tapa/i.test(l.autor || "") ? "" : (l.autor || "").toUpperCase(); if (au) texto(x, au, a + w / 2, b + h * .2, `600 ${Math.round(w * .055)}px ${SANS}`, "rgba(246,236,217,.85)", "center", Math.round(w * .008));
+  x.font = `700 ${Math.round(w * .1)}px ${SERIF}`; const ls = lineas(x, l.titulo || "", w * .76, 5); const lh = w * .12, y0 = b + h * .5 - (ls.length - 1) * lh / 2;
+  ls.forEach((s, i) => texto(x, s, a + w / 2, y0 + i * lh, `700 ${Math.round(w * .1)}px ${SERIF}`, "#f6ecd9", "center"));
+  texto(x, "ALQUIMIA", a + w / 2, b + h * .93, `600 ${Math.round(w * .04)}px ${SANS}`, "rgba(246,236,217,.7)", "center", Math.round(w * .012)); }
+function tapa(x, l, im, cx, top, maxW, maxH, sombra, giro) {
+  let w = maxW, h = maxH; if (im) { const r = Math.min(maxW / im.width, maxH / im.height); w = im.width * r; h = im.height * r; } else { w = Math.min(maxW, maxH * .66); h = w / .66; }
+  const a = cx - w / 2, b = top + (maxH - h) / 2; x.save(); if (giro) { x.translate(cx, b + h / 2); x.rotate(giro); x.translate(-cx, -(b + h / 2)); }
+  if (sombra !== false) { x.shadowColor = "rgba(30,12,6,.38)"; x.shadowBlur = maxW * .09; x.shadowOffsetY = maxW * .045; }
+  x.fillStyle = "#fff"; x.fillRect(a, b, w, h); x.shadowColor = "transparent";
+  if (im) x.drawImage(im, a, b, w, h); else tapaFalsa(x, l, a, b, w, h);
+  const lg = x.createLinearGradient(a, 0, a + w * .06, 0); lg.addColorStop(0, "rgba(0,0,0,.18)"); lg.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = lg; x.fillRect(a, b, w * .06, h);
+  x.restore(); return {a, b, w, h}; }
+function logoCirculo(x, cx, cy, r) { if (!LOGO.complete) return; x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.closePath(); x.clip(); x.drawImage(LOGO, cx - r, cy - r, r * 2, r * 2); x.restore(); }
+function fondoPapel(x, W, H, c1, c2) { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.globalAlpha = .035; for (let i = 0; i < 1400; i++) { x.fillStyle = i % 2 ? "#000" : "#fff"; x.fillRect((i * 7919) % W, (i * 104729) % H, 2, 2); } x.globalAlpha = 1; }
+function fondoBordo(x, W, H) { const g = x.createRadialGradient(W * .3, H * .25, 50, W * .5, H * .5, H * .9); g.addColorStop(0, "#a83232"); g.addColorStop(1, "#4d1212"); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+function marcoOro(x, W, H, m) { x.strokeStyle = "rgba(201,164,106,.8)"; x.lineWidth = 2; x.strokeRect(m, m, W - 2 * m, H - 2 * m); x.strokeStyle = "rgba(201,164,106,.4)"; x.strokeRect(m + 10, m + 10, W - 2 * m - 20, H - 2 * m - 20); }
+function etiqueta(x, t, cx, y, claro) { x.font = `700 26px ${SANS}`; try { x.letterSpacing = "5px"; } catch (e) {} const w = x.measureText(t).width + 56; try { x.letterSpacing = "0px"; } catch (e) {}
+  x.strokeStyle = claro ? "rgba(246,236,217,.75)" : C_.bordo; x.lineWidth = 2; roundRect(x, cx - w / 2, y, w, 54, 27); x.stroke(); texto(x, t, cx, y + 36, `700 26px ${SANS}`, claro ? "#f6ecd9" : C_.bordo, "center", 5); }
+function pieMarca(x, W, y, claro) { const col = claro ? "rgba(246,236,217,.85)" : C_.gris; logoCirculo(x, W / 2, y, 34);
+  const u = (D.insta.usuario || "").trim(); const l2 = [u ? (u.startsWith("@") ? u : "@" + u) : "Alquimia Libros", D.insta.whatsapp ? "Pedidos por WhatsApp " + D.insta.whatsapp : ""].filter(Boolean).join("   ·   ");
+  texto(x, l2, W / 2, y + 70, `600 24px ${SANS}`, col, "center"); }
+const precioTxt = l => l && l.precio > 0 ? money(l.precio) : "";
+
+/* ---- diseños ---- */
+const DISENOS = {
+ post: {
+  libro: [["editorial", "Editorial crema"], ["bordo", "Bordó con marco"], ["dividido", "Dividido"]],
+  multi: [["grilla", "Grilla de tapas"], ["vitrina", "Vitrina en fila"]],
+  carrusel: [["carrusel", "Carrusel (portada + libros + cierre)"]],
+  cita: [["citaCrema", "Cita en papel"], ["citaBordo", "Cita en bordó"]],
+  info: [["infoPasos", "Pasos numerados"]]},
+ historia: {
+  libro: [["hVitrina", "Vitrina oscura"], ["hPapel", "Papel y tipografía"], ["hDestacado", "Destacado con cinta"]],
+  multi: [["hRanking", "Ranking"]],
+  encuesta: [["hEncuesta", "Encuesta en papel"], ["hEncuestaB", "Encuesta en bordó"]],
+  cita: [["hCita", "Cita vertical"]],
+  info: [["hInfo", "Cómo comprar"]]}
+};
+const TIPOS = {
+ novedad: {n: "Recién llegado", et: "RECIÉN LLEGADO", modo: "libro", f: "post"},
+ resena: {n: "Recomendación con reseña", et: "RECOMENDADO", modo: "libro", f: "post"},
+ ultimas: {n: "Últimas unidades", et: "ÚLTIMAS UNIDADES", modo: "libro", f: "historia"},
+ top: {n: "Los más vendidos", et: "LOS MÁS VENDIDOS", modo: "multi", f: "carrusel"},
+ categoria: {n: "Selección por categoría", et: "SELECCIÓN", modo: "multi", f: "carrusel"},
+ encuesta: {n: "Encuesta en historia", et: "¿CUÁL TE LLEVÁS?", modo: "multi", f: "historia"},
+ cita: {n: "Frase literaria", et: "PARA PENSAR", modo: "cita", f: "post"},
+ info: {n: "Cómo comprar", et: "CÓMO COMPRAR", modo: "info", f: "historia"},
+ fecha: {n: "Fecha especial", et: "PARA REGALAR", modo: "multi", f: "post"}
+};
+function disenosDe(it) { const fm = it.formato === "historia" ? "historia" : "post"; const md = TIPOS[it.tipo].modo;
+  if (it.formato === "carrusel") return DISENOS.post.carrusel; if (it.tipo === "encuesta") return DISENOS.historia.encuesta; return (DISENOS[fm][md] || DISENOS[fm].libro); }
+function slidesDe(it) { return it.formato === "carrusel" ? it.libros.length + 2 : 1; }
+
+/* ---- citas (autores de dominio público, frases breves) ---- */
+const CITAS = [
+ ["No es que tengamos poco tiempo, sino que perdemos mucho.", "Séneca", ["brevedad", "seneca"]],
+ ["La felicidad de tu vida depende de la calidad de tus pensamientos.", "Marco Aurelio", ["meditaciones", "marco aurelio"]],
+ ["No son las cosas las que nos perturban, sino las opiniones sobre ellas.", "Epicteto", ["manual de vida", "epicteto"]],
+ ["Quien tiene un porqué para vivir puede soportar casi cualquier cómo.", "Friedrich Nietzsche", ["zaratustra", "nietzsche"]],
+ ["La belleza salvará al mundo.", "Fiódor Dostoievski", ["idiota", "dostoiev"]],
+ ["Ser o no ser, esa es la cuestión.", "William Shakespeare", ["hamlet", "hamblet", "shakespeare"]],
+ ["El que lee mucho y anda mucho, ve mucho y sabe mucho.", "Miguel de Cervantes", []],
+ ["Un libro debe ser el hacha que rompa el mar helado dentro de nosotros.", "Franz Kafka", []],
+ ["Sé tú mismo; los demás puestos ya están ocupados.", "Oscar Wilde", ["wilde", "canterville"]],
+ ["Mientras lees, todo puede pasar.", "Alquimia Libros", []],
+ ["Todo lo que vemos o parecemos no es más que un sueño dentro de un sueño.", "Edgar Allan Poe", ["cuentos", "poe"]],
+ ["Cuidado, porque soy intrépido y, por lo tanto, poderoso.", "Mary Shelley", ["frankenstein"]]];
+
+/* ---- textos (pie de foto) ---- */
+const HASH_CAT = {contemporanea: ["#narrativacontemporanea", "#novela", "#literaturaactual"], ficcion: ["#novela", "#ficcion"], latino: ["#literaturalatinoamericana", "#literaturaargentina"],
+ clasicos: ["#clasicos", "#literaturaclasica"], romance: ["#romance", "#novelaromantica"], fantasia: ["#fantasia", "#sagas"], terror: ["#terror", "#suspenso"],
+ psicologia: ["#psicologia", "#bienestar"], habitos: ["#desarrollopersonal", "#habitos"], filosofia: ["#filosofia", "#estoicismo"], general: ["#recomendacionesdelibros"]};
+function hashtags(libs, extra) { const set = ["#AlquimiaLibros", "#libros", "#bookstagram", "#lectura"];
+  (libs || []).slice(0, 3).forEach(l => { (HASH_CAT[catDe(l)] || []).forEach(h => set.push(h)); if (l.autor && !/tapa/i.test(l.autor)) set.push(tag(l.autor)); });
+  (extra || []).forEach(h => set.push(h)); String(D.insta.hashtags || "").split(/[\s,]+/).filter(h => h).forEach(h => set.push(h.startsWith("#") ? h : "#" + h));
+  return [...new Set(set.filter(Boolean))].slice(0, 14).join(" "); }
+function ctaTxt(r, formato) { const w = D.insta.whatsapp;
+  const op = formato === "historia" ? ["Respondé esta historia y te lo reservamos.", "Escribinos por mensaje y lo separamos para vos."]
+    : [w ? `Pedidos por WhatsApp al ${w} o por mensaje directo.` : "Pedidos por mensaje directo.", "Catálogo completo con precios en el link del perfil.", w ? `Reservalo por WhatsApp: ${w}. Retiro en el local.` : "Reservalo por mensaje directo."];
+  return op[Math.floor(r() * op.length)]; }
+function tituloAut(l) { return `"${(l.titulo || "").trim()}"${l.autor && !/tapa/i.test(l.autor) ? ", de " + l.autor.trim() : ""}`; }
+function fechaEsp(f) { const d = new Date(f + "T12:00"); return d.toLocaleDateString("es-AR", {weekday: "long", day: "numeric", month: "long"}); }
+function mesNombre(m) { return MESES[+m.slice(5) - 1].toLowerCase(); }
+function captionPro(it) { const r = rng(it.seed || 1), P = a => a[Math.floor(r() * a.length)]; const libs = it.libros.map(libro).filter(Boolean), l = libs[0], linea = [];
+  const fm = it.formato === "historia" ? "historia" : "post";
+  switch (it.tipo) {
+   case "novedad": linea.push(P([`Recién llegado a Alquimia: ${tituloAut(l)}.`, `Nuevo en la librería: ${tituloAut(l)}.`, `Llegó ${tituloAut(l)}.`]), "",
+     (l.resena || resenaDe(l, 0))); linea.push("", P(["Ya está disponible en el local.", "Disponible desde hoy."]) + (precioTxt(l) ? " " + precioTxt(l) + "." : "")); break;
+   case "resena": linea.push(P([`Nuestra recomendación de la semana: ${tituloAut(l)}.`, `Una lectura que recomendamos: ${tituloAut(l)}.`, `Si tenemos que elegir uno esta semana, es ${tituloAut(l)}.`]), "",
+     (l.resena || resenaDe(l, 0))); if (precioTxt(l)) linea.push("", precioTxt(l) + "."); break;
+   case "ultimas": { const st = calc().st[l.codigo]; linea.push(P([`Últimas unidades de ${tituloAut(l)}.`, `Quedan pocos ejemplares de ${tituloAut(l)}.`]), "",
+     st && st.stock > 0 && st.stock <= 3 ? `Quedan ${st.stock} ${st.stock === 1 ? "ejemplar" : "ejemplares"}.` : "Quedan pocos ejemplares.") ; break; }
+   case "top": linea.push(P([`Los más vendidos de ${mesNombre(it.fecha.slice(0, 7))} en Alquimia.`, `Lo más elegido por nuestros lectores este mes.`, `Ranking del mes: los libros que más salieron.`]), "",
+     ...libs.map((b, i) => `${i + 1}. ${b.titulo}${b.autor && !/tapa/i.test(b.autor) ? " — " + b.autor : ""}`), "", P(["¿Cuál ya leíste?", "¿Con cuál empezarías?", "Deslizá para verlos a todos."])); break;
+   case "categoria": linea.push(P([`Selección de ${catNombre(it.cat).toLowerCase()}: ${libs.length} títulos disponibles en Alquimia.`, `${catNombre(it.cat)}: una selección de lo que tenemos hoy en la librería.`]), "",
+     ...libs.map(b => `— ${b.titulo}${b.autor && !/tapa/i.test(b.autor) ? ", " + b.autor : ""}`), "", "Deslizá para ver cada uno."); break;
+   case "encuesta": linea.push(`¿Cuál te llevás? ${libs.map(b => b.titulo).join(" o ")}.`, "", "Votá en la encuesta de la historia."); break;
+   case "cita": linea.push(`"${it.cita[0]}"`, `— ${it.cita[1]}`, ""); if (l) linea.push(P([`En Alquimia: ${tituloAut(l)}.`, `Para seguir leyendo: ${tituloAut(l)}, disponible en la librería.`])); else linea.push("Una frase para empezar la semana con un buen libro."); break;
+   case "info": linea.push("Cómo comprar en Alquimia Libros.", "", "1. Elegí tus libros en el catálogo (link del perfil).", "2. Mandanos el pedido por WhatsApp" + (D.insta.whatsapp ? " al " + D.insta.whatsapp : "") + ".", "3. Coordinamos el pago y lo retirás en el local.", "", "Aceptamos efectivo y Mercado Pago."); break;
+   case "fecha": linea.push(`${it.fechaEsp ? it.fechaEsp.titulo : "Para regalar"}: ${P(["una selección de libros para regalar.", "ideas de regalo que duran mucho más que el día."])}`, "",
+     ...libs.map(b => `— ${b.titulo}${b.autor && !/tapa/i.test(b.autor) ? ", " + b.autor : ""}`)); break; }
+  linea.push("", ctaTxt(r, fm));
+  if (fm === "post") linea.push("", hashtags(libs, it.tipo === "top" ? ["#masvendidos", "#librosrecomendados"] : it.tipo === "cita" ? ["#frasesliterarias", "#citas"] : it.tipo === "fecha" && it.fechaEsp ? [it.fechaEsp.tag, "#regalos"] : ["#librosrecomendados"]));
+  return linea.filter((s, i, a) => !(s === "" && a[i - 1] === "")).join("\n").trim(); }
+
+/* ---- fechas especiales (Argentina) ---- */
+function domingoN(y, m, n) { const d = new Date(y, m - 1, 1); let c = 0; while (true) { if (d.getDay() === 0 && ++c === n) return d; d.setDate(d.getDate() + 1); } }
+function fechasEspeciales(mes) { const y = +mes.slice(0, 4), m = +mes.slice(5), L = [], iso = d => d.toISOString().slice(0, 10);
+  const add = (d, titulo, tag, dias) => L.push({fecha: iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() - (dias || 0), 12)), titulo, tag});
+  if (m === 4) add(new Date(y, 3, 23), "Día del Libro", "#diadellibro", 2);
+  if (m === 6) add(domingoN(y, 6, 3), "Día del Padre", "#diadelpadre", 4);
+  if (m === 10) add(domingoN(y, 10, 3), "Día de la Madre", "#diadelamadre", 4);
+  if (m === 7) add(new Date(y, 6, 20), "Día del Amigo", "#diadelamigo", 2);
+  if (m === 12) add(new Date(y, 11, 24), "Navidad", "#navidad", 6);
+  if (m === 1) add(new Date(y, 0, 6), "Reyes", "#reyesmagos", 3);
+  if (m === 2 || m === 3) add(new Date(y, m === 2 ? 1 : 2, m === 2 ? 22 : 1), "Vuelta a clases", "#vueltaaclases", 0);
+  if (m === 9) add(new Date(y, 8, 21), "Primavera", "#primavera", 1);
+  return L.filter(f => f.fecha.slice(0, 7) === mes); }
+
+/* ---- generación del plan ---- */
+const DIAS_N = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+function planCfg() { D.plan = D.plan || {}; D.plan.cfg = Object.assign({dPost: [2, 4, 6], dHist: [1, 2, 3, 4, 5, 6], hPost: "19:30", hHist: "12:30"}, D.plan.cfg || {}); return D.plan.cfg; }
+function enStock(l) { const s = calc().st[l.codigo]; return l.activo && l.precio > 0 && s && s.stock > 0 && !l.ocultoCat; }
+function generarPlan(mes) { const cfg = planCfg(), C = calc(), [y, m] = mes.split("-").map(Number), nd = new Date(y, m, 0).getDate();
+  let semilla = Date.now() % 100000; const R = rng(semilla), P = a => a[Math.floor(R() * a.length)];
+  const disp = D.libros.filter(enStock), usados = new Set(), toma = (lista, n) => { const out = []; for (const l of lista) { if (out.length >= n) break; if (!usados.has(l.codigo)) { out.push(l); usados.add(l.codigo); } } if (out.length < n) for (const l of lista) { if (out.length >= n) break; if (!out.includes(l)) out.push(l); } return out; };
+  const desde = new Date(y, m - 2, 1).toISOString().slice(0, 10);
+  const nuevos = [...new Set(D.compras.filter(c => (c.fecha || "") >= desde).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "")).map(c => c.codigo))].map(libro).filter(l => l && enStock(l));
+  const mezcla = disp.slice().sort(() => R() - .5);
+  const novPool = nuevos.concat(mezcla.filter(l => !nuevos.includes(l)));
+  const conRes = mezcla.slice().sort((a, b) => !!(b.resena) - !!(a.resena));
+  const pocas = disp.filter(l => C.st[l.codigo].stock <= 2).sort(() => R() - .5);
+  const vend = {}; for (const v of D.ventas) vend[v.codigo] = (vend[v.codigo] || 0) + v.cantidad;
+  const top = Object.entries(vend).sort((a, b) => b[1] - a[1]).map(([c]) => libro(c)).filter(l => l && l.activo).slice(0, 5);
+  const porCat = {}; disp.forEach(l => (porCat[catDe(l)] = porCat[catDe(l)] || []).push(l));
+  const catsOk = Object.keys(porCat).filter(k => porCat[k].length >= 3 && k !== "general").sort(() => R() - .5);
+  const esp = fechasEspeciales(mes); const items = [];
+  const mk = (fecha, formato, tipo, libs, extra) => items.push(Object.assign({id: uid(), fecha, formato, tipo, libros: libs.map(l => l.codigo), estado: "pendiente", diseno: 0, seed: Math.floor(R() * 1e9), hora: formato === "historia" ? cfg.hHist : cfg.hPost}, extra || {}));
+  const postSeq = ["novedad", "resena", "categoria", "cita", "novedad", "top", "resena", "categoria", "novedad", "cita", "resena", "novedad", "categoria", "resena"];
+  const histSeq = ["novedad", "encuesta", "ultimas", "info", "resena", "cita", "novedad", "encuesta", "ultimas", "novedad", "info", "resena"];
+  let ip = 0, ih = 0, topHecho = false, ic = 0, citaI = Math.floor(R() * CITAS.length);
+  for (let d = 1; d <= nd; d++) { const f = `${mes}-${String(d).padStart(2, "0")}`, wd = new Date(y, m - 1, d).getDay(); const fe = esp.find(e => e.fecha === f);
+    if (fe) { const libs = toma(conRes, 4); if (libs.length) mk(f, "post", "fecha", libs, {fechaEsp: fe}); }
+    else if (cfg.dPost.includes(wd)) { let t = postSeq[ip++ % postSeq.length];
+      if (t === "top" && (topHecho || top.length < 3)) t = "novedad"; if (t === "categoria" && !catsOk.length) t = "resena";
+      if (t === "top") { topHecho = true; mk(f, "carrusel", "top", top); }
+      else if (t === "categoria") { const k = catsOk[ic++ % catsOk.length]; mk(f, "carrusel", "categoria", toma(porCat[k].sort(() => R() - .5), 4), {cat: k}); }
+      else if (t === "cita") { const ci = CITAS[citaI++ % CITAS.length]; const rel = disp.find(l => ci[2].some(k => norm(l.titulo + " " + (l.autor || "")).includes(k))); mk(f, "post", "cita", rel ? [rel] : [], {cita: ci}); }
+      else { const libs = toma(t === "novedad" ? novPool : conRes, 1); if (libs.length) mk(f, "post", t, libs); } }
+    if (cfg.dHist.includes(wd)) { let t = histSeq[ih++ % histSeq.length]; if (t === "ultimas" && !pocas.length) t = "novedad";
+      if (t === "encuesta") { const k = P(catsOk.length ? catsOk : Object.keys(porCat).filter(c => c !== "general")); const libs = (porCat[k] || mezcla).slice().sort(() => R() - .5).slice(0, 2); if (libs.length === 2) mk(f, "historia", "encuesta", libs); }
+      else if (t === "info") mk(f, "historia", "info", []);
+      else if (t === "cita") { const ci = CITAS[citaI++ % CITAS.length]; mk(f, "historia", "cita", [], {cita: ci}); }
+      else { const libs = toma(t === "ultimas" ? pocas : t === "novedad" ? novPool : conRes, 1); if (libs.length) mk(f, "historia", t, libs); } } }
+  items.forEach(it => { it.diseno = Math.floor(R() * disenosDe(it).length); it.caption = captionPro(it); });
+  D.plan.meses = D.plan.meses || {}; D.plan.meses[mes] = {generado: new Date().toISOString(), items}; return items; }
+
+/* ---- render de piezas ---- */
+async function dibujarPieza(cv, it, slide) { await cargarFuentesIG();
+  const W = 1080, H = it.formato === "historia" ? 1920 : 1350; cv.width = W; cv.height = H; const x = cv.getContext("2d"); x.textBaseline = "alphabetic";
+  const libs = it.libros.map(libro).filter(Boolean), ims = await Promise.all(libs.map(cargarTapa)), T = TIPOS[it.tipo];
+  const dis = (disenosDe(it)[it.diseno % disenosDe(it).length] || disenosDe(it)[0])[0];
+  const et = it.tipo === "categoria" ? catNombre(it.cat).toUpperCase() : it.tipo === "fecha" && it.fechaEsp ? it.fechaEsp.titulo.toUpperCase() : T.et;
+  const titulo = it.titulo || "";
+  if (it.formato === "carrusel") return dibCarrusel(x, W, H, it, libs, ims, slide || 0, et);
+  ({editorial: dibEditorial, bordo: dibBordoP, dividido: dibDividido, grilla: dibGrilla, vitrina: dibVitrinaFila, citaCrema: dibCita, citaBordo: dibCita, infoPasos: dibInfo,
+    hVitrina: dibHVitrina, hPapel: dibHPapel, hDestacado: dibHDestacado, hRanking: dibHRanking, hEncuesta: dibHEncuesta, hEncuestaB: dibHEncuesta, hCita: dibCita, hInfo: dibInfo}[dis] || dibEditorial)(x, W, H, it, libs, ims, et, dis); }
+function dibEditorial(x, W, H, it, libs, ims, et) { const l = libs[0]; fondoPapel(x, W, H, "#f6efe3", "#ece1cd"); marcoOro(x, W, H, 36);
+  etiqueta(x, et, W / 2, 96, false); if (l) { tapa(x, l, ims[0], W / 2, 180, 540, 640);
+    x.font = `700 62px ${SERIF}`; let y = parrafo(x, l.titulo, W / 2, 920, W - 220, 70, `700 62px ${SERIF}`, C_.tinta, "center", 2);
+    if (l.autor && !/tapa/i.test(l.autor)) { texto(x, l.autor, W / 2, y + 6, `italic 400 36px ${SERIF}`, C_.gris, "center"); y += 50; }
+    if (precioTxt(l)) texto(x, precioTxt(l), W / 2, y + 40, `700 34px ${SANS}`, C_.bordo, "center"); }
+  pieMarca(x, W, H - 125, false); }
+function dibBordoP(x, W, H, it, libs, ims, et) { const l = libs[0]; fondoBordo(x, W, H); marcoOro(x, W, H, 40);
+  etiqueta(x, et, W / 2, 100, true); if (l) { tapa(x, l, ims[0], W / 2, 185, 540, 640);
+    let y = parrafo(x, l.titulo, W / 2, 920, W - 220, 70, `700 60px ${SERIF}`, "#f6ecd9", "center", 2);
+    if (l.autor && !/tapa/i.test(l.autor)) { texto(x, l.autor, W / 2, y + 6, `italic 400 36px ${SERIF}`, "rgba(246,236,217,.8)", "center"); y += 50; }
+    if (precioTxt(l)) { x.fillStyle = "#f6ecd9"; roundRect(x, W / 2 - 130, y + 10, 260, 64, 32); x.fill(); texto(x, precioTxt(l), W / 2, y + 54, `700 32px ${SANS}`, C_.bordo, "center"); } }
+  pieMarca(x, W, H - 125, true); }
+function dibDividido(x, W, H, it, libs, ims, et) { const l = libs[0]; x.fillStyle = C_.crema; x.fillRect(0, 0, W, H); x.fillStyle = C_.bordo; x.fillRect(0, 0, W * .46, H);
+  if (l) tapa(x, l, ims[0], W * .46, 260, 520, 700, true, -.03);
+  const tx = W * .5 + 290 > W ? W - 60 : W * .74; texto(x, et, W * .73, 230, `700 24px ${SANS}`, C_.bordo, "center", 4);
+  x.fillStyle = C_.oro; x.fillRect(W * .73 - 40, 258, 80, 3);
+  if (l) { let y = parrafo(x, l.titulo, W * .73, 1060, 440, 62, `700 52px ${SERIF}`, C_.tinta, "center", 3);
+    if (l.autor && !/tapa/i.test(l.autor)) { texto(x, l.autor, W * .73, y + 4, `italic 400 32px ${SERIF}`, C_.gris, "center"); y += 46; }
+    if (precioTxt(l)) texto(x, precioTxt(l), W * .73, y + 36, `700 32px ${SANS}`, C_.bordo, "center"); }
+  logoCirculo(x, W * .23, H - 110, 40); texto(x, "ALQUIMIA LIBROS", W * .23, H - 40, `700 20px ${SANS}`, "rgba(246,236,217,.85)", "center", 4); }
+function dibGrilla(x, W, H, it, libs, ims, et) { fondoPapel(x, W, H, "#f6efe3", "#ece1cd"); marcoOro(x, W, H, 36);
+  etiqueta(x, et, W / 2, 90, false); const tt = it.tipo === "fecha" && it.fechaEsp ? "Libros para regalar" : it.tipo === "top" ? "Los más vendidos" : catNombre(it.cat || "");
+  texto(x, tt, W / 2, 230, `700 64px ${SERIF}`, C_.tinta, "center");
+  const n = Math.min(4, libs.length), cols = n <= 2 ? n : 2, rows = Math.ceil(n / cols), cw = 380, ch = 400;
+  for (let i = 0; i < n; i++) { const c = i % cols, r = Math.floor(i / cols); const cx = W / 2 + (c - (cols - 1) / 2) * 440; tapa(x, libs[i], ims[i], cx, 300 + r * 450, cw * .78, ch); }
+  pieMarca(x, W, H - 130, false); }
+function dibVitrinaFila(x, W, H, it, libs, ims, et) { fondoBordo(x, W, H); etiqueta(x, et, W / 2, 110, true);
+  const tt = it.tipo === "fecha" && it.fechaEsp ? "Libros para regalar" : it.tipo === "top" ? "Los más vendidos" : catNombre(it.cat || "");
+  texto(x, tt, W / 2, 260, `700 66px ${SERIF}`, "#f6ecd9", "center"); x.fillStyle = "rgba(201,164,106,.8)"; x.fillRect(W / 2 - 50, 300, 100, 3);
+  const n = Math.min(4, libs.length), gap = 230, gi = [-.05, .03, -.02, .05];
+  for (let i = 0; i < n; i++) tapa(x, libs[i], ims[i], W / 2 + (i - (n - 1) / 2) * gap, 420, 300, 470, true, gi[i]);
+  x.fillStyle = "rgba(0,0,0,.18)"; x.fillRect(80, 905, W - 160, 10);
+  libs.slice(0, n).forEach((l, i) => texto(x, l.titulo, W / 2, 1000 + i * 44, `600 30px ${SANS}`, "rgba(246,236,217,.9)", "center"));
+  pieMarca(x, W, H - 120, true); }
+function dibCita(x, W, H, it, libs, ims, et, dis) { const oscuro = dis !== "citaCrema", st = it.formato === "historia"; const ci = it.cita || CITAS[0];
+  if (oscuro) fondoBordo(x, W, H); else fondoPapel(x, W, H, "#f6efe3", "#ece1cd"); marcoOro(x, W, H, 40);
+  const col = oscuro ? "#f6ecd9" : C_.tinta; etiqueta(x, "PARA PENSAR", W / 2, st ? 230 : 110, oscuro);
+  texto(x, "“", W / 2, st ? 620 : 470, `700 260px ${SERIF}`, oscuro ? "rgba(201,164,106,.85)" : C_.bordo, "center");
+  let y = parrafo(x, ci[0], W / 2, st ? 760 : 610, W - 240, st ? 92 : 84, `italic 600 ${st ? 70 : 64}px ${SERIF}`, col, "center", 6);
+  x.fillStyle = C_.oro; x.fillRect(W / 2 - 40, y + 10, 80, 3); texto(x, ci[1].toUpperCase(), W / 2, y + 80, `700 28px ${SANS}`, oscuro ? "rgba(246,236,217,.85)" : C_.gris, "center", 5);
+  const l = libs[0]; if (l) { if (st) { tapa(x, l, ims[0], W / 2, y + 150, 260, 380); texto(x, "Disponible en Alquimia", W / 2, y + 590, `600 30px ${SANS}`, col, "center"); }
+    else texto(x, `En la librería: ${l.titulo}`, W / 2, y + 140, `600 30px ${SANS}`, col, "center"); }
+  pieMarca(x, W, H - (st ? 300 : 130), oscuro); }
+function dibInfo(x, W, H, it, libs, ims, et, dis) { const st = it.formato === "historia"; fondoPapel(x, W, H, "#f6efe3", "#ece1cd"); marcoOro(x, W, H, 40);
+  etiqueta(x, "CÓMO COMPRAR", W / 2, st ? 240 : 110, false); texto(x, "Pedir es simple", W / 2, st ? 420 : 280, `700 ${st ? 84 : 70}px ${SERIF}`, C_.tinta, "center");
+  const pasos = [["Elegí", "Mirá el catálogo con precios en el link del perfil."], ["Pedí", "Mandanos tu pedido por WhatsApp" + (D.insta.whatsapp ? " al " + D.insta.whatsapp : "") + "."], ["Retirá", "Coordinamos el pago (efectivo o Mercado Pago) y lo retirás en el local."]];
+  pasos.forEach(([t, d], i) => { const y = (st ? 580 : 400) + i * (st ? 300 : 250); x.strokeStyle = C_.bordo; x.lineWidth = 3; x.beginPath(); x.arc(190, y + 30, 56, 0, 7); x.stroke();
+    texto(x, String(i + 1), 190, y + 54, `700 64px ${SERIF}`, C_.bordo, "center"); texto(x, t, 290, y + 20, `700 50px ${SERIF}`, C_.tinta, "left");
+    parrafo(x, d, 290, y + 76, W - 400, 42, `400 32px ${SANS}`, C_.gris, "left", 3); });
+  pieMarca(x, W, H - (st ? 300 : 130), false); }
+function dibHVitrina(x, W, H, it, libs, ims, et) { const l = libs[0]; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2b1414"); g.addColorStop(.55, "#5e1616"); g.addColorStop(1, "#2b1010"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "rgba(201,164,106,.12)"; x.beginPath(); x.arc(W / 2, 860, 470, 0, 7); x.fill();
+  logoCirculo(x, W / 2, 290, 52); etiqueta(x, et, W / 2, 380, true);
+  if (l) { tapa(x, l, ims[0], W / 2, 480, 600, 700);
+    let y = parrafo(x, l.titulo, W / 2, 1300, W - 200, 78, `700 66px ${SERIF}`, "#f6ecd9", "center", 2);
+    if (l.autor && !/tapa/i.test(l.autor)) { texto(x, l.autor, W / 2, y + 6, `italic 400 40px ${SERIF}`, "rgba(246,236,217,.8)", "center"); y += 56; }
+    if (precioTxt(l)) texto(x, precioTxt(l), W / 2, y + 50, `700 40px ${SANS}`, C_.oro, "center"); }
+  texto(x, "Respondé esta historia para reservarlo", W / 2, H - 250, `600 30px ${SANS}`, "rgba(246,236,217,.8)", "center"); }
+function dibHPapel(x, W, H, it, libs, ims, et) { const l = libs[0]; fondoPapel(x, W, H, "#f6efe3", "#e9dcc4");
+  texto(x, et, 110, 330, `700 28px ${SANS}`, C_.bordo, "left", 6); x.fillStyle = C_.bordo; x.fillRect(110, 356, 90, 4);
+  if (l) { let y = parrafo(x, l.titulo, 110, 470, W - 220, 100, `700 92px ${SERIF}`, C_.tinta, "left", 3);
+    if (l.autor && !/tapa/i.test(l.autor)) { texto(x, l.autor, 110, y + 10, `italic 400 44px ${SERIF}`, C_.gris, "left"); y += 60; }
+    tapa(x, l, ims[0], W / 2, Math.max(y + 60, 720), 560, 640, true, .02);
+    if (precioTxt(l)) { x.fillStyle = C_.bordo; roundRect(x, W - 370, H - 400, 260, 74, 37); x.fill(); texto(x, precioTxt(l), W - 240, H - 350, `700 36px ${SANS}`, "#f6ecd9", "center"); } }
+  logoCirculo(x, 160, H - 363, 44); texto(x, "Alquimia Libros", 220, H - 353, `700 30px ${SERIF}`, C_.tinta, "left"); }
+function dibHDestacado(x, W, H, it, libs, ims, et) { const l = libs[0]; fondoPapel(x, W, H, "#efe4d0", "#e3d4b9");
+  x.fillStyle = C_.bordo; x.fillRect(0, 0, W, 620); logoCirculo(x, W / 2, 300, 56); texto(x, et, W / 2, 470, `700 34px ${SANS}`, "#f6ecd9", "center", 7);
+  if (l) { tapa(x, l, ims[0], W / 2, 520, 540, 660, true);
+    x.save(); x.translate(W / 2 + 230, 560); x.rotate(.3); x.fillStyle = C_.oro; x.fillRect(-150, -26, 300, 52); texto(x, it.tipo === "ultimas" ? "ÚLTIMOS" : "ELEGIDO", 0, 11, `700 26px ${SANS}`, "#2b2220", "center", 4); x.restore();
+    let y = parrafo(x, l.titulo, W / 2, 1300, W - 200, 76, `700 64px ${SERIF}`, C_.tinta, "center", 2);
+    if (l.autor && !/tapa/i.test(l.autor)) { texto(x, l.autor, W / 2, y + 6, `italic 400 38px ${SERIF}`, C_.gris, "center"); y += 52; }
+    if (precioTxt(l)) texto(x, precioTxt(l), W / 2, y + 50, `700 40px ${SANS}`, C_.bordo, "center"); }
+  texto(x, "Reservalo por mensaje", W / 2, H - 250, `600 30px ${SANS}`, C_.gris, "center"); }
+function dibHRanking(x, W, H, it, libs, ims, et) { fondoBordo(x, W, H); logoCirculo(x, W / 2, 290, 50); etiqueta(x, et, W / 2, 380, true);
+  texto(x, it.tipo === "top" ? "Los más vendidos" : catNombre(it.cat || ""), W / 2, 540, `700 76px ${SERIF}`, "#f6ecd9", "center");
+  libs.slice(0, 5).forEach((l, i) => { const y = 640 + i * 210; x.fillStyle = "rgba(246,236,217,.08)"; roundRect(x, 90, y, W - 180, 180, 22); x.fill();
+    texto(x, String(i + 1), 160, y + 120, `700 84px ${SERIF}`, C_.oro, "center"); tapa(x, l, ims[i], 300, y + 16, 110, 148, false);
+    x.font = `700 36px ${SERIF}`; const ln = lineas(x, l.titulo, 560, 2); ln.forEach((s, k) => texto(x, s, 390, y + 70 + k * 42, `700 36px ${SERIF}`, "#f6ecd9", "left"));
+    if (l.autor && !/tapa/i.test(l.autor)) texto(x, l.autor, 390, y + 70 + ln.length * 42, `400 26px ${SANS}`, "rgba(246,236,217,.7)", "left"); });
+  texto(x, "Catálogo completo en el link del perfil", W / 2, H - 290, `600 30px ${SANS}`, "rgba(246,236,217,.8)", "center"); }
+function dibHEncuesta(x, W, H, it, libs, ims, et, dis) { const os = dis === "hEncuestaB"; if (os) fondoBordo(x, W, H); else fondoPapel(x, W, H, "#f6efe3", "#e9dcc4"); logoCirculo(x, W / 2, 290, 50); const ct = os ? "#f6ecd9" : C_.tinta;
+  texto(x, "¿Cuál te llevás?", W / 2, 480, `700 92px ${SERIF}`, ct, "center"); texto(x, "Votá en la encuesta", W / 2, 550, `600 32px ${SANS}`, os ? "rgba(246,236,217,.8)" : C_.gris, "center");
+  [0, 1].forEach(i => { const l = libs[i]; if (!l) return; const cx = W / 2 + (i ? 1 : -1) * 250; tapa(x, l, ims[i], cx, 640, 400, 560, true, i ? .03 : -.03);
+    x.font = `700 34px ${SERIF}`; lineas(x, l.titulo, 400, 2).forEach((s, k) => texto(x, s, cx, 1290 + k * 42, `700 34px ${SERIF}`, ct, "center")); });
+  texto(x, "o", W / 2, 960, `italic 400 64px ${SERIF}`, os ? C_.oro : C_.bordo, "center"); }
+function dibCarrusel(x, W, H, it, libs, ims, s, et) { const n = libs.length;
+  if (s === 0) { fondoBordo(x, W, H); marcoOro(x, W, H, 40); logoCirculo(x, W / 2, 230, 64); etiqueta(x, et, W / 2, 340, true);
+    const tt = it.tipo === "top" ? `Los más vendidos de ${mesNombre(it.fecha.slice(0, 7))}` : it.tipo === "fecha" && it.fechaEsp ? `Libros para ${it.fechaEsp.titulo}` : `Selección: ${catNombre(it.cat || "")}`;
+    const y = parrafo(x, it.titulo || tt, W / 2, 560, W - 220, 100, `700 88px ${SERIF}`, "#f6ecd9", "center", 3);
+    libs.slice(0, 3).forEach((l, i) => tapa(x, l, ims[i], W / 2 + (i - 1) * 200, y + 40, 220, 330, true, [-.08, 0, .08][i]));
+    texto(x, "Deslizá para ver cada uno  →", W / 2, H - 110, `600 30px ${SANS}`, "rgba(246,236,217,.85)", "center"); return; }
+  if (s === n + 1) { fondoPapel(x, W, H, "#f6efe3", "#ece1cd"); marcoOro(x, W, H, 40); logoCirculo(x, W / 2, 330, 90);
+    texto(x, "¿Cuál te llevás?", W / 2, 560, `700 86px ${SERIF}`, C_.tinta, "center"); x.fillStyle = C_.oro; x.fillRect(W / 2 - 50, 610, 100, 3);
+    [D.insta.whatsapp ? "Pedidos por WhatsApp " + D.insta.whatsapp : "Pedidos por mensaje directo", "Catálogo completo en el link del perfil", "Retiro en el local · Efectivo o Mercado Pago"].forEach((t, i) => texto(x, t, W / 2, 720 + i * 66, `600 34px ${SANS}`, C_.gris, "center"));
+    const u = (D.insta.usuario || "").trim(); if (u) texto(x, u.startsWith("@") ? u : "@" + u, W / 2, 1080, `700 40px ${SERIF}`, C_.bordo, "center"); return; }
+  const l = libs[s - 1], im = ims[s - 1]; fondoPapel(x, W, H, "#f6efe3", "#ece1cd");
+  if (it.tipo === "top") texto(x, String(s), 120, 230, `700 170px ${SERIF}`, "rgba(143,36,36,.9)", "left");
+  texto(x, et, W - 90, 120, `700 22px ${SANS}`, C_.gris, "right", 4);
+  tapa(x, l, im, W / 2, 180, 560, 720);
+  let y = parrafo(x, l.titulo, W / 2, 1020, W - 200, 66, `700 58px ${SERIF}`, C_.tinta, "center", 2);
+  if (l.autor && !/tapa/i.test(l.autor)) { texto(x, l.autor, W / 2, y + 4, `italic 400 34px ${SERIF}`, C_.gris, "center"); y += 48; }
+  if (precioTxt(l)) texto(x, precioTxt(l), W / 2, y + 40, `700 34px ${SANS}`, C_.bordo, "center");
+  texto(x, `${s} / ${n}`, W / 2, H - 50, `600 24px ${SANS}`, C_.gris, "center"); }
+
+/* ---- pantalla ---- */
+let PL = {mes: "", sel: null, slide: 0, vista: "mes"};
+function plan() { const cfg = planCfg(); const hoyM = hoy().slice(0, 7); if (!PL.mes) PL.mes = hoyM;
+  const meses = [0, 1, 2].map(i => mesMas(hoyM, i)); const M = (D.plan.meses || {})[PL.mes]; const items = M ? M.items : [];
+  const cnt = k => items.filter(i => i.formato === k).length, pub = items.filter(i => i.estado === "publicado").length;
+  const [y, m] = PL.mes.split("-").map(Number), nd = new Date(y, m, 0).getDate(), off = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+  const celdas = []; for (let i = 0; i < off; i++) celdas.push(`<div class="plC vac"></div>`);
+  for (let d = 1; d <= nd; d++) { const f = `${PL.mes}-${String(d).padStart(2, "0")}`, del = items.filter(i => i.fecha === f);
+    celdas.push(`<div class="plC${f === hoy() ? " hoy" : ""}"><div class="plD">${d}</div>${del.map(i => `<button class="plI ${i.formato}${i.estado === "publicado" ? " ok" : ""}${PL.sel === i.id ? " sel" : ""}" onclick="plSel('${i.id}')"><b><em>${i.formato === "historia" ? "Historia" : i.formato === "carrusel" ? "Carrusel" : "Post"}</em><u>${i.formato === "historia" ? "H" : i.formato === "carrusel" ? "C" : "P"}</u></b><span>${esc(TIPOS[i.tipo].n)}</span></button>`).join("")}</div>`); }
+  const sel = items.find(i => i.id === PL.sel);
+  return `<h2>Calendario de publicaciones</h2><p class="sub">Un plan mensual de posts, carruseles e historias con los libros de Alquimia: diseños listos, textos sobrios y hashtags. Lo generás, lo revisás y lo publicás (o lo programás en Meta Business Suite).</p>
+  <div class="card plTop"><label>Mes<select onchange="PL.mes=this.value;PL.sel=null;render()">${meses.map(mm => `<option value="${mm}" ${mm === PL.mes ? "selected" : ""}>${mesNom(mm)}</option>`).join("")}</select></label>
+   <button class="b" onclick="plGenerar()">${M ? "Volver a generar el mes" : "Generar calendario del mes"}</button>
+   <button class="b b2" onclick="plConfig()">Configurar días y horarios</button>
+   ${M ? `<span class="muted plRes">${cnt("post")} posts · ${cnt("carrusel")} carruseles · ${cnt("historia")} historias · ${pub} publicadas</span>` : ""}</div>
+  ${M ? `<div class="plWrap"><div class="card plCal"><div class="plSem">${["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map(d => `<div>${d}</div>`).join("")}</div><div class="plGrid">${celdas.join("")}</div>
+    <div class="plLeg"><span class="post">Post</span><span class="carrusel">Carrusel</span><span class="historia">Historia</span><span class="okL">Publicada</span></div></div>
+   <div class="card plDet" id="plDet">${sel ? plDetalle(sel) : `<p class="muted">Tocá una publicación del calendario para ver el diseño, cambiarlo y descargarlo.</p><h3>Cómo está armado el plan</h3>
+    <ul class="plCrit"><li><b>Constancia:</b> ${cfg.dPost.length} publicaciones por semana (${cfg.dPost.map(d => DIAS_N[d]).join(", ")}, ${cfg.hPost} h) e historias ${cfg.dHist.map(d => DIAS_N[d]).join(", ")} (${cfg.hHist} h).</li>
+    <li><b>Mezcla de contenidos:</b> novedades y recomendaciones (producto), carruseles de más vendidos y selecciones por categoría (prueba social y descubrimiento), frases literarias (valor), encuestas (comunidad) y cómo comprar (información).</li>
+    <li><b>Criterios:</b> solo libros con stock, sin repetir títulos en el mes, prioridad a lo que entró recién, reseñas en las recomendaciones y fechas especiales del calendario argentino.</li>
+    <li><b>Formatos:</b> post 4:5 (1080×1350), carrusel deslizable y historia 9:16 (1080×1920) con márgenes seguros para los stickers.</li></ul>`}</div></div>`
+   : `<div class="card"><p>Todavía no hay plan para ${mesNom(PL.mes).toLowerCase()}. Tocá <b>Generar calendario del mes</b> y la app arma todas las publicaciones con tus libros disponibles.</p></div>`}`; }
+plan.after = () => { const it = plItem(); if (it) plDibujar(); };
+function plItem() { const M = (D.plan.meses || {})[PL.mes]; return M && M.items.find(i => i.id === PL.sel); }
+function plSel(id) { PL.sel = PL.sel === id ? null : id; PL.slide = 0; render(); if (PL.sel && window.innerWidth < 900) setTimeout(() => { const d = $("#plDet"); if (d) d.scrollIntoView({behavior: "smooth"}); }, 60); }
+function plDetalle(it) { const ds = disenosDe(it), n = slidesDe(it);
+  const libsSel = TIPOS[it.tipo].modo === "multi" || it.formato === "carrusel" ? it.libros.map(libro).filter(Boolean) : null;
+  return `<div class="plDetCab"><div><div class="muted" style="font-size:13px">${esc(fechaEsp(it.fecha))} · ${esc(it.hora || "")} h</div><h3 style="margin:2px 0">${esc(TIPOS[it.tipo].n)} <span class="tag ${it.formato === "historia" ? "a" : "v"}">${it.formato === "historia" ? "Historia" : it.formato === "carrusel" ? "Carrusel · " + n + " imágenes" : "Post"}</span></h3></div>
+   <button class="b b2" onclick="PL.sel=null;render()">Cerrar</button></div>
+   <div class="plPrev"><canvas id="plCanvas"></canvas>${n > 1 ? `<div class="plSl"><button class="b b2" onclick="plSlide(-1)">‹</button><span id="plSlN">${PL.slide + 1} / ${n}</span><button class="b b2" onclick="plSlide(1)">›</button></div>` : ""}</div>
+   <div class="f" style="margin-top:12px">
+    <label class="wide">Diseño<select onchange="plCambio('diseno',+this.value)">${ds.map(([k, t], i) => `<option value="${i}" ${it.diseno % ds.length === i ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+    <label>Fecha<input type="date" value="${it.fecha}" onchange="plCambio('fecha',this.value)"></label><label>Hora<input type="time" value="${esc(it.hora || "")}" onchange="plCambio('hora',this.value)"></label>
+    ${TIPOS[it.tipo].modo === "libro" ? `<label class="wide">Libro<select onchange="plCambio('libros',[this.value])">${D.libros.filter(enStock).sort((a, b) => cmpTxt(a.titulo, b.titulo)).map(l => `<option value="${esc(l.codigo)}" ${it.libros[0] === l.codigo ? "selected" : ""}>${esc(l.titulo)}</option>`).join("")}</select></label>` : ""}
+    ${libsSel ? `<div class="wide"><span class="muted" style="font-size:13px">Libros (${libsSel.length})</span><div class="plLibs">${libsSel.map((l, i) => `<span>${esc(l.titulo)}<button title="Quitar" onclick="plQuitar(${i})">×</button></span>`).join("")}
+      <select onchange="if(this.value)plAgregar(this.value)"><option value="">+ Agregar libro</option>${D.libros.filter(enStock).sort((a, b) => cmpTxt(a.titulo, b.titulo)).map(l => `<option value="${esc(l.codigo)}">${esc(l.titulo)}</option>`).join("")}</select></div></div>` : ""}
+    ${it.tipo === "cita" ? `<label class="wide">Frase<select onchange="plCambio('cita',CITAS[+this.value])">${CITAS.map((c, i) => `<option value="${i}" ${it.cita && it.cita[0] === c[0] ? "selected" : ""}>${esc(c[1] + ": " + c[0])}</option>`).join("")}</select></label>` : ""}
+   </div>
+   <label style="display:block;margin-top:10px">Texto de la publicación<textarea id="plCap" rows="9" style="width:100%" onchange="plCambio('caption',this.value,true)">${esc(it.caption || "")}</textarea></label>
+   <div class="tools" style="margin-top:10px"><button class="b b2" onclick="plOtraVersion()">Otra versión del texto</button><button class="b b2" onclick="plCopiar()">Copiar texto</button>
+    <button class="b" onclick="plDescargar()">${n > 1 ? "Descargar las " + n + " imágenes" : "Descargar imagen"}</button><button class="b" onclick="plCompartir()">Compartir</button>
+    <button class="b ${it.estado === "publicado" ? "b2" : ""}" onclick="plCambio('estado','${it.estado === "publicado" ? "pendiente" : "publicado"}')">${it.estado === "publicado" ? "Marcar como pendiente" : "Marcar como publicada"}</button>
+    <button class="b b2" onclick="plBorrar()">Eliminar</button></div>
+   <p class="info">Para programarla: en <a href="https://business.facebook.com/latest/composer" target="_blank">Meta Business Suite</a> creá la publicación o historia, subí ${n > 1 ? "las imágenes en orden" : "la imagen"}, pegá el texto y elegí <b>Programar</b> con la fecha y hora indicadas.</p>`; }
+async function plDibujar() { const it = plItem(), cv = $("#plCanvas"); if (!it || !cv) return; await dibujarPieza(cv, it, PL.slide); const s = $("#plSlN"); if (s) s.textContent = `${PL.slide + 1} / ${slidesDe(it)}`; }
+function plSlide(d) { const it = plItem(); if (!it) return; const n = slidesDe(it); PL.slide = (PL.slide + d + n) % n; plDibujar(); }
+function plCambio(k, v, sinRender) { const it = plItem(); if (!it) return; it[k] = v; if (k === "libros" || k === "cita") { it.caption = captionPro(it); PL.slide = 0; }
+  if (k === "fecha") { const M = D.plan.meses[PL.mes]; if (v.slice(0, 7) !== PL.mes) { M.items = M.items.filter(i => i !== it); const N = (D.plan.meses[v.slice(0, 7)] = D.plan.meses[v.slice(0, 7)] || {items: []}); N.items.push(it); PL.mes = v.slice(0, 7); } }
+  persist(k === "estado" ? (v === "publicado" ? "Marcada como publicada" : "Marcada como pendiente") : null); if (!sinRender) render(); }
+function plQuitar(i) { const it = plItem(); if (!it || it.libros.length <= 1) return toast("Tiene que quedar al menos un libro"); it.libros.splice(i, 1); plCambio("libros", it.libros); }
+function plAgregar(c) { const it = plItem(); if (!it) return; if (it.libros.includes(c)) return; if (it.libros.length >= (it.formato === "carrusel" ? 8 : 4)) return toast("Máximo de libros alcanzado"); it.libros.push(c); plCambio("libros", it.libros); }
+function plOtraVersion() { const it = plItem(); if (!it) return; it.seed = (it.seed || 1) + 7919; it.caption = captionPro(it); persist(); render(); }
+function plCopiar() { const t = $("#plCap").value; try { navigator.clipboard.writeText(t); toast("Texto copiado"); } catch (e) { toast("No se pudo copiar"); } }
+async function plBlobs(it) { const n = slidesDe(it), out = []; const cv = document.createElement("canvas");
+  for (let s = 0; s < n; s++) { await dibujarPieza(cv, it, s); out.push(await new Promise(ok => cv.toBlob(ok, "image/jpeg", .93))); } return out; }
+function plNombre(it, s, n) { const l = libro(it.libros[0]); return `Alquimia ${it.fecha} ${TIPOS[it.tipo].n}${l && TIPOS[it.tipo].modo === "libro" ? " " + l.titulo : ""}${n > 1 ? " " + (s + 1) : ""}.jpg`.replace(/[^\w áéíóúñÁÉÍÓÚÑ.-]/g, ""); }
+async function plDescargar() { const it = plItem(); if (!it) return; toast("Preparando…"); try { const bs = await plBlobs(it);
+  bs.forEach((b, s) => setTimeout(() => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = plNombre(it, s, bs.length); a.click(); }, s * 400));
+  plCopiar(); } catch (e) { console.warn(e); toast("No se pudo generar la imagen"); } }
+async function plCompartir() { const it = plItem(); if (!it) return; const t = $("#plCap").value; try { navigator.clipboard.writeText(t); } catch (e) {}
+  try { const bs = await plBlobs(it), files = bs.map((b, s) => new File([b], plNombre(it, s, bs.length), {type: "image/jpeg"}));
+    if (navigator.canShare && navigator.canShare({files})) { await navigator.share({files, text: t}); toast("El texto ya está copiado: pegalo en la descripción"); }
+    else plDescargar(); } catch (e) { if (e.name !== "AbortError") plDescargar(); } }
+function plBorrar() { const it = plItem(); if (!it || !confirm("¿Eliminar esta publicación del calendario?")) return; const M = D.plan.meses[PL.mes]; M.items = M.items.filter(i => i !== it); PL.sel = null; persist("Eliminada"); render(); }
+function plGenerar() { const M = (D.plan.meses || {})[PL.mes]; if (M && !confirm("Se reemplaza el calendario de este mes por uno nuevo (las ya marcadas como publicadas se conservan). ¿Seguir?")) return;
+  const viejas = M ? M.items.filter(i => i.estado === "publicado") : []; const items = generarPlan(PL.mes);
+  D.plan.meses[PL.mes].items = viejas.concat(items.filter(i => !viejas.some(v => v.fecha === i.fecha && v.formato === i.formato))).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  PL.sel = null; persist(`Calendario generado: ${D.plan.meses[PL.mes].items.length} publicaciones`); render(); }
+function plConfig() { const c = planCfg(); const chk = (arr, id) => [1, 2, 3, 4, 5, 6, 0].map(d => `<label class="plChk"><input type="checkbox" data-g="${id}" value="${d}" ${arr.includes(d) ? "checked" : ""}> ${DIAS_N[d]}</label>`).join("");
+  modal(`<h3 style="margin-top:0">Días y horarios</h3><p class="sub">Recomendado: 3 o 4 publicaciones por semana y historias casi todos los días. Lo importante es la constancia.</p>
+   <b>Publicaciones (feed)</b><div class="plChks">${chk(c.dPost, "p")}</div><label>Hora sugerida<input id="plHP" type="time" value="${c.hPost}"></label>
+   <b style="display:block;margin-top:14px">Historias</b><div class="plChks">${chk(c.dHist, "h")}</div><label>Hora sugerida<input id="plHH" type="time" value="${c.hHist}"></label>
+   <label style="display:block;margin-top:14px">Hashtags locales (opcional)<input id="plTags" value="${esc(D.insta.hashtags || "")}" placeholder="#TuCiudad #LibreríaTuCiudad"></label>
+   <p class="info">Horarios con más actividad en Argentina: mediodía (12 a 14 h) y noche (19 a 22 h). Los fines de semana, a la mañana.</p>
+   <div class="tools"><button class="b" onclick="plGuardarCfg()">Guardar</button><button class="b b2" onclick="closeModal()">Cancelar</button></div>`); }
+function plGuardarCfg() { const c = planCfg(), g = k => [...document.querySelectorAll(`.plChks input[data-g="${k}"]:checked`)].map(i => +i.value);
+  c.dPost = g("p"); c.dHist = g("h"); c.hPost = val("plHP") || "19:30"; c.hHist = val("plHH") || "12:30"; D.insta.hashtags = val("plTags").trim(); persist("Configuración guardada. Volvé a generar el mes para aplicarla."); closeModal(); render(); }
+function planHoy() { const M = ((D.plan || {}).meses || {})[hoy().slice(0, 7)]; return M ? M.items.filter(i => i.fecha === hoy() && i.estado !== "publicado") : []; }
+
 /* ---------- GRÁFICOS ---------- */
 let gRango = 6, gMes = "";
 const MESC = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
