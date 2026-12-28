@@ -147,7 +147,7 @@ tfoot td{font-weight:700;background:var(--crema);border-top:2px solid var(--line
  #main table.cardy td:first-child::before{display:none}
  #main table.cardy td input,#main table.cardy td select{max-width:55%}
  .tools{flex-wrap:wrap}.tools .b{flex:1 1 auto}
- .catGo a.b{background:var(--bordo)!important;color:#fff!important;text-align:center;display:block;text-decoration:none}
+ .catGo a.b{background:var(--bordo)!important;color:#fff!important;text-align:center;display:block;text-decoration:none;border-radius:8px;padding:10px 16px}
  #main[data-tab=libros] table.cardy td[data-l="Código"],#main[data-tab=libros] table.cardy td[data-l="Cód. de barras"],#main[data-tab=libros] table.cardy td[data-l="Margen"],#main[data-tab=libros] table.cardy td[data-l="Costo"],#main[data-tab=libros] table.cardy td[data-l="Vendidos"]{display:none}
  header{padding-right:58px!important}
  #alquiBtn{top:8px!important;bottom:auto!important;right:8px!important;width:42px!important;height:42px!important;padding:1px!important;box-shadow:0 2px 8px rgba(0,0,0,.3)!important;z-index:41!important}
@@ -189,6 +189,41 @@ header>img:hover{animation:logoGiraYa 1s ease-in-out}
 @keyframes jrLentes{0%,100%{transform:translateY(0)}25%,45%{transform:translateY(-7px)}60%{transform:translateY(2px)}}
 #alquiBtn.act-giro>svg{animation:jrGiro 1s ease-in-out}
 @keyframes jrGiro{from{transform:perspective(200px) rotateY(0)}to{transform:perspective(200px) rotateY(360deg)}}
+/* ===== Tema cálido (por defecto) ===== */
+:root{--crema2:#efe2c9;--crema:#e8d8bb;--linea:#dbc6a2}
+body{background:#ede0c6}
+nav{background:#f5ead6;border-right-color:#dbc6a2}
+.card{background:#fbf3e4;border-color:#e0cda9}
+.caja.c4{background:#f6ecdb}
+input,select,textarea{background:#fffaf0;border-color:#d4bf99}
+th{background:#e8d8bb}td{background:#fbf3e4}
+#tabbar{background:#f5ead6}#masHoja{background:#fbf3e4}.masGrid button{background:#f5ead6}
+#alquiTip,#alquiPanel{background:#fffaf0!important}#alquiChat{background:#f3e8d4!important}
+.modal .box{background:#fbf3e4}
+/* ===== Modo oscuro ===== */
+body.oscuro{--crema2:#1b1614;--crema:#2b221e;--linea:#3b302a;--tinta:#efe6da;--gris:#a89a8c;
+--verdeF:#1d3326;--verde:#7fd19a;--amarF:#3a2f1a;--amar:#e8c46a;--azulF:#1c2a3a;--azul:#93bde8;--rojoF:#3a1d1b;--rojo:#f08a80;background:#171311;color:#efe6da}
+body.oscuro header{background:#4a1414;color:#f5eddd}body.oscuro header a{color:#f5eddd}
+body.oscuro nav{background:#1f1916;border-right-color:#33291f}body.oscuro nav button{color:#e7dccf}body.oscuro nav button:hover{background:#2b221e}body.oscuro nav button.on{background:#8f2424;color:#fff}
+body.oscuro .card,body.oscuro .modal .box{background:#231c19;border-color:#352b25;color:#efe6da}
+body.oscuro .caja{border-color:#3b302a}body.oscuro .c4{background:#2b231f}body.oscuro .c4 .t,body.oscuro .c4 .v{color:#efe6da}
+body.oscuro h2{color:#e8a08f}body.oscuro h3{color:#efe6da}
+body.oscuro input,body.oscuro select,body.oscuro textarea{background:#2b231f;border-color:#4a3c33;color:#efe6da}
+body.oscuro table{background:#231c19}body.oscuro th{background:#2b231f;color:#cbbdae}body.oscuro td{background:#231c19;border-color:#33291f}
+body.oscuro .b2{background:#2b231f;color:#f0b4a8;border-color:#8f2424}
+body.oscuro .verCat{background:#2b231f;color:#f0d2c8}
+body.oscuro a{color:#f0b4a8}
+body.oscuro #alquiTip,body.oscuro #alquiPanel{background:#231c19!important;color:#efe6da!important}body.oscuro #alquiChat{background:#1b1614!important}
+body.oscuro #alquiChat div[style*="background:#fff"]{background:#2b231f!important;border-color:#3b302a!important;color:#efe6da}
+body.oscuro .mini{background:#2b231f;color:#f0b4a8;border-color:#4a3c33}
+body.oscuro #tabbar{background:#1f1916;border-top-color:#33291f}body.oscuro #tabbar button{color:#a89a8c}body.oscuro #tabbar button.on{background:#2b221e;color:#f0b4a8}
+body.oscuro #masHoja{background:#231c19}body.oscuro .masGrid button{background:#2b231f;border-color:#3b302a;color:#efe6da}
+body.oscuro .tag.g{background:#2b231f;color:#bbb}
+body.oscuro .chG i{border-top-color:#33291f}body.oscuro .chG i:first-child{border-top-color:#4a3c33}
+body.oscuro .seg button{background:#2b231f;color:#efe6da}body.oscuro .seg button.on{background:#8f2424}
+body.oscuro .toast{background:#efe6da;color:#1b1614}
+.temaOpc{display:flex;gap:10px;flex-wrap:wrap}.temaOpc button{flex:1 1 150px;border:2px solid var(--linea);border-radius:12px;padding:12px;background:var(--crema2);color:var(--tinta);font:600 14px inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.temaOpc button.on{border-color:var(--bordo);box-shadow:0 0 0 2px rgba(143,36,36,.15)}.temaOpc .mu{width:70px;height:42px;border-radius:8px;border:1px solid rgba(0,0,0,.15)}
 .viejoCat{margin-top:30px}.viejoCat>summary{cursor:pointer;color:var(--gris);font-size:14px;padding:10px 0}
 .catLink{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;border:2px solid var(--bordo)}
 .verCat{margin-left:auto;margin-right:10px;background:#fff;color:var(--bordo);border-radius:20px;padding:7px 14px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.15)}.verCat:hover{filter:brightness(.95)}
@@ -238,7 +273,7 @@ input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "202612280031";
+const APP_VERSION = "202612280037";
 const FBCONF = {"apiKey":"AIzaSyCXDvxgk9mynVxUuxBOCLEJ9_bocoMs3V8","authDomain":"alquimia-libros.firebaseapp.com","projectId":"alquimia-libros","storageBucket":"alquimia-libros.firebasestorage.app","messagingSenderId":"919307709656","appId":"1:919307709656:web:452866bee8cb5b7185bbad"};
 const SEED = {libros: [], ventas: [], compras: [], gastos: []};
 const CATALOGO = {fecha: "26/12/2026", url: "https://catalogolink.com/alquimia-libros/", items: [{"titulo": "Alas De Sangre Rebecca Yarros", "precio": 20000, "agotado": false, "codigo": null}, {"titulo": "50 Proverbios Estoicos", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "76 Felipe Pigna", "precio": 23000, "agotado": false, "codigo": "F76"}, {"titulo": "Antes Que Se Enfríe El Café Toshikazu Kawaguchi", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "Antología Fernando Pessoa", "precio": 8000, "agotado": false, "codigo": null}, {"titulo": "Buscando A Ashley Danielle Steel", "precio": 12000, "agotado": false, "codigo": null}, {"titulo": "Así Habló Zaratustra Nietzsche", "precio": 12000, "agotado": false, "codigo": "Fasi"}, {"titulo": "Caos Magali Tajes", "precio": 13000, "agotado": false, "codigo": "Fcao"}, {"titulo": "Cómo Hacer Que Te Pasen Cosas Buenas Marián Rojas Estapé", "precio": 18000, "agotado": false, "codigo": "Fhac"}, {"titulo": "Crimen Y Castigo Dostoievsky", "precio": 14000, "agotado": false, "codigo": "Fcri"}, {"titulo": "Cuentos Poe", "precio": 13000, "agotado": false, "codigo": "Fcue"}, {"titulo": "Curioso Caso De Benjamín Button", "precio": 9000, "agotado": false, "codigo": "Fcur"}, {"titulo": "De La Tierra A La Luna Julio Verne", "precio": 10000, "agotado": false, "codigo": "Ftie"}, {"titulo": "El Buen Mal Samanta Schweblin", "precio": 21500, "agotado": false, "codigo": "Fbue"}, {"titulo": "El Camino Del Artista", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "El Eternauta", "precio": 23000, "agotado": false, "codigo": "Feter"}, {"titulo": "El Hombre En Busca De Sentido Viktor Frankl", "precio": 16000, "agotado": false, "codigo": "Fhom"}, {"titulo": "El Hombre Más Rico De Babilonia", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "El Hombre Y Sus Símbolos Carl Jung", "precio": 21000, "agotado": false, "codigo": null}, {"titulo": "El Idiota Dostoievsky", "precio": 15000, "agotado": false, "codigo": "Fidi"}, {"titulo": "Libro La Leyenda Del Jinete Sin Cabeza / El Fantasma De Canterville, De Washington Irving / Oscar Wilde", "precio": 9, "agotado": false, "codigo": "Fjin"}, {"titulo": "En Agosto Nos Vemos García Márquez", "precio": 19700, "agotado": false, "codigo": "Fago"}, {"titulo": "Si Lo Crees Lo Creas", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Encuentra Tu Persona Vitamina", "precio": 18000, "agotado": false, "codigo": "Fenc"}, {"titulo": "Este Dolor No Es Mio", "precio": 17000, "agotado": true, "codigo": "Fest"}, {"titulo": "Frankenstein Libertador", "precio": 11000, "agotado": false, "codigo": "Ffra"}, {"titulo": "Hábitos Atómicos", "precio": 18000, "agotado": false, "codigo": "Fhab"}, {"titulo": "Hamblet Shakespeare", "precio": 10000, "agotado": false, "codigo": "Fham"}, {"titulo": "Harry Potter I", "precio": 23000, "agotado": false, "codigo": "Fha1"}, {"titulo": "Harry Potter II", "precio": 23000, "agotado": false, "codigo": "Fha2"}, {"titulo": "La Clase De Griego Han Kang", "precio": 23500, "agotado": false, "codigo": "Fcla"}, {"titulo": "La Disciplina Marcará Tu Destino", "precio": 14000, "agotado": false, "codigo": "Fdis"}, {"titulo": "La Felicidad Rolón", "precio": 19000, "agotado": false, "codigo": "Ffel"}, {"titulo": "La Guerra De Los Mundos", "precio": 11000, "agotado": false, "codigo": "Fgue"}, {"titulo": "La Inteligencia Emocional Daniel Goleman", "precio": 18000, "agotado": false, "codigo": "Femo"}, {"titulo": "La Interpretación De Los Sueños Freud", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "La Paciente Silenciosa", "precio": 18000, "agotado": true, "codigo": null}, {"titulo": "La Soledad Gabriel Rolón", "precio": 19000, "agotado": true, "codigo": "Fsol"}, {"titulo": "La Vegetariana Han Kang", "precio": 21500, "agotado": false, "codigo": null}, {"titulo": "Las Cosas Que Perdímos En El Fuego Mariana Enrique", "precio": 22000, "agotado": true, "codigo": null}, {"titulo": "Los Cuatro Acuerdos", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Peligros De Fumar En La Cama", "precio": 22000, "agotado": false, "codigo": "Fpel"}, {"titulo": "Piensa Y Hágase Rico", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Secretos De La Mente Millonaria", "precio": 16500, "agotado": false, "codigo": null}, {"titulo": "Los Simpson Y La Filosofía", "precio": 16500, "agotado": true, "codigo": "Fsim"}, {"titulo": "Manual De Vida Epicteto", "precio": 15000, "agotado": false, "codigo": "Fepic"}, {"titulo": "Meditaciones Marco Aurelio T/B", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Memorias Del Subsuelo", "precio": 11000, "agotado": false, "codigo": null}, {"titulo": "Mi Psicóloga Me Dijo", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Muchas Vidas Muchos Maestros", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Noticia De Un Secuestro Gabriel García Márquez", "precio": 12000, "agotado": true, "codigo": null}, {"titulo": "Nuestra Parte De Noche Mariana Enriquez", "precio": 38000, "agotado": false, "codigo": null}, {"titulo": "Odisea Homero", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Padre Rico Padre Pobre", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "Rebelión En La Granja Orwell", "precio": 9000, "agotado": true, "codigo": null}, {"titulo": "Recupera Tu Mente, Reconquista Tu Vida - Marian Rojas Estapé", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "El Contrato Social - Rousseau - Tomo I - Gredos", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Sobre La Brevedad De La Vida Séneca", "precio": 15000, "agotado": false, "codigo": "Fsen"}, {"titulo": "Todo Mafalda", "precio": 34000, "agotado": true, "codigo": "Fmaf"}, {"titulo": "Tras Las Huellas De Su Padre Danielle Steel", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "Túnel Ernesto Sabato", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Veinte Mil Leguas De Viaje Submarino", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Noches Blancas Dostoievski", "precio": 8000, "agotado": true, "codigo": null}, {"titulo": "Relato De Un Náufrago - Debolsillo - Gabriel Garcia Marquez", "precio": 11000, "agotado": true, "codigo": null}, {"titulo": "El Alquimista", "precio": 16000, "agotado": true, "codigo": "Falq"}, {"titulo": "Bushido El Alma De Japón", "precio": 10000, "agotado": true, "codigo": null}, {"titulo": "Harry Potter III", "precio": 23000, "agotado": false, "codigo": "Fha3"}, {"titulo": "1984 Orwell", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "El Monje Que Vendió Su Ferrari - Sharman Robin", "precio": 14000, "agotado": true, "codigo": null}, {"titulo": "La Biblioteca De Media Noche", "precio": 17000, "agotado": true, "codigo": "Fbib"}, {"titulo": "La Casa De Los Espíritus Isabel Allende", "precio": 25000, "agotado": true, "codigo": "Fcas"}, {"titulo": "El Club De Las 5 Am", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Amanecer En La Cosecha Suzanne Collins.", "precio": 25000, "agotado": true, "codigo": null}, {"titulo": "De Mi Para Mi Vol 1", "precio": 18000, "agotado": true, "codigo": "Fdem"}, {"titulo": "Cadáver Exquisito", "precio": 17000, "agotado": true, "codigo": "Fcad"}, {"titulo": "El Duelo Grabiel Rolón", "precio": 17000, "agotado": true, "codigo": "Fdue"}, {"titulo": "El Poder De Las Palabras Mariano Sigman", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Meditaciones Marco Aurelio T/D", "precio": 20000, "agotado": true, "codigo": "Fmed"}]};
@@ -1573,6 +1608,14 @@ function exportarExcel() { D.config.ultimaCopia = new Date().toISOString(); pers
 }
 
 /* ---------- AJUSTES ---------- */
+/* ---------- tema ---------- */
+const mqOsc = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+function temaActual() { try { return localStorage.getItem("alq_tema") || "claro"; } catch (e) { return "claro"; } }
+function aplicarTema() { const t = temaActual(); document.body.classList.toggle("oscuro", t === "oscuro" || (t === "auto" && mqOsc && mqOsc.matches));
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = document.body.classList.contains("oscuro") ? "#4a1414" : "#9B2C2C"; }
+function elegirTema(t) { try { localStorage.setItem("alq_tema", t); } catch (e) {} aplicarTema(); toast(t === "oscuro" ? "🌙 Modo oscuro" : t === "auto" ? "Automático según el dispositivo" : "☀️ Modo claro"); if (tab === "ajustes") render(); }
+if (mqOsc && mqOsc.addEventListener) mqOsc.addEventListener("change", aplicarTema);
+document.addEventListener("DOMContentLoaded", aplicarTema); if (document.body) aplicarTema();
 function ajustes() {
   const c = D.config;
   return `<h2>Ajustes</h2><p class="sub">Se completan una vez. Podés cambiarlos cuando quieras.</p><div class="card"><form class="f" onsubmit="event.preventDefault();guardarAjustes()">
@@ -1581,7 +1624,10 @@ function ajustes() {
    <label>Plata con la que arrancaste<input id="aArr" inputmode="decimal" value="${c.arranque}"></label>
    <label>% de la ganancia para el dueño<input id="aPct" inputmode="decimal" value="${Math.round(c.pctDueno * 100)}"></label>
    <div class="info">El resto (${100 - Math.round(c.pctDueno * 100)}%) es para el negocio.</div>
-   <div><button class="b">Guardar ajustes</button></div></form></div>`;
+   <div><button class="b">Guardar ajustes</button></div></form></div>
+  <div class="card"><h3 style="margin-top:0">🎨 Apariencia</h3><p class="sub" style="margin-bottom:12px">Se guarda en este dispositivo: podés tener la compu en un modo y el celu en otro.</p>
+   <div class="temaOpc">${[["claro", "☀️ Claro", "#efe2c9"], ["oscuro", "🌙 Oscuro", "#231c19"], ["auto", "🔄 Automático", "linear-gradient(90deg,#efe2c9 50%,#231c19 50%)"]].map(([k, t, bg]) => `<button type="button" class="${temaActual() === k ? "on" : ""}" onclick="elegirTema('${k}')"><span class="mu" style="background:${bg}"></span>${t}</button>`).join("")}</div>
+   <p class="muted" style="font-size:12.5px;margin:10px 0 0">Automático: se pone oscuro cuando tu celu o compu está en modo oscuro.</p></div>`;
 }
 function guardarAjustes() {
   D.config.nombre = val("aNom").trim(); D.config.comision = num(val("aCom")) / 100; D.config.arranque = num(val("aArr")); D.config.pctDueno = Math.min(100, Math.max(0, num(val("aPct")))) / 100;
