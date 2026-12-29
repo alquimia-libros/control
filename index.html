@@ -297,7 +297,7 @@ body.oscuro .plI.post{background:#4a2424;color:#f3dede}body.oscuro .plI.carrusel
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "plan2";
+const APP_VERSION = "plan3";
 const FBCONF = {"apiKey":"AIzaSyCXDvxgk9mynVxUuxBOCLEJ9_bocoMs3V8","authDomain":"alquimia-libros.firebaseapp.com","projectId":"alquimia-libros","storageBucket":"alquimia-libros.firebasestorage.app","messagingSenderId":"919307709656","appId":"1:919307709656:web:452866bee8cb5b7185bbad"};
 const SEED = {libros: [], ventas: [], compras: [], gastos: []};
 const CATALOGO = {fecha: "26/12/2026", url: "https://catalogolink.com/alquimia-libros/", items: [{"titulo": "Alas De Sangre Rebecca Yarros", "precio": 20000, "agotado": false, "codigo": null}, {"titulo": "50 Proverbios Estoicos", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "76 Felipe Pigna", "precio": 23000, "agotado": false, "codigo": "F76"}, {"titulo": "Antes Que Se Enfríe El Café Toshikazu Kawaguchi", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "Antología Fernando Pessoa", "precio": 8000, "agotado": false, "codigo": null}, {"titulo": "Buscando A Ashley Danielle Steel", "precio": 12000, "agotado": false, "codigo": null}, {"titulo": "Así Habló Zaratustra Nietzsche", "precio": 12000, "agotado": false, "codigo": "Fasi"}, {"titulo": "Caos Magali Tajes", "precio": 13000, "agotado": false, "codigo": "Fcao"}, {"titulo": "Cómo Hacer Que Te Pasen Cosas Buenas Marián Rojas Estapé", "precio": 18000, "agotado": false, "codigo": "Fhac"}, {"titulo": "Crimen Y Castigo Dostoievsky", "precio": 14000, "agotado": false, "codigo": "Fcri"}, {"titulo": "Cuentos Poe", "precio": 13000, "agotado": false, "codigo": "Fcue"}, {"titulo": "Curioso Caso De Benjamín Button", "precio": 9000, "agotado": false, "codigo": "Fcur"}, {"titulo": "De La Tierra A La Luna Julio Verne", "precio": 10000, "agotado": false, "codigo": "Ftie"}, {"titulo": "El Buen Mal Samanta Schweblin", "precio": 21500, "agotado": false, "codigo": "Fbue"}, {"titulo": "El Camino Del Artista", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "El Eternauta", "precio": 23000, "agotado": false, "codigo": "Feter"}, {"titulo": "El Hombre En Busca De Sentido Viktor Frankl", "precio": 16000, "agotado": false, "codigo": "Fhom"}, {"titulo": "El Hombre Más Rico De Babilonia", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "El Hombre Y Sus Símbolos Carl Jung", "precio": 21000, "agotado": false, "codigo": null}, {"titulo": "El Idiota Dostoievsky", "precio": 15000, "agotado": false, "codigo": "Fidi"}, {"titulo": "Libro La Leyenda Del Jinete Sin Cabeza / El Fantasma De Canterville, De Washington Irving / Oscar Wilde", "precio": 9, "agotado": false, "codigo": "Fjin"}, {"titulo": "En Agosto Nos Vemos García Márquez", "precio": 19700, "agotado": false, "codigo": "Fago"}, {"titulo": "Si Lo Crees Lo Creas", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Encuentra Tu Persona Vitamina", "precio": 18000, "agotado": false, "codigo": "Fenc"}, {"titulo": "Este Dolor No Es Mio", "precio": 17000, "agotado": true, "codigo": "Fest"}, {"titulo": "Frankenstein Libertador", "precio": 11000, "agotado": false, "codigo": "Ffra"}, {"titulo": "Hábitos Atómicos", "precio": 18000, "agotado": false, "codigo": "Fhab"}, {"titulo": "Hamblet Shakespeare", "precio": 10000, "agotado": false, "codigo": "Fham"}, {"titulo": "Harry Potter I", "precio": 23000, "agotado": false, "codigo": "Fha1"}, {"titulo": "Harry Potter II", "precio": 23000, "agotado": false, "codigo": "Fha2"}, {"titulo": "La Clase De Griego Han Kang", "precio": 23500, "agotado": false, "codigo": "Fcla"}, {"titulo": "La Disciplina Marcará Tu Destino", "precio": 14000, "agotado": false, "codigo": "Fdis"}, {"titulo": "La Felicidad Rolón", "precio": 19000, "agotado": false, "codigo": "Ffel"}, {"titulo": "La Guerra De Los Mundos", "precio": 11000, "agotado": false, "codigo": "Fgue"}, {"titulo": "La Inteligencia Emocional Daniel Goleman", "precio": 18000, "agotado": false, "codigo": "Femo"}, {"titulo": "La Interpretación De Los Sueños Freud", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "La Paciente Silenciosa", "precio": 18000, "agotado": true, "codigo": null}, {"titulo": "La Soledad Gabriel Rolón", "precio": 19000, "agotado": true, "codigo": "Fsol"}, {"titulo": "La Vegetariana Han Kang", "precio": 21500, "agotado": false, "codigo": null}, {"titulo": "Las Cosas Que Perdímos En El Fuego Mariana Enrique", "precio": 22000, "agotado": true, "codigo": null}, {"titulo": "Los Cuatro Acuerdos", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Peligros De Fumar En La Cama", "precio": 22000, "agotado": false, "codigo": "Fpel"}, {"titulo": "Piensa Y Hágase Rico", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Secretos De La Mente Millonaria", "precio": 16500, "agotado": false, "codigo": null}, {"titulo": "Los Simpson Y La Filosofía", "precio": 16500, "agotado": true, "codigo": "Fsim"}, {"titulo": "Manual De Vida Epicteto", "precio": 15000, "agotado": false, "codigo": "Fepic"}, {"titulo": "Meditaciones Marco Aurelio T/B", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Memorias Del Subsuelo", "precio": 11000, "agotado": false, "codigo": null}, {"titulo": "Mi Psicóloga Me Dijo", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Muchas Vidas Muchos Maestros", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Noticia De Un Secuestro Gabriel García Márquez", "precio": 12000, "agotado": true, "codigo": null}, {"titulo": "Nuestra Parte De Noche Mariana Enriquez", "precio": 38000, "agotado": false, "codigo": null}, {"titulo": "Odisea Homero", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Padre Rico Padre Pobre", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "Rebelión En La Granja Orwell", "precio": 9000, "agotado": true, "codigo": null}, {"titulo": "Recupera Tu Mente, Reconquista Tu Vida - Marian Rojas Estapé", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "El Contrato Social - Rousseau - Tomo I - Gredos", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Sobre La Brevedad De La Vida Séneca", "precio": 15000, "agotado": false, "codigo": "Fsen"}, {"titulo": "Todo Mafalda", "precio": 34000, "agotado": true, "codigo": "Fmaf"}, {"titulo": "Tras Las Huellas De Su Padre Danielle Steel", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "Túnel Ernesto Sabato", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Veinte Mil Leguas De Viaje Submarino", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Noches Blancas Dostoievski", "precio": 8000, "agotado": true, "codigo": null}, {"titulo": "Relato De Un Náufrago - Debolsillo - Gabriel Garcia Marquez", "precio": 11000, "agotado": true, "codigo": null}, {"titulo": "El Alquimista", "precio": 16000, "agotado": true, "codigo": "Falq"}, {"titulo": "Bushido El Alma De Japón", "precio": 10000, "agotado": true, "codigo": null}, {"titulo": "Harry Potter III", "precio": 23000, "agotado": false, "codigo": "Fha3"}, {"titulo": "1984 Orwell", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "El Monje Que Vendió Su Ferrari - Sharman Robin", "precio": 14000, "agotado": true, "codigo": null}, {"titulo": "La Biblioteca De Media Noche", "precio": 17000, "agotado": true, "codigo": "Fbib"}, {"titulo": "La Casa De Los Espíritus Isabel Allende", "precio": 25000, "agotado": true, "codigo": "Fcas"}, {"titulo": "El Club De Las 5 Am", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Amanecer En La Cosecha Suzanne Collins.", "precio": 25000, "agotado": true, "codigo": null}, {"titulo": "De Mi Para Mi Vol 1", "precio": 18000, "agotado": true, "codigo": "Fdem"}, {"titulo": "Cadáver Exquisito", "precio": 17000, "agotado": true, "codigo": "Fcad"}, {"titulo": "El Duelo Grabiel Rolón", "precio": 17000, "agotado": true, "codigo": "Fdue"}, {"titulo": "El Poder De Las Palabras Mariano Sigman", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Meditaciones Marco Aurelio T/D", "precio": 20000, "agotado": true, "codigo": "Fmed"}]};
@@ -801,6 +801,7 @@ function igSub(k) { IGSUB = k; render(); }
 function igSubBar() { return `<div class="igSub"><button class="${IGSUB === "cal" ? "on" : ""}" onclick="igSub('cal')">Calendario del mes</button><button class="${IGSUB === "una" ? "on" : ""}" onclick="igSub('una')">Publicación suelta</button></div>`; }
 function insta() { if (tab === "plan") { tab = "insta"; IGSUB = "cal"; }
   if (IGSUB === "cal") return `<h2>Instagram</h2>${igSubBar()}` + plan();
+  if (IGSUB === "una") return `<h2>Instagram</h2>${igSubBar()}` + suelta();
   const l = IG.codigo ? libro(IG.codigo) : null;
   return `<h2>Instagram</h2>${igSubBar()}<p class="sub">Armá historias y publicaciones con el logo de Alquimia. Descargás la imagen, copiás el texto y lo subís desde el celu.</p>
   <div class="grid2 igGrid"><div>
@@ -824,7 +825,7 @@ function insta() { if (tab === "plan") { tab = "insta"; IGSUB = "cal"; }
    <p class="info"><b>En el celu:</b> tocá "Compartir en Instagram", elegí Instagram (Historia o Publicación) y en la descripción mantené apretado → <b>Pegar</b> (el texto ya queda copiado).<br><b>En la compu:</b> el botón descarga la imagen y copia el texto; subila desde <a href="https://business.facebook.com/latest/composer" target="_blank">Meta Business Suite</a>, que permite publicar y programar historias y posts.</p></div>
   </div><div class="card" style="text-align:center"><canvas id="igCanvas" style="max-width:100%;max-height:78vh;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18)"></canvas></div></div>`;
 }
-insta.after = () => { if (IGSUB === "cal") plan.after(); else dibujar(); };
+insta.after = () => { if (IGSUB === "cal") plan.after(); else if (SU) plDibujar(); };
 function igEtiqueta(v) { IG.etiqueta = v === PLANT[IG.plantilla][1] ? "" : v; render(); }
 function cargarFoto(f) { if (!f) return; const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { IG.fotoImg = im; dibujar(); }; im.src = r.result; }; r.readAsDataURL(f); }
 function wrap(ctx, txt, maxW) { const words = String(txt).split(/\s+/); const lines = []; let cur = "";
@@ -1641,13 +1642,15 @@ const DISENOS = {
   multi: [["grilla", "Grilla de tapas"], ["vitrina", "Vitrina en fila"]],
   carrusel: [["carrusel", "Carrusel (portada + libros + cierre)"]],
   cita: [["citaCrema", "Cita en papel"], ["citaBordo", "Cita en bordó"]],
-  info: [["infoPasos", "Pasos numerados"]]},
+  info: [["infoPasos", "Pasos numerados"]],
+  texto: [["tPapel", "Texto en papel"], ["tBordo", "Texto en bordó"], ["tBanda", "Aviso con banda"], ["tCarta", "Carta con marco"]]},
  historia: {
   libro: [["hVitrina", "Vitrina oscura"], ["hPapel", "Papel y tipografía"], ["hDestacado", "Destacado con cinta"]],
   multi: [["hRanking", "Ranking"]],
   encuesta: [["hEncuesta", "Encuesta en papel"], ["hEncuestaB", "Encuesta en bordó"]],
   cita: [["hCita", "Cita vertical"]],
-  info: [["hInfo", "Cómo comprar"]]}
+  info: [["hInfo", "Cómo comprar"]],
+  texto: [["tPapel", "Texto en papel"], ["tBordo", "Texto en bordó"], ["tBanda", "Aviso con banda"], ["tCarta", "Carta con marco"]]}
 };
 const TIPOS = {
  novedad: {n: "Recién llegado", et: "RECIÉN LLEGADO", modo: "libro", f: "post"},
@@ -1658,10 +1661,24 @@ const TIPOS = {
  encuesta: {n: "Encuesta en historia", et: "¿CUÁL TE LLEVÁS?", modo: "multi", f: "historia"},
  cita: {n: "Frase literaria", et: "PARA PENSAR", modo: "cita", f: "post"},
  info: {n: "Cómo comprar", et: "CÓMO COMPRAR", modo: "info", f: "historia"},
- fecha: {n: "Fecha especial", et: "PARA REGALAR", modo: "multi", f: "post"}
+ fecha: {n: "Fecha especial", et: "PARA REGALAR", modo: "multi", f: "post"},
+ oferta: {n: "Oferta", et: "EN OFERTA", modo: "libro", f: "post"},
+ volvio: {n: "Volvió a entrar", et: "VOLVIÓ", modo: "libro", f: "post"},
+ texto: {n: "Solo texto o aviso", et: "ALQUIMIA LIBROS", modo: "texto", f: "post"}
 };
+const FORMATOS_TIPO = {novedad: ["post", "historia"], resena: ["post", "historia"], ultimas: ["historia", "post"], oferta: ["post", "historia"], volvio: ["post", "historia"],
+  top: ["carrusel", "post", "historia"], categoria: ["carrusel", "post", "historia"], fecha: ["post", "carrusel", "historia"], encuesta: ["historia"], cita: ["post", "historia"], info: ["historia", "post"], texto: ["post", "historia"]};
+const TEXTO_IDEAS = [
+ ["Horarios", "HORARIOS", "Te esperamos en el local", "Lunes a viernes de __ a __ h\nSábados de __ a __ h"],
+ ["Feriado / cerrado", "AVISO", "Hoy el local permanece cerrado", "Mañana volvemos con el horario de siempre. Podés dejarnos tu pedido por WhatsApp y lo preparamos."],
+ ["Fin de año", "FELICES FIESTAS", "Gracias por elegirnos este año", "Cada libro que se fue de Alquimia fue una historia compartida. Nos vemos en el próximo año con muchas lecturas nuevas."],
+ ["Llegaron novedades", "NOVEDADES", "Llegó una caja nueva de libros", "Clásicos, novelas y títulos que nos venían pidiendo. Pasá por el local o mirá el catálogo en el link del perfil."],
+ ["Encargos", "ENCARGOS", "¿Buscás un libro que no tenemos?", "Escribinos el título y el autor. Lo pedimos a la editorial y te avisamos cuando llega."],
+ ["Formas de pago", "FORMAS DE PAGO", "Pagá como te quede cómodo", "Efectivo, transferencia y Mercado Pago."],
+ ["Promoción", "PROMOCIÓN", "Precio especial esta semana", "Escribí acá los detalles de la promoción."],
+ ["Gracias / reseñas", "GRACIAS", "Gracias por leer con nosotros", "Si ya leíste un libro de Alquimia, contanos qué te pareció. Nos ayuda a recomendar mejor."]];
 function disenosDe(it) { const fm = it.formato === "historia" ? "historia" : "post"; const md = TIPOS[it.tipo].modo;
-  if (it.formato === "carrusel") return DISENOS.post.carrusel; if (it.tipo === "encuesta") return DISENOS.historia.encuesta; return (DISENOS[fm][md] || DISENOS[fm].libro); }
+  if (it.formato === "carrusel") return DISENOS.post.carrusel; if (md === "texto") return DISENOS[fm].texto; if (it.tipo === "encuesta") return DISENOS.historia.encuesta; return (DISENOS[fm][md] || DISENOS[fm].libro); }
 function slidesDe(it) { return it.formato === "carrusel" ? it.libros.length + 2 : 1; }
 
 /* ---- citas (autores de dominio público, frases breves) ---- */
@@ -1710,10 +1727,13 @@ function captionPro(it) { const r = rng(it.seed || 1), P = a => a[Math.floor(r()
    case "encuesta": linea.push(`¿Cuál te llevás? ${libs.map(b => b.titulo).join(" o ")}.`, "", "Votá en la encuesta de la historia."); break;
    case "cita": linea.push(`"${it.cita[0]}"`, `— ${it.cita[1]}`, ""); if (l) linea.push(P([`En Alquimia: ${tituloAut(l)}.`, `Para seguir leyendo: ${tituloAut(l)}, disponible en la librería.`])); else linea.push("Una frase para empezar la semana con un buen libro."); break;
    case "info": linea.push("Cómo comprar en Alquimia Libros.", "", "1. Elegí tus libros en el catálogo (link del perfil).", "2. Mandanos el pedido por WhatsApp" + (D.insta.whatsapp ? " al " + D.insta.whatsapp : "") + ".", "3. Coordinamos el pago y lo retirás en el local.", "", "Aceptamos efectivo y Mercado Pago."); break;
+   case "oferta": linea.push(`Precio especial en ${tituloAut(l)}${it.precioOferta ? ": " + money(+it.precioOferta) + (l.precio > +it.precioOferta ? " (antes " + money(l.precio) + ")" : "") : ""}.`, "", (l.resena || resenaDe(l, 0)), "", "Hasta agotar stock."); break;
+   case "volvio": linea.push(P([`Volvió ${tituloAut(l)}.`, `Repusimos ${tituloAut(l)}.`]), "", P(["Nos lo venían pidiendo y ya está de nuevo en la librería.", "Otra vez disponible en el local."]) + (precioTxt(l) ? " " + precioTxt(l) + "." : "")); break;
+   case "texto": linea.push(it.titulo || "", "", it.cuerpo || ""); break;
    case "fecha": linea.push(`${it.fechaEsp ? it.fechaEsp.titulo : "Para regalar"}: ${P(["una selección de libros para regalar.", "ideas de regalo que duran mucho más que el día."])}`, "",
      ...libs.map(b => `— ${b.titulo}${b.autor && !/tapa/i.test(b.autor) ? ", " + b.autor : ""}`)); break; }
-  linea.push("", ctaTxt(r, fm));
-  if (fm === "post") linea.push("", hashtags(libs, it.tipo === "top" ? ["#masvendidos", "#librosrecomendados"] : it.tipo === "cita" ? ["#frasesliterarias", "#citas"] : it.tipo === "fecha" && it.fechaEsp ? [it.fechaEsp.tag, "#regalos"] : ["#librosrecomendados"]));
+  linea.push("", it.tipo === "texto" ? (D.insta.whatsapp ? `Consultas por WhatsApp al ${D.insta.whatsapp}.` : "Consultas por mensaje directo.") : ctaTxt(r, fm));
+  if (fm === "post") linea.push("", it.tipo === "texto" ? hashtags([], []) : hashtags(libs, it.tipo === "top" ? ["#masvendidos", "#librosrecomendados"] : it.tipo === "cita" ? ["#frasesliterarias", "#citas"] : it.tipo === "fecha" && it.fechaEsp ? [it.fechaEsp.tag, "#regalos"] : ["#librosrecomendados"]));
   return linea.filter((s, i, a) => !(s === "" && a[i - 1] === "")).join("\n").trim(); }
 
 /* ---- fechas especiales (Argentina) ---- */
@@ -1771,13 +1791,13 @@ function generarPlan(mes) { const cfg = planCfg(), C = calc(), [y, m] = mes.spli
 /* ---- render de piezas ---- */
 async function dibujarPieza(cv, it, slide) { await cargarFuentesIG();
   const W = 1080, H = it.formato === "historia" ? 1920 : 1350; cv.width = W; cv.height = H; const x = cv.getContext("2d"); x.textBaseline = "alphabetic";
-  const libs = it.libros.map(libro).filter(Boolean), ims = await Promise.all(libs.map(cargarTapa)), T = TIPOS[it.tipo];
+  let libs = it.libros.map(libro).filter(Boolean); if (it.tipo === "oferta" && +it.precioOferta > 0 && libs[0]) libs[0] = Object.assign({}, libs[0], {precio: +it.precioOferta}); const ims = await Promise.all(libs.map(cargarTapa)), T = TIPOS[it.tipo];
   const dis = (disenosDe(it)[it.diseno % disenosDe(it).length] || disenosDe(it)[0])[0];
   const et = it.etiqueta || etDefecto(it);
   const titulo = it.titulo || "";
   if (it.formato === "carrusel") return dibCarrusel(x, W, H, it, libs, ims, slide || 0, et);
   ({editorial: dibEditorial, bordo: dibBordoP, dividido: dibDividido, grilla: dibGrilla, vitrina: dibVitrinaFila, citaCrema: dibCita, citaBordo: dibCita, infoPasos: dibInfo,
-    hVitrina: dibHVitrina, hPapel: dibHPapel, hDestacado: dibHDestacado, hRanking: dibHRanking, hEncuesta: dibHEncuesta, hEncuestaB: dibHEncuesta, hCita: dibCita, hInfo: dibInfo}[dis] || dibEditorial)(x, W, H, it, libs, ims, et, dis); }
+    hVitrina: dibHVitrina, hPapel: dibHPapel, hDestacado: dibHDestacado, hRanking: dibHRanking, hEncuesta: dibHEncuesta, hEncuestaB: dibHEncuesta, hCita: dibCita, tPapel: dibTexto, tBordo: dibTexto, tBanda: dibTexto, tCarta: dibTexto, hInfo: dibInfo}[dis] || dibEditorial)(x, W, H, it, libs, ims, et, dis); }
 function dibEditorial(x, W, H, it, libs, ims, et) { const l = libs[0]; fondoPapel(x, W, H, "#f6efe3", "#ece1cd"); marcoOro(x, W, H, 36);
   etiqueta(x, et, W / 2, 96, false); if (l) { tapa(x, l, ims[0], W / 2, 180, 540, 640);
     x.font = `700 62px ${SERIF}`; let y = parrafo(x, l.titulo, W / 2, 920, W - 220, 70, `700 62px ${SERIF}`, C_.tinta, "center", 2);
@@ -1821,6 +1841,28 @@ function dibCita(x, W, H, it, libs, ims, et, dis) { const oscuro = dis !== "cita
   const l = libs[0]; if (l) { if (st) { tapa(x, l, ims[0], W / 2, y + 150, 260, 380); texto(x, "Disponible en Alquimia", W / 2, y + 590, `600 30px ${SANS}`, col, "center"); }
     else texto(x, `En la librería: ${l.titulo}`, W / 2, y + 140, `600 30px ${SANS}`, col, "center"); }
   pieMarca(x, W, H - (st ? 300 : 130), oscuro); }
+function dibTexto(x, W, H, it, libs, ims, et, dis) { const st = it.formato === "historia", oscuro = dis === "tBordo", tit = it.titulo || "", cu = it.cuerpo || "";
+  const mx = 120, col = oscuro ? "#f6ecd9" : C_.tinta, col2 = oscuro ? "rgba(246,236,217,.88)" : "#5a4c42";
+  const fT = st ? 100 : 86, fB = st ? 48 : 42, lhT = fT * 1.14, lhB = fB * 1.42, banda = dis === "tBanda", carta = dis === "tCarta";
+  if (oscuro) fondoBordo(x, W, H); else fondoPapel(x, W, H, "#f6efe3", carta ? "#e6d7bd" : "#ece1cd");
+  const alL = carta ? "left" : "center", px = alL === "left" ? mx + 30 : W / 2, mw = W - 2 * mx - (alL === "left" ? 60 : 0);
+  const fontT = (carta ? "italic 600 " : "700 ") + fT + "px " + SERIF, fontB = `400 ${fB}px ${SANS}`;
+  x.font = fontT; const LT = lineas(x, tit, mw, 4); x.font = fontB; const pars = cu.split("\n").map(t => t.trim()).filter(Boolean).map(t => lineas(x, t, mw, 8));
+  const hB = pars.reduce((a, p) => a + p.length * lhB + 26, 0), pieY = H - (st ? 300 : 125);
+  if (banda) { const bh = Math.max(st ? 820 : 600, LT.length * lhT + (st ? 520 : 300)); x.fillStyle = C_.bordo; x.fillRect(0, 0, W, bh);
+    logoCirculo(x, W / 2, st ? 290 : 110, st ? 56 : 46); texto(x, et, W / 2, st ? 420 : 215, `700 ${st ? 30 : 26}px ${SANS}`, "rgba(246,236,217,.85)", "center", 6);
+    let y = (st ? 420 : 215) + (bh - (st ? 420 : 215) - LT.length * lhT) / 2 + fT * .8; LT.forEach((t, i) => texto(x, t, W / 2, y + i * lhT, fontT, "#f6ecd9", "center"));
+    y = bh + (pieY - 60 - bh - hB) / 2 + fB; pars.forEach(L => { L.forEach((t, i) => texto(x, t, W / 2, y + i * lhB, fontB, C_.tinta, "center")); y += L.length * lhB + 26; });
+    pieMarca(x, W, pieY, false); return; }
+  marcoOro(x, W, H, carta ? 50 : oscuro ? 40 : 36);
+  const top0 = st ? 300 : 110; etiqueta(x, et, W / 2, top0, oscuro);
+  const bloque = LT.length * lhT + 70 + hB + (carta ? 90 : 0), zona0 = top0 + 90, zona1 = pieY - 70;
+  let y = zona0 + Math.max(0, (zona1 - zona0 - bloque) / 2) + fT * .85;
+  LT.forEach((t, i) => texto(x, t, px, y + i * lhT, fontT, col, alL)); y += (LT.length - 1) * lhT + 50;
+  x.fillStyle = C_.oro; x.fillRect(alL === "left" ? px : W / 2 - 45, y, 90, 3); y += 40 + fB;
+  pars.forEach(L => { L.forEach((t, i) => texto(x, t, px, y + i * lhB, fontB, col2, alL)); y += L.length * lhB + 26; });
+  if (carta) texto(x, "— Alquimia Libros", W - mx - 30, y + 40, `italic 400 ${fB}px ${SERIF}`, C_.bordo, "right");
+  pieMarca(x, W, pieY, oscuro); }
 function dibInfo(x, W, H, it, libs, ims, et, dis) { const st = it.formato === "historia"; fondoPapel(x, W, H, "#f6efe3", "#ece1cd"); marcoOro(x, W, H, 40);
   etiqueta(x, et, W / 2, st ? 240 : 110, false); texto(x, "Pedir es simple", W / 2, st ? 420 : 280, `700 ${st ? 84 : 70}px ${SERIF}`, C_.tinta, "center");
   const pasos = [["Elegí", "Mirá el catálogo con precios en el link del perfil."], ["Pedí", "Mandanos tu pedido por WhatsApp" + (D.insta.whatsapp ? " al " + D.insta.whatsapp : "") + "."], ["Retirá", "Coordinamos el pago (efectivo o Mercado Pago) y lo retirás en el local."]];
@@ -1906,17 +1948,57 @@ function plan() { const cfg = planCfg(); const hoyM = hoy().slice(0, 7); if (!PL
     <li><b>Formatos:</b> post 4:5 (1080×1350), carrusel deslizable y historia 9:16 (1080×1920) con márgenes seguros para los stickers.</li></ul>`}</div></div>`
    : `<div class="card"><p>Todavía no hay plan para ${mesNom(PL.mes).toLowerCase()}. Tocá <b>Generar calendario del mes</b> y la app arma todas las publicaciones con tus libros disponibles.</p></div>`}`; }
 plan.after = () => { const it = plItem(); if (it) plDibujar(); };
-function plItem() { const M = (D.plan.meses || {})[PL.mes]; return M && M.items.find(i => i.id === PL.sel); }
+function plItem() { if (IGSUB === "una") return SU; const M = (D.plan.meses || {})[PL.mes]; return M && M.items.find(i => i.id === PL.sel); }
+/* ---- publicación suelta (mismo motor que el calendario) ---- */
+let SU = null;
+function topLibrosPlan(n) { const vend = {}; const d0 = new Date(); d0.setDate(d0.getDate() - 30); const desde = d0.toISOString().slice(0, 10);
+  for (const v of D.ventas) if ((v.fecha || "") >= desde) vend[v.codigo] = (vend[v.codigo] || 0) + v.cantidad;
+  if (Object.keys(vend).length < 3) for (const v of D.ventas) vend[v.codigo] = (vend[v.codigo] || 0) + v.cantidad;
+  return Object.entries(vend).sort((a, b) => b[1] - a[1]).map(([c]) => libro(c)).filter(l => l && l.activo).slice(0, n || 5); }
+function suLibrosPara(tipo, cat) { const disp = D.libros.filter(enStock), C = calc();
+  if (tipo === "top") return topLibrosPlan(5); if (tipo === "texto" || tipo === "info") return [];
+  if (tipo === "categoria") return disp.filter(l => catDe(l) === cat).slice(0, 4);
+  if (tipo === "encuesta") { const k = cat || catDe(disp[0] || {}); const L = disp.filter(l => catDe(l) === k); return (L.length >= 2 ? L : disp).slice(0, 2); }
+  if (tipo === "fecha") return disp.slice().sort((a, b) => !!b.resena - !!a.resena).slice(0, 4);
+  if (tipo === "ultimas") { const L = disp.filter(l => C.st[l.codigo].stock <= 2); return (L.length ? L : disp).slice(0, 1); }
+  if (tipo === "cita") return [];
+  return disp.slice(0, 1); }
+function suNuevo(tipo, formato) { tipo = tipo || (SU && SU.tipo) || "novedad"; const fs = FORMATOS_TIPO[tipo]; formato = fs.includes(formato) ? formato : fs[0];
+  const prev = SU || {}; const disp = D.libros.filter(enStock); const cats = [...new Set(disp.map(catDe))].filter(c => c !== "general");
+  const it = {id: "suelta", fecha: hoy(), hora: "", formato, tipo, libros: [], estado: "pendiente", diseno: 0, seed: Math.floor(Math.random() * 1e9), etiqueta: ""};
+  if (tipo === "categoria" || tipo === "encuesta") it.cat = prev.cat && cats.includes(prev.cat) ? prev.cat : cats[0];
+  const mismoModo = prev.tipo && TIPOS[prev.tipo].modo === TIPOS[tipo].modo && TIPOS[tipo].modo === "libro" && prev.libros && prev.libros.length;
+  it.libros = mismoModo ? prev.libros.slice(0, 1) : suLibrosPara(tipo, it.cat).map(l => l.codigo);
+  if (tipo === "cita") it.cita = prev.cita || CITAS[0];
+  if (tipo === "texto") { const I = TEXTO_IDEAS[3]; it.titulo = prev.titulo || I[2]; it.cuerpo = prev.cuerpo || I[3]; it.etiqueta = prev.tipo === "texto" ? prev.etiqueta : I[1]; }
+  if (tipo === "oferta") it.precioOferta = prev.precioOferta || "";
+  it.caption = captionPro(it); SU = it; PL.slide = 0; return it; }
+function suelta() { if (!SU) suNuevo("novedad"); const it = SU, fs = FORMATOS_TIPO[it.tipo];
+  const disp = D.libros.filter(enStock), cats = [...new Set(disp.map(catDe))].filter(c => c !== "general");
+  const fNom = {post: "Publicación (feed)", historia: "Historia (vertical)", carrusel: "Carrusel (varias imágenes)"};
+  return `<p class="sub">Armá una pieza al momento con los mismos diseños del calendario: de un libro, de varios, frases, encuestas o solo texto. Si te gusta, la podés guardar en el calendario.</p>
+  <div class="card plTop"><label>Qué querés publicar<select onchange="suNuevo(this.value,SU.formato);render()">${Object.entries(TIPOS).map(([k, t]) => `<option value="${k}" ${it.tipo === k ? "selected" : ""}>${esc(t.n)}</option>`).join("")}</select></label>
+   <label>Formato<select onchange="suNuevo(SU.tipo,this.value);render()">${fs.map(f => `<option value="${f}" ${it.formato === f ? "selected" : ""}>${fNom[f]}</option>`).join("")}</select></label>
+   ${it.tipo === "categoria" || it.tipo === "encuesta" ? `<label>Categoría<select onchange="SU.cat=this.value;plCambio('libros',suLibrosPara(SU.tipo,this.value).map(l=>l.codigo))">${cats.map(c => `<option value="${c}" ${it.cat === c ? "selected" : ""}>${esc(catNombre(c))}</option>`).join("")}</select></label>` : ""}
+   ${it.tipo === "texto" ? `<label>Ideas de texto<select onchange="suIdea(+this.value)"><option value="">Elegí una idea…</option>${TEXTO_IDEAS.map((t, i) => `<option value="${i}">${esc(t[0])}</option>`).join("")}</select></label>` : ""}</div>
+  <div class="card plDet" id="plDet" style="max-width:760px">${plDetalle(it, true)}</div>`; }
+function suIdea(i) { const I = TEXTO_IDEAS[i]; if (!I) return; SU.etiqueta = I[1]; SU.titulo = I[2]; SU.cuerpo = I[3]; SU.caption = captionPro(SU); render(); }
+function suTexto(k, v) { SU[k] = v; SU.caption = captionPro(SU); const c = $("#plCap"); if (c) c.value = SU.caption; plDibujar(); }
+function suGuardar() { const f = val("suFecha"); if (!f) return toast("Elegí la fecha"); const it = JSON.parse(JSON.stringify(SU)); it.id = uid(); it.fecha = f; it.hora = val("suHora") || (it.formato === "historia" ? planCfg().hHist : planCfg().hPost);
+  it.caption = $("#plCap").value; const m = f.slice(0, 7); D.plan.meses[m] = D.plan.meses[m] || {generado: new Date().toISOString(), items: []}; D.plan.meses[m].items.push(it); D.plan.meses[m].items.sort((a, b) => a.fecha.localeCompare(b.fecha));
+  persist("Guardada en el calendario del " + fechaEsp(f)); }
 function plSel(id) { PL.sel = PL.sel === id ? null : id; PL.slide = 0; render(); if (PL.sel && window.innerWidth < 900) setTimeout(() => { const d = $("#plDet"); if (d) d.scrollIntoView({behavior: "smooth"}); }, 60); }
-function plDetalle(it) { const ds = disenosDe(it), n = slidesDe(it);
+function plDetalle(it, su) { const ds = disenosDe(it), n = slidesDe(it);
   const libsSel = TIPOS[it.tipo].modo === "multi" || it.formato === "carrusel" ? it.libros.map(libro).filter(Boolean) : null;
-  return `<div class="plDetCab"><div><div class="muted" style="font-size:13px">${esc(fechaEsp(it.fecha))} · ${esc(it.hora || "")} h</div><h3 style="margin:2px 0">${esc(TIPOS[it.tipo].n)} <span class="tag ${it.formato === "historia" ? "a" : "v"}">${it.formato === "historia" ? "Historia" : it.formato === "carrusel" ? "Carrusel · " + n + " imágenes" : "Post"}</span></h3></div>
-   <button class="b b2" onclick="PL.sel=null;render()">Cerrar</button></div>
+  return `${su ? "" : `<div class="plDetCab"><div><div class="muted" style="font-size:13px">${esc(fechaEsp(it.fecha))} · ${esc(it.hora || "")} h</div><h3 style="margin:2px 0">${esc(TIPOS[it.tipo].n)} <span class="tag ${it.formato === "historia" ? "a" : "v"}">${it.formato === "historia" ? "Historia" : it.formato === "carrusel" ? "Carrusel · " + n + " imágenes" : "Post"}</span></h3></div>
+   <button class="b b2" onclick="PL.sel=null;render()">Cerrar</button></div>`}
    <div class="plPrev"><canvas id="plCanvas"></canvas>${n > 1 ? `<div class="plSl"><button class="b b2" onclick="plSlide(-1)">‹</button><span id="plSlN">${PL.slide + 1} / ${n}</span><button class="b b2" onclick="plSlide(1)">›</button></div>` : ""}</div>
    <div class="f" style="margin-top:12px">
     <label class="wide">Etiqueta en la imagen${etiquetaSelect(it.etiqueta, etDefecto(it), "plEtiqueta")}</label>
     <label class="wide">Diseño<select onchange="plCambio('diseno',+this.value)">${ds.map(([k, t], i) => `<option value="${i}" ${it.diseno % ds.length === i ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-    <label>Fecha<input type="date" value="${it.fecha}" onchange="plCambio('fecha',this.value)"></label><label>Hora<input type="time" value="${esc(it.hora || "")}" onchange="plCambio('hora',this.value)"></label>
+    ${su ? "" : `<label>Fecha<input type="date" value="${it.fecha}" onchange="plCambio('fecha',this.value)"></label><label>Hora<input type="time" value="${esc(it.hora || "")}" onchange="plCambio('hora',this.value)"></label>`}
+    ${it.tipo === "texto" ? `<label class="wide">Título<input value="${esc(it.titulo || "")}" oninput="suTexto('titulo',this.value)"></label><label class="wide">Texto (cada renglón es un párrafo)<textarea rows="4" oninput="suTexto('cuerpo',this.value)">${esc(it.cuerpo || "")}</textarea></label>` : ""}
+    ${it.tipo === "oferta" ? `<label>Precio de oferta<input inputmode="decimal" value="${esc(it.precioOferta || "")}" onchange="plCambio('precioOferta',this.value.replace(/[^0-9]/g,''))"></label>` : ""}
     ${TIPOS[it.tipo].modo === "libro" ? `<label class="wide">Libro<select onchange="plCambio('libros',[this.value])">${D.libros.filter(enStock).sort((a, b) => cmpTxt(a.titulo, b.titulo)).map(l => `<option value="${esc(l.codigo)}" ${it.libros[0] === l.codigo ? "selected" : ""}>${esc(l.titulo)}</option>`).join("")}</select></label>` : ""}
     ${libsSel ? `<div class="wide"><span class="muted" style="font-size:13px">Libros (${libsSel.length})</span><div class="plLibs">${libsSel.map((l, i) => `<span>${esc(l.titulo)}<button title="Quitar" onclick="plQuitar(${i})">×</button></span>`).join("")}
       <select onchange="if(this.value)plAgregar(this.value)"><option value="">+ Agregar libro</option>${D.libros.filter(enStock).sort((a, b) => cmpTxt(a.titulo, b.titulo)).map(l => `<option value="${esc(l.codigo)}">${esc(l.titulo)}</option>`).join("")}</select></div></div>` : ""}
@@ -1925,13 +2007,16 @@ function plDetalle(it) { const ds = disenosDe(it), n = slidesDe(it);
    <label style="display:block;margin-top:10px">Texto de la publicación<textarea id="plCap" rows="9" style="width:100%" onchange="plCambio('caption',this.value,true)">${esc(it.caption || "")}</textarea></label>
    <div class="tools" style="margin-top:10px"><button class="b b2" onclick="plOtraVersion()">Otra versión del texto</button><button class="b b2" onclick="plCopiar()">Copiar texto</button>
     <button class="b" onclick="plDescargar()">${n > 1 ? "Descargar las " + n + " imágenes" : "Descargar imagen"}</button><button class="b" onclick="plCompartir()">Compartir</button>
-    <button class="b ${it.estado === "publicado" ? "b2" : ""}" onclick="plCambio('estado','${it.estado === "publicado" ? "pendiente" : "publicado"}')">${it.estado === "publicado" ? "Marcar como pendiente" : "Marcar como publicada"}</button>
-    <button class="b b2" onclick="plBorrar()">Eliminar</button></div>
+    ${su ? "" : `<button class="b ${it.estado === "publicado" ? "b2" : ""}" onclick="plCambio('estado','${it.estado === "publicado" ? "pendiente" : "publicado"}')">${it.estado === "publicado" ? "Marcar como pendiente" : "Marcar como publicada"}</button>
+    <button class="b b2" onclick="plBorrar()">Eliminar</button>`}</div>
+   ${su ? `<div class="tools" style="margin-top:10px;align-items:flex-end"><label style="display:flex;flex-direction:column;font-size:13px">Guardar en el calendario el día<input id="suFecha" type="date" value="${hoy()}"></label><label style="display:flex;flex-direction:column;font-size:13px">Hora<input id="suHora" type="time"></label><button class="b b2" onclick="suGuardar()">Guardar en el calendario</button></div>` : ""}
    <p class="info">Para programarla: en <a href="https://business.facebook.com/latest/composer" target="_blank">Meta Business Suite</a> creá la publicación o historia, subí ${n > 1 ? "las imágenes en orden" : "la imagen"}, pegá el texto y elegí <b>Programar</b> con la fecha y hora indicadas.</p>`; }
 async function plDibujar() { const it = plItem(), cv = $("#plCanvas"); if (!it || !cv) return; await dibujarPieza(cv, it, PL.slide); const s = $("#plSlN"); if (s) s.textContent = `${PL.slide + 1} / ${slidesDe(it)}`; }
 function plEtiqueta(v) { const it = plItem(); if (!it) return; it.etiqueta = v === etDefecto(it) ? "" : v; persist(); render(); }
 function plSlide(d) { const it = plItem(); if (!it) return; const n = slidesDe(it); PL.slide = (PL.slide + d + n) % n; plDibujar(); }
 function plCambio(k, v, sinRender) { const it = plItem(); if (!it) return; it[k] = v; if (k === "libros" || k === "cita") { it.caption = captionPro(it); PL.slide = 0; }
+  if (k === "precioOferta") it.caption = captionPro(it);
+  if (IGSUB === "una") { if (!sinRender) render(); return; }
   if (k === "fecha") { const M = D.plan.meses[PL.mes]; if (v.slice(0, 7) !== PL.mes) { M.items = M.items.filter(i => i !== it); const N = (D.plan.meses[v.slice(0, 7)] = D.plan.meses[v.slice(0, 7)] || {items: []}); N.items.push(it); PL.mes = v.slice(0, 7); } }
   persist(k === "estado" ? (v === "publicado" ? "Marcada como publicada" : "Marcada como pendiente") : null); if (!sinRender) render(); }
 function plQuitar(i) { const it = plItem(); if (!it || it.libros.length <= 1) return toast("Tiene que quedar al menos un libro"); it.libros.splice(i, 1); plCambio("libros", it.libros); }
@@ -1941,7 +2026,7 @@ function plCopiar() { const t = $("#plCap").value; try { navigator.clipboard.wri
 async function plBlobs(it) { const n = slidesDe(it), out = []; const cv = document.createElement("canvas");
   for (let s = 0; s < n; s++) { await dibujarPieza(cv, it, s); out.push(await new Promise(ok => cv.toBlob(ok, "image/jpeg", .93))); } return out; }
 function plNombre(it, s, n) { const l = libro(it.libros[0]); return `Alquimia ${it.fecha} ${TIPOS[it.tipo].n}${l && TIPOS[it.tipo].modo === "libro" ? " " + l.titulo : ""}${n > 1 ? " " + (s + 1) : ""}.jpg`.replace(/[^\w áéíóúñÁÉÍÓÚÑ.-]/g, ""); }
-async function plDescargar() { const it = plItem(); if (!it) return; toast("Preparando…"); try { const bs = await plBlobs(it);
+async function plDescargar() { const it = plItem(); if (!it) return; D.insta.ultimaPub = new Date().toISOString(); toast("Preparando…"); try { const bs = await plBlobs(it);
   bs.forEach((b, s) => setTimeout(() => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = plNombre(it, s, bs.length); a.click(); }, s * 400));
   plCopiar(); } catch (e) { console.warn(e); toast("No se pudo generar la imagen"); } }
 async function plCompartir() { const it = plItem(); if (!it) return; const t = $("#plCap").value; try { navigator.clipboard.writeText(t); } catch (e) {}
