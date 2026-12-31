@@ -263,12 +263,6 @@ input.scan{font-size:18px;padding:11px 14px;border:2px solid var(--bordo);letter
 .plCrit{padding-left:18px;font-size:14px;line-height:1.5}.plChks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.plChk{font-size:14px;display:flex;gap:4px;align-items:center}
 body.oscuro .plI.post{background:#4a2424;color:#f3dede}body.oscuro .plI.carrusel{background:#4a3c22;color:#efe3c8}body.oscuro .plI.historia{background:#2f3346;color:#dfe3f0}body.oscuro .plLibs span{background:#3a302b;color:#eee}
 .igSub{display:flex;gap:6px;margin:4px 0 14px;background:rgba(143,36,36,.08);padding:4px;border-radius:12px;width:fit-content;max-width:100%}.igSub button{border:none;background:none;padding:9px 16px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer;color:inherit}.igSub button.on{background:#8f2424;color:#fff}
-.gKpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:700px){.gKpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gKpi.fuerte{grid-column:1/-1}.gKpi{padding:10px 12px}.gKpi b{font-size:21px}}
-.gKpi{border:1px solid var(--line,#e6dccb);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}.gKpi span{font-size:13px;opacity:.75}.gKpi b{font-size:24px;color:var(--verde)}.gKpi b.neg{color:var(--rojo)}.gKpi small{font-size:12px;opacity:.7}
-.gKpi.fuerte{background:rgba(46,125,50,.08);border-color:rgba(46,125,50,.35)}
-td.gReal,th.gReal{background:rgba(46,125,50,.08)}td.gReal b{color:var(--verde)}td.gReal b.neg{color:var(--rojo)}td.gReal small{display:block;font-size:11px;opacity:.7;font-weight:400}
-.c5{background:#f1e6f3;border-color:#dcc3e2}.c5 .t,.c5 .v{color:#6b3a78}body.oscuro .c5{background:#3a2c40;border-color:#5a4462}body.oscuro .c5 .t,body.oscuro .c5 .v{color:#e2c4ea}
-.cajas:has(.c5){grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1100px){.cajas:has(.c5){grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.cajas:has(.c5){grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -303,7 +297,7 @@ td.gReal,th.gReal{background:rgba(46,125,50,.08)}td.gReal b{color:var(--verde)}t
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "mama";
+const APP_VERSION = "rev";
 const FBCONF = {"apiKey":"AIzaSyCXDvxgk9mynVxUuxBOCLEJ9_bocoMs3V8","authDomain":"alquimia-libros.firebaseapp.com","projectId":"alquimia-libros","storageBucket":"alquimia-libros.firebasestorage.app","messagingSenderId":"919307709656","appId":"1:919307709656:web:452866bee8cb5b7185bbad"};
 const SEED = {libros: [], ventas: [], compras: [], gastos: []};
 const CATALOGO = {fecha: "26/12/2026", url: "https://catalogolink.com/alquimia-libros/", items: [{"titulo": "Alas De Sangre Rebecca Yarros", "precio": 20000, "agotado": false, "codigo": null}, {"titulo": "50 Proverbios Estoicos", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "76 Felipe Pigna", "precio": 23000, "agotado": false, "codigo": "F76"}, {"titulo": "Antes Que Se Enfríe El Café Toshikazu Kawaguchi", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "Antología Fernando Pessoa", "precio": 8000, "agotado": false, "codigo": null}, {"titulo": "Buscando A Ashley Danielle Steel", "precio": 12000, "agotado": false, "codigo": null}, {"titulo": "Así Habló Zaratustra Nietzsche", "precio": 12000, "agotado": false, "codigo": "Fasi"}, {"titulo": "Caos Magali Tajes", "precio": 13000, "agotado": false, "codigo": "Fcao"}, {"titulo": "Cómo Hacer Que Te Pasen Cosas Buenas Marián Rojas Estapé", "precio": 18000, "agotado": false, "codigo": "Fhac"}, {"titulo": "Crimen Y Castigo Dostoievsky", "precio": 14000, "agotado": false, "codigo": "Fcri"}, {"titulo": "Cuentos Poe", "precio": 13000, "agotado": false, "codigo": "Fcue"}, {"titulo": "Curioso Caso De Benjamín Button", "precio": 9000, "agotado": false, "codigo": "Fcur"}, {"titulo": "De La Tierra A La Luna Julio Verne", "precio": 10000, "agotado": false, "codigo": "Ftie"}, {"titulo": "El Buen Mal Samanta Schweblin", "precio": 21500, "agotado": false, "codigo": "Fbue"}, {"titulo": "El Camino Del Artista", "precio": 19000, "agotado": false, "codigo": null}, {"titulo": "El Eternauta", "precio": 23000, "agotado": false, "codigo": "Feter"}, {"titulo": "El Hombre En Busca De Sentido Viktor Frankl", "precio": 16000, "agotado": false, "codigo": "Fhom"}, {"titulo": "El Hombre Más Rico De Babilonia", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "El Hombre Y Sus Símbolos Carl Jung", "precio": 21000, "agotado": false, "codigo": null}, {"titulo": "El Idiota Dostoievsky", "precio": 15000, "agotado": false, "codigo": "Fidi"}, {"titulo": "Libro La Leyenda Del Jinete Sin Cabeza / El Fantasma De Canterville, De Washington Irving / Oscar Wilde", "precio": 9, "agotado": false, "codigo": "Fjin"}, {"titulo": "En Agosto Nos Vemos García Márquez", "precio": 19700, "agotado": false, "codigo": "Fago"}, {"titulo": "Si Lo Crees Lo Creas", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Encuentra Tu Persona Vitamina", "precio": 18000, "agotado": false, "codigo": "Fenc"}, {"titulo": "Este Dolor No Es Mio", "precio": 17000, "agotado": true, "codigo": "Fest"}, {"titulo": "Frankenstein Libertador", "precio": 11000, "agotado": false, "codigo": "Ffra"}, {"titulo": "Hábitos Atómicos", "precio": 18000, "agotado": false, "codigo": "Fhab"}, {"titulo": "Hamblet Shakespeare", "precio": 10000, "agotado": false, "codigo": "Fham"}, {"titulo": "Harry Potter I", "precio": 23000, "agotado": false, "codigo": "Fha1"}, {"titulo": "Harry Potter II", "precio": 23000, "agotado": false, "codigo": "Fha2"}, {"titulo": "La Clase De Griego Han Kang", "precio": 23500, "agotado": false, "codigo": "Fcla"}, {"titulo": "La Disciplina Marcará Tu Destino", "precio": 14000, "agotado": false, "codigo": "Fdis"}, {"titulo": "La Felicidad Rolón", "precio": 19000, "agotado": false, "codigo": "Ffel"}, {"titulo": "La Guerra De Los Mundos", "precio": 11000, "agotado": false, "codigo": "Fgue"}, {"titulo": "La Inteligencia Emocional Daniel Goleman", "precio": 18000, "agotado": false, "codigo": "Femo"}, {"titulo": "La Interpretación De Los Sueños Freud", "precio": 14000, "agotado": false, "codigo": null}, {"titulo": "La Paciente Silenciosa", "precio": 18000, "agotado": true, "codigo": null}, {"titulo": "La Soledad Gabriel Rolón", "precio": 19000, "agotado": true, "codigo": "Fsol"}, {"titulo": "La Vegetariana Han Kang", "precio": 21500, "agotado": false, "codigo": null}, {"titulo": "Las Cosas Que Perdímos En El Fuego Mariana Enrique", "precio": 22000, "agotado": true, "codigo": null}, {"titulo": "Los Cuatro Acuerdos", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Peligros De Fumar En La Cama", "precio": 22000, "agotado": false, "codigo": "Fpel"}, {"titulo": "Piensa Y Hágase Rico", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Los Secretos De La Mente Millonaria", "precio": 16500, "agotado": false, "codigo": null}, {"titulo": "Los Simpson Y La Filosofía", "precio": 16500, "agotado": true, "codigo": "Fsim"}, {"titulo": "Manual De Vida Epicteto", "precio": 15000, "agotado": false, "codigo": "Fepic"}, {"titulo": "Meditaciones Marco Aurelio T/B", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Memorias Del Subsuelo", "precio": 11000, "agotado": false, "codigo": null}, {"titulo": "Mi Psicóloga Me Dijo", "precio": 17000, "agotado": false, "codigo": null}, {"titulo": "Muchas Vidas Muchos Maestros", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Noticia De Un Secuestro Gabriel García Márquez", "precio": 12000, "agotado": true, "codigo": null}, {"titulo": "Nuestra Parte De Noche Mariana Enriquez", "precio": 38000, "agotado": false, "codigo": null}, {"titulo": "Odisea Homero", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Padre Rico Padre Pobre", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "Rebelión En La Granja Orwell", "precio": 9000, "agotado": true, "codigo": null}, {"titulo": "Recupera Tu Mente, Reconquista Tu Vida - Marian Rojas Estapé", "precio": 18000, "agotado": false, "codigo": null}, {"titulo": "El Contrato Social - Rousseau - Tomo I - Gredos", "precio": 16000, "agotado": false, "codigo": null}, {"titulo": "Sobre La Brevedad De La Vida Séneca", "precio": 15000, "agotado": false, "codigo": "Fsen"}, {"titulo": "Todo Mafalda", "precio": 34000, "agotado": true, "codigo": "Fmaf"}, {"titulo": "Tras Las Huellas De Su Padre Danielle Steel", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "Túnel Ernesto Sabato", "precio": 15000, "agotado": false, "codigo": null}, {"titulo": "Veinte Mil Leguas De Viaje Submarino", "precio": 10000, "agotado": false, "codigo": null}, {"titulo": "Noches Blancas Dostoievski", "precio": 8000, "agotado": true, "codigo": null}, {"titulo": "Relato De Un Náufrago - Debolsillo - Gabriel Garcia Marquez", "precio": 11000, "agotado": true, "codigo": null}, {"titulo": "El Alquimista", "precio": 16000, "agotado": true, "codigo": "Falq"}, {"titulo": "Bushido El Alma De Japón", "precio": 10000, "agotado": true, "codigo": null}, {"titulo": "Harry Potter III", "precio": 23000, "agotado": false, "codigo": "Fha3"}, {"titulo": "1984 Orwell", "precio": 13000, "agotado": false, "codigo": null}, {"titulo": "El Monje Que Vendió Su Ferrari - Sharman Robin", "precio": 14000, "agotado": true, "codigo": null}, {"titulo": "La Biblioteca De Media Noche", "precio": 17000, "agotado": true, "codigo": "Fbib"}, {"titulo": "La Casa De Los Espíritus Isabel Allende", "precio": 25000, "agotado": true, "codigo": "Fcas"}, {"titulo": "El Club De Las 5 Am", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Amanecer En La Cosecha Suzanne Collins.", "precio": 25000, "agotado": true, "codigo": null}, {"titulo": "De Mi Para Mi Vol 1", "precio": 18000, "agotado": true, "codigo": "Fdem"}, {"titulo": "Cadáver Exquisito", "precio": 17000, "agotado": true, "codigo": "Fcad"}, {"titulo": "El Duelo Grabiel Rolón", "precio": 17000, "agotado": true, "codigo": "Fdue"}, {"titulo": "El Poder De Las Palabras Mariano Sigman", "precio": 19000, "agotado": true, "codigo": null}, {"titulo": "Meditaciones Marco Aurelio T/D", "precio": 20000, "agotado": true, "codigo": "Fmed"}]};
@@ -393,31 +387,28 @@ function vCalc(v) {
   const repos = v.cantidad * v.costo; return {total, com, neto: total - com, repos, gan: total - com - repos};
 }
 const cTotal = c => c.cantidad * c.costo;
-const esMama = x => !!x && x.duenio === "mama";
-const VA = () => D.ventas.filter(v => !esMama(v));
-const GA = () => D.gastos.filter(g => g.tipo !== "mama");
-const hayMama = () => D.compras.some(esMama) || D.ventas.some(esMama) || D.gastos.some(g => g.tipo === "mama");
+/* Deshace, si quedó aplicada, la separación de libros que se quitó de la app */
+function limpiarSepMama() { const L = D.config && D.config.mamaLog; if (!L) return;
+  D.compras = D.compras.filter(c => !(L.creadas || []).includes(c.id)); for (const o of L.compras || []) { const i = D.compras.findIndex(c => c.id === o.id); if (i >= 0) D.compras[i] = o; }
+  for (const id of L.ventas || []) { const v = D.ventas.find(x => x.id === id); if (v) { delete v.duenio; v.nota = (v.nota || "").replace(" [Ejemplar de Mamá]", "").replace("[Ejemplar de Mamá]", "").trim(); } }
+  delete D.config.mamaLog; persist(); }
 function calc() {
   const p = D.config.pctDueno; const st = {};
-  D.libros.forEach(l => st[l.codigo] = {comp: 0, compPesos: 0, compRep: 0, vend: 0, repos: 0, gan: 0, compMama: 0, vendMama: 0});
+  D.libros.forEach(l => st[l.codigo] = {comp: 0, compPesos: 0, compRep: 0, vend: 0, repos: 0, gan: 0});
   let repos = 0, gan = 0, compRep = 0, compNeg = 0, gastos = 0, retiros = 0, ventas = 0, com = 0;
-  const M = {vend: 0, com: 0, costo: 0, inv: 0, entregas: 0, unidades: 0, vendidas: 0};
   for (const v of D.ventas) {
-    if (esMama(v)) { const k = vCalc(v), s = st[v.codigo]; M.vend += k.total; M.com += k.com; M.costo += k.repos; M.vendidas += v.cantidad; if (s) { s.vend += v.cantidad; s.vendMama += v.cantidad; } continue; }
     const k = vCalc(v); repos += k.repos; gan += k.gan; ventas += k.total; com += k.com;
     const s = st[v.codigo]; if (s) { s.vend += v.cantidad; s.repos += k.repos; s.gan += k.gan; }
   }
   for (const c of D.compras) {
-    if (esMama(c)) { const s = st[c.codigo]; M.inv += cTotal(c); M.unidades += c.cantidad; if (s) { s.comp += c.cantidad; s.compMama += c.cantidad; } continue; }
     const t = cTotal(c); if (c.fuente === "reposicion") compRep += t; if (c.fuente === "negocio") compNeg += t;
     const s = st[c.codigo]; if (s) { s.comp += c.cantidad; s.compPesos += t; if (c.fuente === "reposicion") s.compRep += c.cantidad; }
   }
-  for (const g of D.gastos) { if (g.tipo === "mama") M.entregas += g.monto; else if (g.tipo === "retiro") retiros += g.monto; else gastos += g.monto; }
-  for (const l of D.libros) { const s = st[l.codigo]; s.stock = (l.stockIni || 0) + s.comp - s.vend; s.mama = s.compMama - s.vendMama; s.alq = s.stock - s.mama;
+  for (const g of D.gastos) { if (g.tipo === "retiro") retiros += g.monto; else gastos += g.monto; }
+  for (const l of D.libros) { const s = st[l.codigo]; s.stock = (l.stockIni || 0) + s.comp - s.vend;
     s.aviso = !l.activo ? (s.stock <= 0 ? "Agotado (no se repone)" : "No se repone") : (s.stock <= (l.minimo || 0) ? "REPONER" : "OK"); }
   const cajaRepos = repos - compRep, dueno = gan * p - retiros, negocio = D.config.arranque + gan * (1 - p) - gastos - compNeg;
-  M.aEntregar = M.vend - M.com - M.entregas; M.gan = M.vend - M.com - M.costo;
-  return {st, cajaRepos, dueno, negocio, mama: M, total: cajaRepos + dueno + negocio + M.aEntregar, ventas, com, gan, gastos, retiros, compRep, compNeg};
+  return {st, cajaRepos, dueno, negocio, total: cajaRepos + dueno + negocio, ventas, com, gan, gastos, retiros, compRep, compNeg};
 }
 function proveedores(C) {
   const m = {};
@@ -455,7 +446,7 @@ function renderEstado() {
 }
 function bannerArchivo() { return estadoNube === "error" ? `<div class="banner w">⚠ No hay conexión con la nube. Lo que cargues queda en esta compu y se sube solo cuando vuelva internet. No cierres la página hasta que diga "Guardado en la nube".</div>` : ""; }
 function render() {
-  const C = calc(); const R = {inicio, vender, comprar, gastos, libros, prov, diario, graf, insta, plan: insta, mama: pMama, catalogo, datos, ajustes}[tab];
+  const C = calc(); const R = {inicio, vender, comprar, gastos, libros, prov, diario, graf, insta, plan: insta, catalogo, datos, ajustes}[tab];
   $("#main").dataset.tab = tab; $("#main").innerHTML = R(C); if (R.after) R.after(C); tarjetizar();
 }
 function tarjetizar() { document.querySelectorAll("#main table").forEach(t => { const hs = [...t.querySelectorAll("thead th")].map(th => th.textContent.trim());
@@ -470,7 +461,7 @@ const val = id => document.getElementById(id).value;
 /* ---------- INICIO ---------- */
 function inicio(C) {
   const cajaReal = D.cajaReal; const dif = cajaReal === null || cajaReal === "" ? null : num(cajaReal) - C.total;
-  const mes = hoy().slice(0, 7); const vm = VA().filter(v => (v.fecha || "").startsWith(mes));
+  const mes = hoy().slice(0, 7); const vm = D.ventas.filter(v => (v.fecha || "").startsWith(mes));
   const vmTot = vm.reduce((a, v) => a + vCalc(v).total, 0), vmGan = vm.reduce((a, v) => a + vCalc(v).gan, 0), vmUn = vm.reduce((a, v) => a + v.cantidad, 0);
   const top = D.libros.map(l => ({l, s: C.st[l.codigo]})).filter(x => x.s.vend > 0).sort((a, b) => b.s.vend - a.s.vend || b.s.gan - a.s.gan).slice(0, 5);
   const rep = D.libros.filter(l => C.st[l.codigo].aviso === "REPONER");
@@ -481,9 +472,7 @@ function inicio(C) {
   <div class="cajas">${caja("c1", "Plata de reposición", C.cajaRepos, "Para volver a comprar lo vendido. No se toca.")}
   ${caja("c2", "Plata del dueño", C.dueno, Math.round(D.config.pctDueno * 100) + "% de la ganancia − retiros")}
   ${caja("c3", "Plata del negocio", C.negocio, "Su parte − gastos − compras del negocio")}
-  ${hayMama() ? caja("c5", "Plata de Mamá", C.mama.aEntregar, "Lo cobrado por sus libros − lo que ya le entregaste") : ""}
-  ${caja("c4", "Total que debería haber", C.total, hayMama() ? "Suma de las 4 cajas (incluye la de Mamá)" : "Suma de las 3 cajas")}</div>
-  ${bannerMama(C)}
+  ${caja("c4", "Total que debería haber", C.total, "Suma de las 3 cajas")}</div>
   <div class="grid2" style="margin-top:16px">
    <div class="card"><h3 style="margin-top:0">Control de caja</h3>
     <label>Plata que tengo HOY (efectivo + banco + Mercado Pago)<input id="cajaReal" inputmode="decimal" value="${cajaReal ?? ""}" placeholder="Escribí el total" onchange="D.cajaReal=this.value===''?null:num(this.value);D.config.cajaFecha=new Date().toISOString();persist('Guardado');render()"></label>
@@ -512,7 +501,6 @@ function vender(C) {
    <label class="wide">Libro (escribí para buscar)<input id="vLibro" list="dlLibros" autocomplete="off" value="${l ? esc(l.titulo + " · " + l.codigo) : ""}" oninput="vInfo()" required></label>
    <label>Cantidad<input type="number" id="vCant" min="1" value="${e ? e.cantidad : 1}" oninput="vInfo()" required></label>
    <label>Precio cobrado c/u<input id="vPrecio" inputmode="decimal" value="${e ? e.precio : ""}" placeholder="precio de lista" oninput="vInfo()"></label>
-   <label id="vDueL" style="display:${e && esMama(e) ? "flex" : "none"}">¿De quién es el ejemplar?<select id="vDuenio" onchange="this.dataset.tocado=1;vInfo()"><option value="">Alquimia</option><option value="mama" ${e && esMama(e) ? "selected" : ""}>Mamá</option></select></label>
    <label>Cómo pagó<select id="vMedio" onchange="vInfo()">${MEDIOS.map(m => `<option ${e && e.medio === m ? "selected" : ""}>${m}</option>`).join("")}</select></label>
    <label class="wide">Nota (opcional)<input id="vNota" value="${e ? esc(e.nota) : ""}"></label>
    <div style="display:flex;gap:8px"><button class="b">${e ? "Guardar cambios" : "Guardar venta"}</button>${e ? `<button type="button" class="b b2" onclick="edit.venta=null;render()">Cancelar</button>` : ""}</div>
@@ -524,18 +512,15 @@ function vInfo() {
   const c = codigoDe(val("vLibro")), box = $("#vInfo"); if (!box) return;
   if (!c) { box.innerHTML = val("vLibro") ? `<div class="info">No encuentro ese libro. Si es nuevo, primero agregalo en <a href="#" onclick="go('libros');return false">Libros</a>.</div>` : ""; return; }
   const l = libro(c), C = calc(), cant = num(val("vCant")) || 0, precio = val("vPrecio") === "" ? l.precio : num(val("vPrecio"));
-  const k = vCalc({cantidad: cant, precio, costo: l.costo, medio: val("vMedio")}), s = C.st[c], dl = $("#vDueL"), ds = $("#vDuenio");
-  if (dl) { const ver = s.mama > 0 || ds.value === "mama"; dl.style.display = ver ? "flex" : "none"; if (!ds.dataset.tocado && !edit.venta) ds.value = s.mama > 0 && s.alq <= 0 ? "mama" : (ver ? ds.value : ""); }
-  if (ds && ds.value === "mama") { box.innerHTML = `<div class="calc"><span>${esc(l.titulo)} · stock: <b>${s.stock}</b> (Alquimia ${s.alq} · Mamá ${s.mama})</span><span>Total: <b>${money(k.total)}</b></span>${k.com ? `<span>Comisión MP: <b>${money(k.com)}</b></span>` : ""}<span>Para Mamá: <b>${money(k.neto)}</b></span><span class="muted">No cuenta como ingreso ni ganancia de Alquimia.</span></div>`; return; }
-  box.innerHTML = `<div class="calc"><span>${esc(l.titulo)} · ${esc(l.proveedor)} · stock: <b>${s.stock}</b>${s.mama > 0 ? ` (Alquimia ${s.alq} · Mamá ${s.mama})` : ""}</span><span>Total: <b>${money(k.total)}</b></span>
+  const k = vCalc({cantidad: cant, precio, costo: l.costo, medio: val("vMedio")});
+  box.innerHTML = `<div class="calc"><span>${esc(l.titulo)} · ${esc(l.proveedor)} · stock: <b>${C.st[c].stock}</b></span><span>Total: <b>${money(k.total)}</b></span>
    ${k.com ? `<span>Comisión MP: <b>${money(k.com)}</b></span>` : ""}<span>Para reponer: <b style="color:var(--amar)">${money(k.repos)}</b></span><span>Ganancia: <b style="color:var(--verde)">${money(k.gan)}</b></span></div>`;
 }
 function guardarVenta(ev) {
   ev.preventDefault(); const c = codigoDe(val("vLibro")); if (!c) return toast("Elegí un libro de la lista");
   const l = libro(c); const v = {fecha: val("vFecha"), codigo: c, cantidad: Math.max(1, Math.round(num(val("vCant")))),
-    precio: val("vPrecio") === "" ? l.precio : num(val("vPrecio")), medio: val("vMedio"), nota: val("vNota"), duenio: ($("#vDuenio") || {}).value === "mama" ? "mama" : ""};
-  if (!v.duenio) delete v.duenio;
-  if (edit.venta) { const o = D.ventas.find(x => x.id === edit.venta); if (!v.duenio) delete o.duenio; Object.assign(o, v, {costo: o.codigo === c ? o.costo : l.costo}); edit.venta = null; persist("Venta modificada"); }
+    precio: val("vPrecio") === "" ? l.precio : num(val("vPrecio")), medio: val("vMedio"), nota: val("vNota")};
+  if (edit.venta) { const o = D.ventas.find(x => x.id === edit.venta); Object.assign(o, v, {costo: o.codigo === c ? o.costo : l.costo}); edit.venta = null; persist("Venta modificada"); }
   else { D.ventas.push(Object.assign({id: uid(), costo: l.costo}, v)); persist("Venta guardada"); }
   render(); setTimeout(() => { const i = $("#vScan"); if (i) i.focus(); }, 50);
 }
@@ -550,7 +535,6 @@ function comprar(C) {
    <label class="wide">Libro (escribí para buscar)<input id="cLibro" list="dlLibros" autocomplete="off" value="${l ? esc(l.titulo + " · " + l.codigo) : ""}" oninput="cInfo()" required></label>
    <label>Cantidad<input type="number" id="cCant" min="1" value="${e ? e.cantidad : 1}" oninput="cInfo()" required></label>
    <label>Costo c/u<input id="cCosto" inputmode="decimal" value="${e ? e.costo : ""}" placeholder="costo de Libros" oninput="cInfo()"></label>
-   <label class="wide">¿De quién son estos libros?<select id="cDuenio"><option value="">De Alquimia</option><option value="mama" ${e && esMama(e) ? "selected" : ""}>De Mamá (no cuentan como inversión de Alquimia)</option></select></label>
    <label class="wide">¿Con qué plata la pagaste?<select id="cFuente">${Object.entries(FUENTES).map(([k, t]) => `<option value="${k}" ${(e ? e.fuente : ultimaFuente) === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
    <label class="wide">Nota (opcional)<input id="cNota" value="${e ? esc(e.nota) : ""}"></label>
    <div style="display:flex;gap:8px"><button class="b">${e ? "Guardar cambios" : "Guardar compra"}</button>${e ? `<button type="button" class="b b2" onclick="edit.compra=null;render()">Cancelar</button>` : ""}</div>
@@ -568,9 +552,8 @@ function cInfo() {
 function guardarCompra(ev) {
   ev.preventDefault(); const c = codigoDe(val("cLibro")); if (!c) return toast("Elegí un libro de la lista");
   const l = libro(c); const v = {fecha: val("cFecha"), codigo: c, cantidad: Math.max(1, Math.round(num(val("cCant")))),
-    costo: val("cCosto") === "" ? l.costo : num(val("cCosto")), fuente: val("cFuente"), nota: val("cNota"), duenio: val("cDuenio") === "mama" ? "mama" : ""};
-  if (!v.duenio) delete v.duenio;
-  if (edit.compra) { const o = D.compras.find(x => x.id === edit.compra); if (!v.duenio) delete o.duenio; Object.assign(o, v); edit.compra = null; persist("Compra modificada"); }
+    costo: val("cCosto") === "" ? l.costo : num(val("cCosto")), fuente: val("cFuente"), nota: val("cNota")};
+  if (edit.compra) { Object.assign(D.compras.find(x => x.id === edit.compra), v); edit.compra = null; persist("Compra modificada"); }
   else { D.compras.push(Object.assign({id: uid()}, v)); persist("Compra guardada"); ultimaFuente = v.fuente; }
   render(); setTimeout(() => { const i = $("#cScan"); if (i) i.focus(); }, 50);
 }
@@ -581,7 +564,7 @@ function gastos(C) {
   return `<h2>Gastos y retiros</h2><p class="sub">Los gastos del local salen de la plata del negocio. Los retiros salen de la plata del dueño.</p>
   <div class="card"><form class="f" onsubmit="guardarGasto(event)">
    <label>Fecha<input type="date" id="gFecha" value="${e ? e.fecha : hoy()}" required></label>
-   <label>Tipo<select id="gTipo"><option value="gasto" ${e && e.tipo === "gasto" ? "selected" : ""}>Gasto del local</option><option value="retiro" ${e && e.tipo === "retiro" ? "selected" : ""}>Retiro para mí</option><option value="mama" ${e && e.tipo === "mama" ? "selected" : ""}>Entrega de plata a Mamá</option></select></label>
+   <label>Tipo<select id="gTipo"><option value="gasto" ${e && e.tipo === "gasto" ? "selected" : ""}>Gasto del local</option><option value="retiro" ${e && e.tipo === "retiro" ? "selected" : ""}>Retiro para mí</option></select></label>
    <label class="wide">Detalle<input id="gDet" value="${e ? esc(e.detalle) : ""}" placeholder="ej: bolsas, internet, comida" required></label>
    <label>Monto<input id="gMonto" inputmode="decimal" value="${e ? e.monto : ""}" required></label>
    <label>Medio de pago<select id="gMedio">${MEDIOS.map(m => `<option ${e && e.medio === m ? "selected" : ""}>${m}</option>`).join("")}</select></label>
@@ -615,14 +598,14 @@ function tablaMovHTML(tipo) {
   if (!rows.length) return `<p class="muted">No hay nada cargado${q || f.mes ? " con ese filtro" : ""}.</p>`;
   const act = (k, id) => `<td class="n"><button class="mini" onclick="edit.${k}='${id}';render();window.scrollTo(0,0)">Editar</button> <button class="mini x" onclick="borrar('${tipo}','${id}')">Borrar</button></td>`;
   if (tipo === "ventas") { let T = {c: 0, t: 0, r: 0, g: 0};
-    const h = rows.map(v => { const k = vCalc(v), l = libro(v.codigo); T.c += v.cantidad; T.t += k.total; if (!esMama(v)) { T.r += k.repos; T.g += k.gan; }
-      return `<tr><td>${fFecha(v.fecha)}</td><td>${esc(l ? l.titulo : v.codigo)}${esMama(v) ? ' <span class="tag a">De Mamá</span>' : ""}</td><td>${esc(l ? l.proveedor : "")}</td><td class="n">${v.cantidad}</td><td class="n">${money(k.total)}</td><td>${esc(v.medio)}</td><td class="n">${esMama(v) ? "—" : money(k.repos)}</td><td class="n" style="color:var(--verde)">${esMama(v) ? "Para Mamá" : money(k.gan)}</td>${act("venta", v.id)}</tr>`; }).join("");
+    const h = rows.map(v => { const k = vCalc(v), l = libro(v.codigo); T.c += v.cantidad; T.t += k.total; T.r += k.repos; T.g += k.gan;
+      return `<tr><td>${fFecha(v.fecha)}</td><td>${esc(l ? l.titulo : v.codigo)}</td><td>${esc(l ? l.proveedor : "")}</td><td class="n">${v.cantidad}</td><td class="n">${money(k.total)}</td><td>${esc(v.medio)}</td><td class="n">${money(k.repos)}</td><td class="n" style="color:var(--verde)">${money(k.gan)}</td>${act("venta", v.id)}</tr>`; }).join("");
     return `<div class="scroll"><table><thead><tr><th>Fecha</th><th>Libro</th><th>Proveedor</th><th class="n">Cant.</th><th class="n">Total</th><th>Pago</th><th class="n">Para reponer</th><th class="n">Ganancia</th><th></th></tr></thead><tbody>${h}</tbody><tfoot><tr><td colspan="3">${rows.length} ventas</td><td class="n">${T.c}</td><td class="n">${money(T.t)}</td><td></td><td class="n">${money(T.r)}</td><td class="n">${money(T.g)}</td><td></td></tr></tfoot></table></div>`; }
   if (tipo === "compras") { let T = {c: 0, t: 0};
     const h = rows.map(v => { const l = libro(v.codigo), t = cTotal(v); T.c += v.cantidad; T.t += t;
-      return `<tr><td>${fFecha(v.fecha)}</td><td>${esc(l ? l.titulo : v.codigo)}${esMama(v) ? ' <span class="tag a">De Mamá</span>' : ""}</td><td>${esc(l ? l.proveedor : "")}</td><td class="n">${v.cantidad}</td><td class="n">${money(v.costo)}</td><td class="n">${money(t)}</td><td><span class="tag ${v.fuente === "propia" ? "g" : v.fuente === "reposicion" ? "a" : "v"}">${FUENTES[v.fuente]}</span></td>${act("compra", v.id)}</tr>`; }).join("");
+      return `<tr><td>${fFecha(v.fecha)}</td><td>${esc(l ? l.titulo : v.codigo)}</td><td>${esc(l ? l.proveedor : "")}</td><td class="n">${v.cantidad}</td><td class="n">${money(v.costo)}</td><td class="n">${money(t)}</td><td><span class="tag ${v.fuente === "propia" ? "g" : v.fuente === "reposicion" ? "a" : "v"}">${FUENTES[v.fuente]}</span></td>${act("compra", v.id)}</tr>`; }).join("");
     return `<div class="scroll"><table><thead><tr><th>Fecha</th><th>Libro</th><th>Proveedor</th><th class="n">Cant.</th><th class="n">Costo c/u</th><th class="n">Total</th><th>Pagado con</th><th></th></tr></thead><tbody>${h}</tbody><tfoot><tr><td colspan="3">${rows.length} compras</td><td class="n">${T.c}</td><td></td><td class="n">${money(T.t)}</td><td colspan="2"></td></tr></tfoot></table></div>`; }
-  let T = 0; const h = rows.map(g => { T += g.monto; return `<tr><td>${fFecha(g.fecha)}</td><td><span class="tag ${g.tipo === "retiro" ? "a" : g.tipo === "mama" ? "v" : "g"}">${g.tipo === "retiro" ? "Retiro para mí" : g.tipo === "mama" ? "Entrega a Mamá" : "Gasto del local"}</span></td><td>${esc(g.detalle)}</td><td>${esc(g.medio)}</td><td class="n">${money(g.monto)}</td>${act("gasto", g.id)}</tr>`; }).join("");
+  let T = 0; const h = rows.map(g => { T += g.monto; return `<tr><td>${fFecha(g.fecha)}</td><td><span class="tag ${g.tipo === "retiro" ? "a" : "g"}">${g.tipo === "retiro" ? "Retiro para mí" : "Gasto del local"}</span></td><td>${esc(g.detalle)}</td><td>${esc(g.medio)}</td><td class="n">${money(g.monto)}</td>${act("gasto", g.id)}</tr>`; }).join("");
   return `<div class="scroll"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Medio</th><th class="n">Monto</th><th></th></tr></thead><tbody>${h}</tbody><tfoot><tr><td colspan="4">${rows.length} movimientos</td><td class="n">${money(T)}</td><td></td></tr></tfoot></table></div>`;
 }
 function borrar(tipo, id) {
@@ -778,126 +761,40 @@ function prov(C) {
 /* ---------- DIARIO Y MENSUAL ---------- */
 let fDia = {mes: hoy().slice(0, 7), todos: false, anio: hoy().slice(0, 4)};
 function movDias() {
-  const m = {}; const g = f => m[f] || (m[f] = {f, un: 0, ing: 0, com: 0, comp: 0, gas: 0, ret: 0, prop: 0, cmv: 0, gb: 0});
-  for (const v of D.ventas) { const k = vCalc(v), d = g(v.fecha || ""); if (esMama(v)) { d.mama = (d.mama || 0) + k.neto; continue; } d.un += v.cantidad; d.ing += k.total; d.com += k.com; d.cmv += k.repos; d.gb += k.gan; }
-  for (const c of D.compras) { const d = g(c.fecha || ""); if (esMama(c)) continue; if (c.fuente === "propia") d.prop += cTotal(c); else d.comp += cTotal(c); }
-  for (const x of D.gastos) { const d = g(x.fecha || ""); if (x.tipo === "mama") { d.mama = (d.mama || 0) - x.monto; continue; } if (x.tipo === "retiro") d.ret += x.monto; else d.gas += x.monto; }
-  Object.values(m).forEach(d => { d.egr = d.comp + d.gas + d.ret; d.saldo = d.ing - d.com - d.egr; d.gr = d.gb - d.gas; });
+  const m = {}; const g = f => m[f] || (m[f] = {f, un: 0, ing: 0, com: 0, comp: 0, gas: 0, ret: 0, prop: 0});
+  for (const v of D.ventas) { const k = vCalc(v), d = g(v.fecha || ""); d.un += v.cantidad; d.ing += k.total; d.com += k.com; }
+  for (const c of D.compras) { const d = g(c.fecha || ""); if (c.fuente === "propia") d.prop += cTotal(c); else d.comp += cTotal(c); }
+  for (const x of D.gastos) { const d = g(x.fecha || ""); if (x.tipo === "retiro") d.ret += x.monto; else d.gas += x.monto; }
+  Object.values(m).forEach(d => { d.egr = d.comp + d.gas + d.ret; d.saldo = d.ing - d.com - d.egr; });
   return m;
 }
 function diario() {
-  const M = movDias(); const dias = Object.keys(M).filter(Boolean).sort(); const verMama = hayMama();
+  const M = movDias(); const dias = Object.keys(M).filter(Boolean).sort();
   let acum = D.config.arranque + (M[""] ? M[""].saldo : 0); const acumDe = {};
   for (const f of dias) { acum += M[f].saldo; acumDe[f] = acum; }
   const anios = [...new Set([hoy().slice(0, 4), ...dias.map(d => d.slice(0, 4))])].sort().reverse();
   const meses = [...new Set([hoy().slice(0, 7), ...dias.map(d => d.slice(0, 7))])].sort().reverse();
-  const fila = (lab, d, ac) => `<tr class="${d.ing || d.egr || d.prop ? "" : "gris"}"><td><b>${lab}</b></td><td class="n">${d.un}</td><td class="n" style="color:var(--verde)">${money(d.ing)}</td><td class="n">${money(d.com)}</td><td class="n">${money(d.comp)}</td><td class="n">${money(d.gas)}</td><td class="n">${money(d.ret)}</td><td class="n" style="color:var(--rojo)">${money(d.egr)}</td><td class="n"><b class="${d.saldo < 0 ? "neg" : ""}">${money(d.saldo)}</b></td>${ac === undefined ? "" : `<td class="n">${money(ac)}</td>`}<td class="n muted">${money(d.cmv)}</td><td class="n gReal"><b class="${d.gr < 0 ? "neg" : ""}">${money(d.gr)}</b>${d.ing > 0 ? `<small>${Math.round(d.gr / d.ing * 100)}% de lo vendido</small>` : ""}</td><td class="n muted">${money(d.prop)}</td>${verMama ? `<td class="n muted">${money(d.mama || 0)}</td>` : ""}</tr>`;
-  const cab = ac => `<thead><tr><th></th><th class="n">Libros vendidos</th><th class="n">Ingresos</th><th class="n">Comisión MP</th><th class="n">Compras pagadas</th><th class="n">Gastos del local</th><th class="n">Retiros</th><th class="n">Total egresos</th><th class="n">Saldo</th>${ac ? `<th class="n">Saldo acumulado</th>` : ""}<th class="n">Costo de lo vendido</th><th class="n gReal">Ganancia real</th><th class="n">Plata propia (aporte)</th>${verMama ? `<th class="n">Plata de Mamá (cobrado − entregado)</th>` : ""}</tr></thead>`;
-  const sum = arr => arr.reduce((a, d) => { for (const k of ["un", "ing", "com", "comp", "gas", "ret", "egr", "saldo", "prop", "cmv", "gb", "gr", "mama"]) a[k] += d[k] || 0; return a; }, {un: 0, ing: 0, com: 0, comp: 0, gas: 0, ret: 0, egr: 0, saldo: 0, prop: 0, cmv: 0, gb: 0, gr: 0, mama: 0});
+  const fila = (lab, d, ac) => `<tr class="${d.ing || d.egr || d.prop ? "" : "gris"}"><td><b>${lab}</b></td><td class="n">${d.un}</td><td class="n" style="color:var(--verde)">${money(d.ing)}</td><td class="n">${money(d.com)}</td><td class="n">${money(d.comp)}</td><td class="n">${money(d.gas)}</td><td class="n">${money(d.ret)}</td><td class="n" style="color:var(--rojo)">${money(d.egr)}</td><td class="n"><b class="${d.saldo < 0 ? "neg" : ""}">${money(d.saldo)}</b></td>${ac === undefined ? "" : `<td class="n">${money(ac)}</td>`}<td class="n muted">${money(d.prop)}</td></tr>`;
+  const cab = ac => `<thead><tr><th></th><th class="n">Libros vendidos</th><th class="n">Ingresos</th><th class="n">Comisión MP</th><th class="n">Compras pagadas</th><th class="n">Gastos del local</th><th class="n">Retiros</th><th class="n">Total egresos</th><th class="n">Saldo</th>${ac ? `<th class="n">Saldo acumulado</th>` : ""}<th class="n">Plata propia (aporte)</th></tr></thead>`;
+  const sum = arr => arr.reduce((a, d) => { for (const k of ["un", "ing", "com", "comp", "gas", "ret", "egr", "saldo", "prop"]) a[k] += d[k]; return a; }, {un: 0, ing: 0, com: 0, comp: 0, gas: 0, ret: 0, egr: 0, saldo: 0, prop: 0});
   // mensual
   const mensual = MESES.map((n, i) => { const k = fDia.anio + "-" + String(i + 1).padStart(2, "0"); return [n, sum(dias.filter(d => d.startsWith(k)).map(d => M[d]))]; });
   const tAnio = sum(mensual.map(x => x[1]));
   // diario
-  const [y, mm] = fDia.mes.split("-").map(Number); const nd = new Date(y, mm, 0).getDate(); const vacio = {un: 0, ing: 0, com: 0, comp: 0, gas: 0, ret: 0, egr: 0, saldo: 0, prop: 0, cmv: 0, gb: 0, gr: 0};
+  const [y, mm] = fDia.mes.split("-").map(Number); const nd = new Date(y, mm, 0).getDate(); const vacio = {un: 0, ing: 0, com: 0, comp: 0, gas: 0, ret: 0, egr: 0, saldo: 0, prop: 0};
   let ultimo = D.config.arranque; for (const f of dias) if (f < fDia.mes + "-01") ultimo = acumDe[f];
   const filasDia = []; for (let d = 1; d <= nd; d++) { const f = fDia.mes + "-" + String(d).padStart(2, "0"); if (acumDe[f] !== undefined) ultimo = acumDe[f];
     if (fDia.todos || M[f]) filasDia.push(fila(new Date(y, mm - 1, d).toLocaleDateString("es-AR", {weekday: "short", day: "2-digit", month: "2-digit"}) + (f === hoy() ? " · hoy" : ""), M[f] || vacio, ultimo)); }
   const tMes = sum(Object.keys(M).filter(f => f.startsWith(fDia.mes)).map(f => M[f]));
-  const dH = M[hoy()] || vacio, ay = new Date(); ay.setDate(ay.getDate() - 1); const dA = M[ay.toISOString().slice(0, 10)] || vacio;
-  const tMesAct = sum(Object.keys(M).filter(f => f.startsWith(hoy().slice(0, 7))).map(f => M[f]));
-  const diasMes = Object.keys(M).filter(f => f.startsWith(hoy().slice(0, 7)) && M[f].ing > 0).length;
-  const kpi = (t, v, sub, cls) => `<div class="gKpi ${cls || ""}"><span>${t}</span><b class="${v < 0 ? "neg" : ""}">${money(v)}</b><small>${sub}</small></div>`;
   return `<h2>Diario y mensual</h2><p class="sub">Ingresos y egresos de cada día y de cada mes. Sin límite de años. Saldo = ingresos − comisión − egresos.</p>
-  <div class="card"><h3 style="margin-top:0">Ganancia real</h3><div class="gKpis">
-   ${kpi("Hoy", dH.gr, dH.un ? `${dH.un} ${dH.un === 1 ? "libro vendido" : "libros vendidos"} por ${money(dH.ing)}` : "Todavía no hay ventas hoy", "fuerte")}
-   ${kpi("Ayer", dA.gr, dA.un ? `${dA.un} ${dA.un === 1 ? "libro" : "libros"} · ${money(dA.ing)}` : "Sin ventas")}
-   ${kpi("En lo que va del mes", tMesAct.gr, diasMes ? `Promedio por día con ventas: ${money(Math.round(tMesAct.gr / diasMes))}` : "Sin ventas este mes")}</div>
-   <p class="info" style="margin-bottom:0"><b>Ganancia real</b> = lo vendido − comisión de Mercado Pago − lo que te costaron esos libros − gastos del local. Es lo que el negocio ganó de verdad ese día. Las compras de libros no la bajan (son mercadería que vas a vender) y los retiros tampoco (son reparto de la ganancia). Por eso puede ser distinta del saldo, que es la plata que entró y salió de la caja.</p></div>
   <div class="card dt"><div class="tools"><h3 style="margin:0">Mes a mes</h3><select onchange="fDia.anio=this.value;render()">${anios.map(a => `<option ${a === fDia.anio ? "selected" : ""}>${a}</option>`).join("")}</select></div>
   <div class="scroll" style="max-height:none"><table>${cab(false)}<tbody>${mensual.map(([n, d]) => fila(n, d)).join("")}</tbody><tfoot>${fila("Total " + fDia.anio, tAnio).replace('class="gris"', "")}</tfoot></table></div></div>
   <div class="card dt"><div class="tools"><h3 style="margin:0">Día por día</h3><select onchange="fDia.mes=this.value;render()">${meses.map(m => `<option value="${m}" ${m === fDia.mes ? "selected" : ""}>${MESES[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join("")}</select>
    <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" ${fDia.todos ? "checked" : ""} onchange="fDia.todos=this.checked;render()"> Mostrar también días sin movimiento</label></div>
   ${filasDia.length ? `<div class="scroll"><table>${cab(true)}<tbody>${filasDia.join("")}</tbody><tfoot>${fila("Total del mes", tMes, ultimo).replace('class="gris"', "")}</tfoot></table></div>` : `<p class="muted">No hubo movimientos este mes.</p>`}
   ${M[""] ? `<p class="info">Hay movimientos sin fecha (${money(M[""].ing + M[""].egr + M[""].prop)}): se cuentan en las cajas pero no en un día.</p>` : ""}
-  ${verMama ? `<p class="info">Las ventas de los libros de Mamá y lo que le entregás no se cuentan en los ingresos, el saldo ni la ganancia de Alquimia: van en la última columna.</p>` : ""}<p class="info">"Plata propia (aporte)" son compras de libros con plata que pusiste de tu bolsillo: no sale de la caja del negocio.</p></div>`;
+  <p class="info">"Plata propia (aporte)" son compras de libros con plata que pusiste de tu bolsillo: no sale de la caja del negocio.</p></div>`;
 }
-
-/* ---------- LIBROS DE MAMÁ ---------- */
-const MAMA_SEP = {id: "sep-2026-12-30", unidades: {Fmed: 1, Fala: 1, Falq: 1, Fdue: 1, Fsol: 1, Ffel: 1, Ftre: 1, Fcad: 1, Fper: 1, Fhab: 2, Fmil: 1, Fcol: 1, Fnos: 1, Fcen: 1, Fsut: 1}, vendidas: {Fcad: 1, Fper: 1, Fhab: 1, Fala: 1},
-  notas: ["La caída del rey: está en la planilla pero no existe en el sistema. No se agregó.", "La psicología del dinero y El Poder del Ahora: están en la planilla, pero en el sistema no tienen ninguna compra cargada (stock 0). No se agregaron unidades.",
-    "Alas de Ensueño: en la planilla figura vendido, pero en el sistema no hay ninguna venta cargada. El ejemplar queda como de Mamá y en stock; cuando cargues la venta, elegí \"Mamá\" y la plata va a su caja.",
-    "Cadáver Exquisito y El Perro Guardián tienen 2 ventas cada uno: se toma como de Mamá la primera de cada uno (son iguales: mismo precio, costo y pago en efectivo, así que da lo mismo cuál)."]};
-function sepPlan(Dx) { const ops = {compras: [], ventas: [], faltan: []};
-  for (const [cod, n] of Object.entries(MAMA_SEP.unidades)) { let r = n;
-    const cs = Dx.compras.filter(c => c.codigo === cod && !esMama(c)).sort((a, b) => (a.fecha || "").localeCompare(b.fecha || ""));
-    for (const c of cs) { if (!r) break; const t = Math.min(r, c.cantidad); ops.compras.push({id: c.id, cant: t, total: c.cantidad}); r -= t; }
-    if (r) ops.faltan.push({cod, n: r, motivo: "unidades"}); }
-  for (const [cod, n] of Object.entries(MAMA_SEP.vendidas)) { let r = n;
-    const vs = Dx.ventas.filter(v => v.codigo === cod && !esMama(v)).sort((a, b) => (a.fecha || "").localeCompare(b.fecha || ""));
-    for (const v of vs) { if (!r) break; if (v.cantidad > r) continue; ops.ventas.push(v.id); r -= v.cantidad; }
-    if (r) ops.faltan.push({cod, n: r, motivo: "ventas"}); }
-  return ops; }
-function sepAplicarEn(Dx) { const ops = sepPlan(Dx), log = {id: MAMA_SEP.id, fecha: new Date().toISOString(), compras: [], creadas: [], ventas: []};
-  for (const o of ops.compras) { const c = Dx.compras.find(x => x.id === o.id); log.compras.push(JSON.parse(JSON.stringify(c)));
-    if (o.cant === c.cantidad) { c.duenio = "mama"; c.nota = ((c.nota || "") + " [Libros de Mamá]").trim(); }
-    else { c.cantidad -= o.cant; c.nota = ((c.nota || "") + ` [Separadas ${o.cant} u. de Mamá; compra original: ${o.total} u.]`).trim();
-      const nu = {id: uid(), fecha: c.fecha, codigo: c.codigo, cantidad: o.cant, costo: c.costo, fuente: c.fuente, duenio: "mama", nota: `Libros de Mamá (separados de la compra del ${fFecha(c.fecha)} de ${o.total} u.)`, origen: c.id};
-      Dx.compras.push(nu); log.creadas.push(nu.id); } }
-  for (const id of ops.ventas) { const v = Dx.ventas.find(x => x.id === id); log.ventas.push(id); v.duenio = "mama"; v.nota = ((v.nota || "") + " [Ejemplar de Mamá]").trim(); }
-  Dx.config.mamaLog = log; return ops; }
-function sepSim() { const antes = calc(), copia = JSON.parse(JSON.stringify(D)), real = D; let despues, ops;
-  try { D = copia; ops = sepAplicarEn(D); despues = calc(); } finally { D = real; }
-  return {antes, despues, ops, copia}; }
-function bannerMama(C) { const L = D.config.mamaLog; if (L) return `<p style="margin:8px 0 0"><a href="#" onclick="go('mama');return false">Ver los libros de Mamá y registrar entregas →</a></p>`; if (!D.compras.some(c => MAMA_SEP.unidades[c.codigo])) return "";
-  return `<div class="card" style="border:2px solid var(--amar,#c9a46a);margin-top:14px"><b>Corrección pendiente: separar los libros de Mamá.</b><p class="muted" style="margin:6px 0 10px">Revisá el informe antes de aplicarla. No se borra ninguna venta ni compra.</p><button class="b" onclick="go('mama')">Ver informe y aplicar</button></div>`; }
-function filaCmp(t, a, b, nota) { const d = b - a; return `<tr><td>${t}${nota ? `<br><small class="muted">${nota}</small>` : ""}</td><td class="n">${money(a)}</td><td class="n"><b>${money(b)}</b></td><td class="n ${d < 0 ? "neg" : ""}">${d === 0 ? "—" : (d > 0 ? "+" : "") + money(d)}</td></tr>`; }
-function pMama(C) { const L = D.config.mamaLog;
-  const titulos = (Dx, st) => Object.keys(MAMA_SEP.unidades).map(cod => { const l = Dx.libros.find(x => x.codigo === cod); const s = st[cod] || {}; return `<tr><td>${esc(l ? l.titulo : cod)}</td><td class="n">${s.compMama || 0}</td><td class="n">${s.vendMama || 0}</td><td class="n">${s.mama || 0}</td><td class="n">${money((s.compMama || 0) * (l ? l.costo : 0))}</td><td class="n">${l ? money(l.precio) : ""}</td></tr>`; }).join("");
-  const tablaT = (Dx, st) => `<div class="scroll"><table><thead><tr><th>Libro</th><th class="n">Unidades de Mamá</th><th class="n">Vendidas</th><th class="n">En stock</th><th class="n">Costo (invertido por ella)</th><th class="n">Precio de venta</th></tr></thead><tbody>${titulos(Dx, st)}</tbody></table></div>`;
-  if (L) { const M = C.mama;
-    return `<h2>Libros de Mamá</h2><p class="sub">Sus libros están separados de Alquimia desde el ${fFecha(L.fecha.slice(0, 10))}. Sus ventas no cuentan como ingreso ni ganancia de Alquimia.</p>
-    <div class="cajas"><div class="caja c5"><div class="t">Plata de Mamá (a entregar)</div><div class="v">${money(M.aEntregar)}</div><div class="s">Cobrado ${money(M.vend - M.com)} − entregado ${money(M.entregas)}</div></div>
-     <div class="caja c1"><div class="t">Invertido por ella</div><div class="v">${money(M.inv)}</div><div class="s">${M.unidades} ejemplares, al costo cargado</div></div>
-     <div class="caja c2"><div class="t">Ventas de sus libros</div><div class="v">${money(M.vend)}</div><div class="s">${M.vendidas} ejemplares · ganancia ${money(M.gan)}</div></div></div>
-    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Sus libros</h3>${tablaT(D, C.st)}
-     <div class="tools" style="margin-top:12px"><button class="b" onclick="go('gastos');setTimeout(()=>{const t=$('#gTipo');if(t)t.value='mama';const d=$('#gDet');if(d)d.value='Entrega a Mamá'},80)">Registrar una entrega de plata a Mamá</button><button class="b b2" onclick="deshacerSep()">Deshacer la separación</button></div>
-     <p class="info">Para un libro nuevo de ella, cargá la compra eligiendo "De Mamá". Al vender un título que tiene ejemplares de las dos, la app te pregunta de quién es.</p></div>`; }
-  const S = sepSim(), A = S.antes, B = S.despues, Mb = B.mama;
-  const ventasM = S.ops.ventas.map(id => D.ventas.find(v => v.id === id)), ganMal = ventasM.reduce((a, v) => a + vCalc(v).gan, 0), cobr = ventasM.reduce((a, v) => a + vCalc(v).neto, 0);
-  const faltan = S.ops.faltan.map(f => { const l = libro(f.cod); return `<li>${esc(l ? l.titulo : f.cod)}: ${f.motivo === "ventas" ? `la planilla marca ${f.n} vendido${f.n > 1 ? "s" : ""} pero no hay esa venta en el sistema` : `faltan ${f.n} unidades en el sistema`}.</li>`; }).join("");
-  return `<h2>Separar los libros de Mamá</h2><p class="sub">Informe con tus datos de hoy. Todavía no se cambió nada: revisalo y, si está bien, tocá <b>Aplicar</b> al final.</p>
-  <div class="card"><h3 style="margin-top:0">Balance: antes y después</h3><div class="scroll"><table><thead><tr><th></th><th class="n">Hoy</th><th class="n">Corregido</th><th class="n">Diferencia</th></tr></thead><tbody>
-   ${filaCmp("Plata de reposición", A.cajaRepos, B.cajaRepos, "Deja de incluir el costo de los libros de Mamá vendidos")}
-   ${filaCmp("Plata del dueño", A.dueno, B.dueno, Math.round(D.config.pctDueno * 100) + "% de la ganancia − retiros")}
-   ${filaCmp("Plata del negocio", A.negocio, B.negocio)}
-   ${filaCmp("Plata de Mamá (a entregar)", A.mama.aEntregar, Mb.aEntregar, "Lo cobrado por sus libros")}
-   ${filaCmp("Total que debería haber en caja", A.total, B.total, "La plata física no cambia: solo cambia de quién es")}
-   ${filaCmp("Plata de Alquimia (sin la de Mamá)", A.total - A.mama.aEntregar, B.total - Mb.aEntregar)}
-   ${filaCmp("Ganancia total de Alquimia", A.gan, B.gan)}
-   ${filaCmp("Ventas de Alquimia", A.ventas, B.ventas)}
-   </tbody></table></div></div>
-  <div class="card"><h3 style="margin-top:0">Lo de Mamá</h3><div class="calc" style="flex-direction:column;align-items:flex-start;gap:6px">
-   <span>Total invertido por ella (${Mb.unidades} ejemplares, al costo cargado): <b>${money(Mb.inv)}</b></span>
-   <span>Ventas de sus libros (${Mb.vendidas} ejemplares): <b>${money(Mb.vend)}</b>${Mb.com ? ` · comisión MP ${money(Mb.com)}` : ""}</span>
-   <span>Dinero que le corresponde hoy: <b>${money(cobr)}</b></span>
-   <span>Ganancia que hoy se está atribuyendo por error a Alquimia: <b class="neg">${money(ganMal)}</b></span>
-   <span>Sus ejemplares en stock: <b>${Mb.unidades - Mb.vendidas}</b> (siguen a la venta en el catálogo)</span></div>
-   ${tablaT(S.copia, B.st)}</div>
-  <div class="card"><h3 style="margin-top:0">Qué se va a cambiar</h3><ul style="line-height:1.55;padding-left:18px">
-   <li>${S.ops.compras.length} compras se marcan como "de Mamá". Si una compra tiene unidades de los dos, se divide en dos renglones y queda anotada la compra original. <b>No se borra nada.</b></li>
-   <li>${S.ops.ventas.length} ventas se marcan como "de Mamá": siguen en el historial, pero salen de los ingresos, la ganancia y la reposición de Alquimia.</li>
-   <li>Aparece en Inicio la caja <b>Plata de Mamá</b>, y en Gastos y retiros el tipo <b>Entrega de plata a Mamá</b> para cuando le des la plata.</li>
-   <li>Se puede deshacer con un botón.</li></ul>
-   <h3>Diferencias con la planilla</h3><ul style="line-height:1.55;padding-left:18px">${MAMA_SEP.notas.map(n => `<li>${esc(n)}</li>`).join("")}${faltan}</ul>
-   <div class="tools"><button class="b" onclick="aplicarSep()">Aplicar la separación</button><button class="b b2" onclick="go('inicio')">Ahora no</button></div></div>`; }
-function autoSepMama() { if (D.config.mamaLog || D.config.mamaSepDeshecha || !D.compras.some(c => MAMA_SEP.unidades[c.codigo] && !esMama(c))) return null;
-  const ops = sepAplicarEn(D); persist(); return ops; }
-function aplicarSep() { if (D.config.mamaLog) return toast("Ya está aplicada"); delete D.config.mamaSepDeshecha; if (!confirm("¿Aplicar la separación de los libros de Mamá? Se puede deshacer después.")) return;
-  const ops = sepAplicarEn(D); persist(`Listo: ${ops.compras.length} compras y ${ops.ventas.length} ventas separadas`); render(); window.scrollTo(0, 0); }
-function deshacerSep() { const L = D.config.mamaLog; if (!L || !confirm("¿Deshacer la separación? Las compras y ventas vuelven a como estaban antes.")) return;
-  D.compras = D.compras.filter(c => !L.creadas.includes(c.id)); for (const o of L.compras) { const i = D.compras.findIndex(c => c.id === o.id); if (i >= 0) D.compras[i] = o; }
-  for (const id of L.ventas) { const v = D.ventas.find(x => x.id === id); if (v) { delete v.duenio; v.nota = (v.nota || "").replace(" [Ejemplar de Mamá]", "").replace("[Ejemplar de Mamá]", "").trim(); } }
-  delete D.config.mamaLog; D.config.mamaSepDeshecha = true; persist("Separación deshecha"); render(); }
 
 /* ---------- INSTAGRAM ---------- */
 const PLANT = {novedad: ["¡Llegó!", "NOVEDAD"], recomendado: ["Te lo recomendamos", "RECOMENDADO"], ultimas: ["¡Últimas unidades!", "ÚLTIMAS UNIDADES"],
@@ -1448,11 +1345,11 @@ function alquiResponder(q) {
   // datos: ventas
   if (has("vendi", "venta", "vendimos", "facture") && has("hoy", "ayer", "mes", "semana", "cuanto", "cuantos")) {
     let arr, lab;
-    if (has("ayer")) { const d = new Date(); d.setDate(d.getDate() - 1); const f = d.toISOString().slice(0, 10); arr = VA().filter(v => v.fecha === f); lab = "ayer"; }
-    else if (has("semana")) { const d = new Date(); d.setDate(d.getDate() - 6); const f = d.toISOString().slice(0, 10); arr = VA().filter(v => (v.fecha || "") >= f); lab = "en los últimos 7 días"; }
-    else if (has("mes pasado", "mes anterior", "el otro mes")) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); const m2 = d.toISOString().slice(0, 7); arr = VA().filter(v => (v.fecha || "").startsWith(m2)); lab = "el mes pasado"; }
-    else if (has("mes")) { arr = VA().filter(v => (v.fecha || "").startsWith(mes)); lab = "este mes"; }
-    else { arr = VA().filter(v => v.fecha === hoyS); lab = "hoy"; }
+    if (has("ayer")) { const d = new Date(); d.setDate(d.getDate() - 1); const f = d.toISOString().slice(0, 10); arr = D.ventas.filter(v => v.fecha === f); lab = "ayer"; }
+    else if (has("semana")) { const d = new Date(); d.setDate(d.getDate() - 6); const f = d.toISOString().slice(0, 10); arr = D.ventas.filter(v => (v.fecha || "") >= f); lab = "en los últimos 7 días"; }
+    else if (has("mes pasado", "mes anterior", "el otro mes")) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); const m2 = d.toISOString().slice(0, 7); arr = D.ventas.filter(v => (v.fecha || "").startsWith(m2)); lab = "el mes pasado"; }
+    else if (has("mes")) { arr = D.ventas.filter(v => (v.fecha || "").startsWith(mes)); lab = "este mes"; }
+    else { arr = D.ventas.filter(v => v.fecha === hoyS); lab = "hoy"; }
     const t = resumenVentas(arr);
     return [t.u ? `${lab.charAt(0).toUpperCase() + lab.slice(1)} vendiste <b>${t.u} ${t.u === 1 ? "libro" : "libros"}</b> por <b>${money(t.t)}</b>, con una ganancia de <b>${money(t.g)}</b>.` : `${lab.charAt(0).toUpperCase() + lab.slice(1)} todavía no hay ventas cargadas.`, "diario", ["¿Cuánto vendí este mes?", "¿Qué tengo que reponer?"]];
   }
@@ -1475,18 +1372,18 @@ function alquiResponder(q) {
     return [top.length ? `Los más vendidos:<br>${top.map((x, i) => `${i + 1}. ${esc(x.l.titulo)} — ${x.s.vend} vendidos`).join("<br>")}` : "Todavía no hay ventas cargadas.", "inicio", ["¿Cómo subo una historia?"]];
   }
   // datos: ganancia / gastos del mes
-  if (has("ganancia", "gane", "ganamos") && has("mes", "hoy", "cuanto")) { const arr = VA().filter(v => (v.fecha || "").startsWith(has("hoy") ? hoyS : mes)); const t = resumenVentas(arr);
+  if (has("ganancia", "gane", "ganamos") && has("mes", "hoy", "cuanto")) { const arr = D.ventas.filter(v => (v.fecha || "").startsWith(has("hoy") ? hoyS : mes)); const t = resumenVentas(arr);
     return [`${has("hoy") ? "Hoy" : "Este mes"} la ganancia es <b>${money(t.g)}</b> (vendiste ${money(t.t)}).`, "diario", null]; }
-  if (has("gaste", "gastos", "gastamos", "retire", "retiros") && has("mes", "cuanto")) { const g = GA().filter(x => (x.fecha || "").startsWith(mes));
+  if (has("gaste", "gastos", "gastamos", "retire", "retiros") && has("mes", "cuanto")) { const g = D.gastos.filter(x => (x.fecha || "").startsWith(mes));
     const gl = g.filter(x => x.tipo !== "retiro").reduce((a, x) => a + x.monto, 0), rt = g.filter(x => x.tipo === "retiro").reduce((a, x) => a + x.monto, 0);
     return [`Este mes: gastos del local <b>${money(gl)}</b> y retiros <b>${money(rt)}</b>.`, "gastos", null]; }
   // datos: stock total
   if (has("cuantos libros tengo", "stock total", "cuanto vale el stock", "valor del stock", "cuantos libros hay")) { let u = 0, vc = 0, vv = 0;
-    for (const l of D.libros) { const s = C.st[l.codigo]; if (s.alq > 0) { u += s.alq; vc += s.alq * l.costo; vv += s.alq * l.precio; } }
+    for (const l of D.libros) { const s = C.st[l.codigo]; if (s.stock > 0) { u += s.stock; vc += s.stock * l.costo; vv += s.stock * l.precio; } }
     return [`Tenés <b>${u}</b> libros en stock (${D.libros.length} títulos).<br>Valen <b>${money(vc)}</b> a costo y <b>${money(vv)}</b> a precio de venta.`, "libros", null]; }
   if (has("sin codigo", "faltan codigos", "sin codigo de barras")) { const f = D.libros.filter(l => !limpiaBarras(l.barras)).length;
     return [f ? `Hay <b>${f}</b> libros sin código de barras. Cargalos en Libros → 📷 Cargar códigos de barras.` : "¡Todos los libros tienen código de barras!", "libros", null]; }
-  if (has("ultima venta", "lo ultimo que vendi")) { const v = [...VA()].sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""))[0];
+  if (has("ultima venta", "lo ultimo que vendi")) { const v = [...D.ventas].sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""))[0];
     return [v ? `La última venta fue el ${fFecha(v.fecha)}: ${v.cantidad} × ${esc((libro(v.codigo) || {}).titulo || v.codigo)} por ${money(vCalc(v).total)}.` : "Todavía no hay ventas.", "vender", null]; }
   // datos: un libro
   const esGuia = seccionDe(tokJ(q)) && /como|que es|para que|explica|sirve|funciona|seccion/.test(n);
@@ -2175,12 +2072,12 @@ function barrasH(filas, fmt) {   /* filas: [{n, v, txt}] */
   const max = Math.max(...filas.map(f => f.v)) || 1;
   return `<div class="hb">${filas.map(f => `<div class="hr" data-tip="${esc(f.n + ": " + f.txt)}"><span class="hn">${esc(f.n)}</span><span class="ht"><b style="width:${Math.max(2, f.v / max * 100)}%"></b></span><span class="hv">${esc(fmt ? fmt(f) : f.txt)}</span></div>`).join("")}</div>`; }
 function resumenMes(m, hastaDia) { let ventas = 0, gan = 0, repos = 0, com = 0, u = 0;
-  for (const v of VA()) if ((v.fecha || "").startsWith(m) && (!hastaDia || +v.fecha.slice(8) <= hastaDia)) { const k = vCalc(v); ventas += k.total; gan += k.gan; repos += k.repos; com += k.com; u += v.cantidad; }
+  for (const v of D.ventas) if ((v.fecha || "").startsWith(m) && (!hastaDia || +v.fecha.slice(8) <= hastaDia)) { const k = vCalc(v); ventas += k.total; gan += k.gan; repos += k.repos; com += k.com; u += v.cantidad; }
   return {ventas, gan, repos, com, u}; }
 let gVs = "vs mes anterior";
 function delta(a, b) { if (!(b > 0)) return `<span class="muted" style="font-size:12px">Sin datos del mes anterior</span>`; const p = (a - b) / b * 100; return `<span class="dl ${p >= 0 ? "up" : "dn"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(0)}% ${gVs}</span>`; }
 function graf(C) {
-  const hoyM = hoy().slice(0, 7), fechas = VA().map(v => v.fecha).filter(Boolean).sort();
+  const hoyM = hoy().slice(0, 7), fechas = D.ventas.map(v => v.fecha).filter(Boolean).sort();
   if (!fechas.length) return `<h2>Gráficos</h2><div class="card"><p>Todavía no hay ventas cargadas. Cuando empieces a vender, acá vas a ver cómo crece el negocio 📈</p></div>`;
   const primero = fechas[0].slice(0, 7);
   const meses = []; for (let i = gRango - 1; i >= 0; i--) { const m = mesMas(hoyM, -i); if (m >= primero || i === 0) meses.push(m); }
@@ -2194,10 +2091,10 @@ function graf(C) {
     tip: `${mesNom(m)}\nVentas: ${money(r.ventas)}\nGanancia: ${money(r.gan)}\nReposición: ${money(r.repos)}${r.com ? "\nComisión MP: " + money(r.com) : ""}\nLibros vendidos: ${r.u}`}; });
   // diario del mes elegido
   const [yy, mm] = gMes.split("-").map(Number), nd = new Date(yy, mm, 0).getDate(), hastaD = gMes === hoyM ? +hoy().slice(8) : nd, porDia = {};
-  for (const v of VA()) if ((v.fecha || "").startsWith(gMes)) { const d = +v.fecha.slice(8); const o = porDia[d] || (porDia[d] = {t: 0, u: 0}); o.t += vCalc(v).total; o.u += v.cantidad; }
+  for (const v of D.ventas) if ((v.fecha || "").startsWith(gMes)) { const d = +v.fecha.slice(8); const o = porDia[d] || (porDia[d] = {t: 0, u: 0}); o.t += vCalc(v).total; o.u += v.cantidad; }
   const dias = []; for (let d = 1; d <= hastaD; d++) { const o = porDia[d] || {t: 0, u: 0}; dias.push({x: d % 5 === 0 || d === 1 ? String(d) : "", segs: [{v: o.t, c: "var(--bordo)"}], tip: `${d} de ${MESES[mm - 1]}\nVentas: ${money(o.t)}\nLibros: ${o.u}`}); }
   // top libros y géneros del período
-  const desde = meses[0], vs = VA().filter(v => (v.fecha || "").slice(0, 7) >= desde), porL = {}, porG = {}, porM = {};
+  const desde = meses[0], vs = D.ventas.filter(v => (v.fecha || "").slice(0, 7) >= desde), porL = {}, porG = {}, porM = {};
   for (const v of vs) { const k = vCalc(v), l = libro(v.codigo), n = l ? l.titulo : v.codigo;
     const a = porL[n] || (porL[n] = {n, u: 0, t: 0}); a.u += v.cantidad; a.t += k.total;
     const g = l ? catNombre(catDe(l)) : "Otros"; const b = porG[g] || (porG[g] = {n: g, u: 0, t: 0}); b.u += v.cantidad; b.t += k.total;
@@ -2472,7 +2369,7 @@ function iniciar() {
   firebase.auth().onAuthStateChanged(async u => {
     if (!u) { userId = null; $("#login").style.display = "flex"; setTimeout(() => $("#lgEmail").focus(), 50); return; }
     userId = u.uid; $("#login").style.display = "none"; $("#main").innerHTML = `<p class="muted">Cargando tus datos…</p>`;
-    try { const {d, vacio} = await cargarNube(); D = fix(d); ultimo = snapMap(D); const sepAuto = autoSepMama(); renderEstado(); render(); publicar(); if (!$("#alquiBtn")) document.body.insertAdjacentHTML("beforeend", alquiHTML()); juniorBadge(); setTimeout(() => { const p = pendientes(); if (sepAuto) return juniorDice(`Separé los <b>libros de Mamá</b> de las cuentas de Alquimia: ${sepAuto.ventas.length} ventas y ${sepAuto.compras.length} compras. Su plata quedó en la caja <b>Plata de Mamá</b>. <a href="#" onclick="go('mama');return false">Ver el detalle</a>`, 15000); juniorDice(`${saludo()} Soy <b>Junior</b> 👋.${p.length ? ` Tengo ${p.length} ${p.length === 1 ? "cosa" : "cosas"} para recordarte. Tocame 👉` : " ¿Te ayudo en algo?"}`, 9000); }, 800); if (vacio) bienvenida(); }
+    try { const {d, vacio} = await cargarNube(); D = fix(d); ultimo = snapMap(D); limpiarSepMama(); renderEstado(); render(); publicar(); if (!$("#alquiBtn")) document.body.insertAdjacentHTML("beforeend", alquiHTML()); juniorBadge(); setTimeout(() => { const p = pendientes(); juniorDice(`${saludo()} Soy <b>Junior</b> 👋.${p.length ? ` Tengo ${p.length} ${p.length === 1 ? "cosa" : "cosas"} para recordarte. Tocame 👉` : " ¿Te ayudo en algo?"}`, 9000); }, 800); if (vacio) bienvenida(); }
     catch (e) { console.error(e); $("#main").innerHTML = `<div class="banner e">No pude cargar tus datos (${esc(e.code || e.message)}). Revisá internet y <a href="#" onclick="location.reload();return false">probá de nuevo</a>.</div>`; }
   });
 }
